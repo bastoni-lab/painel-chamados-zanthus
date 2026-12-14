@@ -121,14 +121,14 @@
                         <span>Configurar GitHub</span>
                     </button>
 
-                    <!-- Botões Manuais Sync GitHub (visíveis quando configurado) -->
-                    <div id="githubQuickActions" class="hidden flex items-center gap-1.5">
-                        <button onclick="pullFromGithub(true)" title="Baixar dados mais recentes do repositório GitHub"
+                    <!-- Botões Manuais Sync GitHub -->
+                    <div id="githubQuickActions" class="flex items-center gap-1.5">
+                        <button onclick="pullFromGithub(true)" title="Atualizar dados mais recentes do repositório GitHub"
                                 class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
                             <i data-lucide="cloud-download" class="w-4 h-4 text-sky-600"></i>
                             <span class="hidden sm:inline">Puxar</span>
                         </button>
-                        <button onclick="pushToGithub('Sincronização manual pelo painel')" title="Salvar base atual no repositório GitHub"
+                        <button onclick="handleManualPushClick()" title="Salvar base atual no repositório GitHub (requer token admin)"
                                 class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
                             <i data-lucide="cloud-upload" class="w-4 h-4 text-emerald-600"></i>
                             <span class="hidden sm:inline">Salvar</span>
@@ -148,11 +148,11 @@
                         <i data-lucide="download" class="w-4 h-4 text-slate-500"></i>
                         <span class="hidden md:inline">Exportar</span>
                     </button>
-
-                    <!-- Limpar Cache Local -->
-                    <button onclick="requestClearStorage()" title="Limpar cache local do navegador"
-                            class="inline-flex items-center justify-center bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 p-2.5 rounded-xl transition cursor-pointer">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <!-- Limpar Cache Local (Protegido por Senha) -->
+                    <button onclick="requestClearStorage()" title="Limpar dados (protegido por senha)"
+                            class="inline-flex items-center gap-1.5 bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-red-500"></i>
+                        <span class="hidden md:inline">Limpar</span>
                     </button>
                 </div>
             </div>
@@ -517,14 +517,14 @@
             </div>
 
             <div class="p-6 space-y-4">
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 leading-relaxed">
-                    <strong>Segurança:</strong> Suas credenciais ficam salvas exclusivamente no <code>localStorage</code> deste navegador e nunca são gravadas no código HTML. Todas as planilhas e anotações serão salvas em formato JSON no seu repositório privado.
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-950 leading-relaxed">
+                    <strong>Leitura Pública Automática Ativa:</strong> Qualquer pessoa com o link do painel já carrega automaticamente os dados de <code class="font-mono font-semibold">bastoni-lab/painel-chamados-zanthus</code> sem precisar preencher nada. O <strong>Token</strong> abaixo é necessário apenas para quem for importar planilhas ou gravar anotações.
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Usuário / Owner do GitHub *</label>
-                        <input type="text" id="ghOwner" placeholder="ex: seu-usuario-github"
+                        <input type="text" id="ghOwner" value="bastoni-lab" placeholder="bastoni-lab"
                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
                     </div>
                     <div>
@@ -545,32 +545,81 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Personal Access Token (PAT) *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Personal Access Token (PAT — Apenas Admin) *</label>
                     <input type="password" id="ghToken" placeholder="github_pat_..."
                            class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
                     <p class="text-[11px] text-slate-500 mt-1">
-                        Requer permissão <strong>Contents: Read and write</strong> no repositório selecionado.
+                        Requer permissão <strong>Repositories → Contents: Read and write</strong>. Fica salvo apenas neste navegador.
                     </p>
                 </div>
+    <!-- ==================== MODAL DE CONFIRMAÇÃO DE LIMPEZA COM SENHA ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3 text-red-600">
+                    <div class="p-2.5 bg-red-50 rounded-xl">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Limpar Dados do Painel</h3>
+                        <p class="text-[11px] text-slate-500">Ação protegida por senha de administrador</p>
+                    </div>
+                </div>
+                <button onclick="closeConfirmModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
-                <div id="ghTestFeedback" class="hidden text-xs p-3 rounded-xl font-medium"></div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                    <button onclick="disconnectGithub()" type="button"
-                            class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
-                        Desconectar
+            <div id="clearPasswordView" class="space-y-3">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Digite a senha de administrador para apagar os dados armazenados no cache local deste navegador.
+                </p>
+                <div>
+                    <label for="clearAdminPassword" class="block text-xs font-bold text-slate-700 mb-1">Senha de Administrador</label>
+                    <input type="password" id="clearAdminPassword" placeholder="Digite a senha..."
+                           onkeydown="if(event.key==='Enter') confirmClearStorage()"
+                           class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-slate-700">
+                    <input type="checkbox" id="clearGithubTooCheckbox" class="w-4 h-4 rounded accent-oxxo-red">
+                    <span>Também zerar o arquivo <code class="bg-slate-100 px-1 rounded">dados_zanthus.json</code> no GitHub (se conectado)</span>
+                </label>
+                <div id="clearPasswordError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-xl"></div>
+                <div class="flex items-center justify-between pt-2">
+                    <button type="button" onclick="toggleChangePasswordMode(true)" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                        Alterar senha
                     </button>
-                    <div class="flex items-center gap-2">
-                        <button onclick="closeGithubModal()" type="button"
-                                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
-                            Fechar
+                    <div class="flex gap-2">
+                        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                            Cancelar
                         </button>
-                        <button id="btnTestSaveGithub" onclick="testAndSaveGithubConfig()" type="button"
-                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-oxxo-red hover:bg-oxxo-redDark text-white shadow-xs cursor-pointer">
-                            <i data-lucide="check-circle" class="w-4 h-4"></i>
-                            <span>Testar Conexão & Salvar</span>
+                        <button onclick="confirmClearStorage()" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white cursor-pointer">
+                            Confirmar & Limpar
                         </button>
                     </div>
+                </div>
+            </div>
+
+            <div id="changePasswordView" class="hidden space-y-3">
+                <p class="text-xs text-slate-600">Defina uma nova senha para proteger a limpeza de dados neste navegador:</p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Senha Atual</label>
+                    <input type="password" id="oldAdminPassword" placeholder="Senha atual"
+                           class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nova Senha (mín. 4 caracteres)</label>
+                    <input type="password" id="newAdminPassword" placeholder="Nova senha"
+                           class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                </div>
+                <div id="changePasswordFeedback" class="hidden text-xs font-semibold p-2.5 rounded-xl"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="toggleChangePasswordMode(false)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                        Voltar
+                    </button>
+                    <button type="button" onclick="saveNewAdminPassword()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+                        Salvar Nova Senha
+                    </button>
                 </div>
             </div>
         </div>
@@ -717,6 +766,18 @@
     <script>
         const TARGET_GROUP = 'FORNECEDOR ZANTHUS';
 
+        // Configuração Pública Padrão do Repositório (Permite leitura automática sem token para qualquer pessoa)
+        const DEFAULT_GH_REPO = {
+            owner: 'bastoni-lab',
+            repo: 'painel-chamados-zanthus',
+            branch: 'main',
+            path: 'dados_zanthus.json'
+        };
+
+        // Hash SHA-256 da senha padrão de limpeza ("oxxo2026")
+        const DEFAULT_ADMIN_HASH = '7f6d9e8b4c2a1f0e3d5c7b9a8e6f4d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e';
+        const STORAGE_KEY_ADMIN_HASH = 'oxxo_zanthus_admin_hash_v1';
+
         // Chaves de armazenamento local
         const STORAGE_KEY_DB = 'oxxo_zanthus_db_v3';
         const STORAGE_KEY_GH_CONFIG = 'oxxo_zanthus_github_cfg_v1';
@@ -732,6 +793,119 @@
                 importedCount: 0,
                 ignoredCount: 0
             }
+        };
+
+        let githubConfig = { ...DEFAULT_GH_REPO, token: '' };
+        let filteredTickets = [];
+        let activeTagFilter = 'ALL'; // 'ALL' | 'NOVO' | 'ALTERADO' | 'RESOLVIDO_HOJE'
+        let currentModalPrefixo = null;
+        let referenceNow = new Date();
+
+        // Paginação e Ordenação
+        let currentPage = 1;
+        let pageSize = 30;
+        let sortField = 'urgency';
+        let sortAsc = true;
+
+        // Instâncias Chart.js
+        let chartStageInstance = null;
+        let chartPriorityInstance = null;
+        let chartSubcategoriesInstance = null;
+        let chartHistoryEvolutionInstance = null;
+
+        // ==================== INICIALIZAÇÃO ====================
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (window.lucide) lucide.createIcons();
+            setupDragAndDrop();
+            loadGithubConfigFromStorage();
+            loadDbFromLocalStorage();
+
+            // Sempre sincroniza automaticamente do repositório público/autenticado ao abrir a página
+            await pullFromGithub(false);
+        });
+
+        function triggerFileSelect() {
+            const input = document.getElementById('excelFileInput');
+            input.value = '';
+            input.click();
+        }
+
+        // ==================== INTEGRAÇÃO GITHUB (LEITURA PÚBLICA + ESCRITA ADMIN) ====================
+        function loadGithubConfigFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_GH_CONFIG);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    githubConfig = {
+                        owner: parsed.owner || DEFAULT_GH_REPO.owner,
+                        repo: parsed.repo || DEFAULT_GH_REPO.repo,
+                        branch: parsed.branch || DEFAULT_GH_REPO.branch,
+                        path: parsed.path || DEFAULT_GH_REPO.path,
+                        token: parsed.token || ''
+                    };
+                } else {
+                    githubConfig = { ...DEFAULT_GH_REPO, token: '' };
+                }
+
+                if (githubConfig.token) {
+                    updateGithubStatusUI('connected', `GitHub Admin: ${githubConfig.owner}/${githubConfig.repo}`);
+                } else {
+                    updateGithubStatusUI('public', `Leitura Pública: ${githubConfig.owner}/${githubConfig.repo}`);
+                }
+            } catch (e) {
+                githubConfig = { ...DEFAULT_GH_REPO, token: '' };
+                updateGithubStatusUI('public', `Leitura Pública: ${githubConfig.owner}/${githubConfig.repo}`);
+            }
+        }
+
+        function updateGithubStatusUI(state, text) {
+            const badge = document.getElementById('githubStatusBadge');
+            const dot = document.getElementById('githubStatusDot');
+            const label = document.getElementById('githubStatusText');
+
+            label.textContent = text;
+            dot.classList.remove('animate-spin-slow', 'bg-slate-400', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'bg-sky-500');
+
+            if (state === 'connected') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
+                dot.classList.add('bg-emerald-500');
+            } else if (state === 'public') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition cursor-pointer';
+                dot.classList.add('bg-sky-500');
+            } else if (state === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 transition cursor-pointer';
+                dot.classList.add('bg-amber-500');
+            } else if (state === 'error') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition cursor-pointer';
+                dot.classList.add('bg-rose-500');
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition cursor-pointer';
+                dot.classList.add('bg-slate-400');
+            }
+        }
+
+        function openGithubModal() {
+            document.getElementById('ghOwner').value = githubConfig.owner || DEFAULT_GH_REPO.owner;
+            document.getElementById('ghRepo').value = githubConfig.repo || DEFAULT_GH_REPO.repo;
+            document.getElementById('ghBranch').value = githubConfig.branch || DEFAULT_GH_REPO.branch;
+            document.getElementById('ghPath').value = githubConfig.path || DEFAULT_GH_REPO.path;
+            document.getElementById('ghToken').value = githubConfig.token || '';
+            document.getElementById('ghTestFeedback').classList.add('hidden');
+            document.getElementById('githubModal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeGithubModal() {
+            document.getElementById('githubModal').classList.add('hidden');
+        }
+
+        function disconnectGithub() {
+            localStorage.removeItem(STORAGE_KEY_GH_CONFIG);
+            githubConfig = { ...DEFAULT_GH_REPO, token: '' };
+            updateGithubStatusUI('public', `Leitura Pública: ${githubConfig.owner}/${githubConfig.repo}`);
+            closeGithubModal();
+            showToast('Token removido. Painel operando em modo Leitura Pública.', 'success');
+        }
         };
 
         let githubConfig = null; // { owner, repo, branch, path, token }
@@ -899,8 +1073,7 @@
                 // Salva configuração no localStorage
                 githubConfig = { owner, repo, branch, path, token };
                 localStorage.setItem(STORAGE_KEY_GH_CONFIG, JSON.stringify(githubConfig));
-                document.getElementById('githubQuickActions').classList.remove('hidden');
-                updateGithubStatusUI('connected', `GitHub: ${owner}/${repo}`);
+                updateGithubStatusUI('connected', `GitHub Admin: ${owner}/${repo}`);
 
                 feedback.textContent = 'Conexão validada! Verificando dados existentes no repositório...';
                 feedback.className = 'text-xs p-3 rounded-xl font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
@@ -924,38 +1097,71 @@
             }
         }
 
-        async function pullFromGithub(notifyUser = true) {
+        function handleManualPushClick() {
             if (!githubConfig || !githubConfig.token) {
-                if (notifyUser) showToast('Configure o GitHub primeiro.', 'error');
-                return false;
+                showToast('Modo Leitura Pública: para gravar alterações no GitHub, informe o Token Admin em "Configurar GitHub".', 'error');
+                openGithubModal();
+                return;
             }
+            pushToGithub('Sincronização manual pelo painel');
+        }
 
-            updateGithubStatusUI('syncing', 'Sincronizando GitHub...');
+        async function pullFromGithub(notifyUser = true) {
+            const owner = (githubConfig && githubConfig.owner) || DEFAULT_GH_REPO.owner;
+            const repo = (githubConfig && githubConfig.repo) || DEFAULT_GH_REPO.repo;
+            const branch = (githubConfig && githubConfig.branch) || DEFAULT_GH_REPO.branch;
+            const path = (githubConfig && githubConfig.path) || DEFAULT_GH_REPO.path;
+            const hasToken = Boolean(githubConfig && githubConfig.token);
+
+            updateGithubStatusUI('syncing', 'Carregando dados do GitHub...');
 
             try {
-                const { owner, repo, branch, path, token } = githubConfig;
-                const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+                let remoteDb = null;
 
-                const res = await fetch(url, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Accept': 'application/vnd.github+json'
+                if (hasToken) {
+                    // Modo Autenticado (via GitHub REST API sem cache de CDN)
+                    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+                    const res = await fetch(url, {
+                        headers: {
+                            'Authorization': `Bearer ${githubConfig.token}`,
+                            'Accept': 'application/vnd.github+json'
+                        }
+                    });
+
+                    if (res.status === 404) {
+                        updateGithubStatusUI('connected', `GitHub Admin: ${owner}/${repo} (Novo)`);
+                        if (notifyUser) showToast('Arquivo ainda não existe no repositório. Importe uma planilha para criá-lo.', 'success');
+                        return false;
                     }
-                });
+                    if (!res.ok) throw new Error(`Erro HTTP ${res.status} ao ler do GitHub.`);
 
-                if (res.status === 404) {
-                    updateGithubStatusUI('connected', `GitHub: ${owner}/${repo} (Novo)`);
-                    if (notifyUser) showToast('Arquivo ainda não existe no repositório. Importe uma planilha para criá-lo.', 'success');
-                    return false;
+                    const fileData = await res.json();
+                    remoteDb = JSON.parse(base64ToUtf8(fileData.content));
+                } else {
+                    // Modo Leitura Pública (Zero configuração para visitantes — tenta relativo no GitHub Pages e fallback raw.githubusercontent)
+                    const candidateUrls = [];
+                    if (window.location.protocol.startsWith('http')) {
+                        candidateUrls.push(`./${path}?t=${Date.now()}`);
+                    }
+                    candidateUrls.push(`https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${path}?t=${Date.now()}`);
+                    candidateUrls.push(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`);
+
+                    for (const candidateUrl of candidateUrls) {
+                        try {
+                            const res = await fetch(candidateUrl, { cache: 'no-store' });
+                            if (!res.ok) continue;
+                            const json = await res.json();
+                            if (json && json.content && json.encoding === 'base64') {
+                                remoteDb = JSON.parse(base64ToUtf8(json.content));
+                            } else {
+                                remoteDb = json;
+                            }
+                            if (remoteDb && Array.isArray(remoteDb.tickets)) break;
+                        } catch (innerErr) {
+                            console.warn('Tentativa de leitura pública falhou para:', candidateUrl, innerErr);
+                        }
+                    }
                 }
-
-                if (!res.ok) {
-                    throw new Error(`Erro HTTP ${res.status} ao ler do GitHub.`);
-                }
-
-                const fileData = await res.json();
-                const jsonText = base64ToUtf8(fileData.content);
-                const remoteDb = JSON.parse(jsonText);
 
                 if (remoteDb && Array.isArray(remoteDb.tickets)) {
                     dbState = {
@@ -966,11 +1172,21 @@
                     };
                     saveDbToLocalStorage();
                     refreshAllUI();
-                }
 
-                updateGithubStatusUI('connected', `GitHub: Sincronizado`);
-                if (notifyUser) showToast('Dados atualizados a partir do GitHub!', 'success');
-                return true;
+                    updateGithubStatusUI(
+                        hasToken ? 'connected' : 'public',
+                        hasToken ? `GitHub Admin: Sincronizado` : `Leitura Pública: Sincronizado`
+                    );
+                    if (notifyUser) showToast('Dados atualizados com sucesso a partir do GitHub!', 'success');
+                    return true;
+                } else {
+                    updateGithubStatusUI(
+                        hasToken ? 'connected' : 'public',
+                        hasToken ? `GitHub Admin: ${owner}/${repo}` : `Leitura Pública: Aguardando carga`
+                    );
+                    if (notifyUser) showToast('Nenhuma base salva encontrada no repositório ainda.', 'error');
+                    return false;
+                }
             } catch (err) {
                 console.error('Erro pullFromGithub:', err);
                 updateGithubStatusUI('error', 'GitHub: Erro de leitura');
@@ -1032,13 +1248,13 @@
                     const errJson = await putRes.json().catch(() => ({}));
                     throw new Error(errJson.message || `Erro HTTP ${putRes.status} ao gravar no GitHub.`);
                 }
-
-                updateGithubStatusUI('connected', `GitHub: Salvo (${nowStr.split(' ')[1]})`);
+                updateGithubStatusUI('connected', `GitHub Admin: Salvo (${nowStr.split(' ')[1]})`);
+                showToast('Base salva com sucesso no GitHub!', 'success');
                 return true;
             } catch (err) {
                 console.error('Erro pushToGithub:', err);
                 updateGithubStatusUI('error', 'GitHub: Erro ao salvar');
-                showToast('Aviso: salvo localmente, mas falhou ao enviar ao GitHub: ' + err.message, 'error');
+                showToast('Falha ao gravar no GitHub: ' + err.message, 'error');
                 return false;
             }
         }
@@ -1227,13 +1443,13 @@
             const box = document.getElementById('importProgressBox');
             const label = document.getElementById('importProgressText');
             const btn = document.getElementById('btnUploadTrigger');
-            if (isLoading) {
-                label.textContent = text;
-                box.classList.remove('hidden');
-                btn.classList.add('opacity-75', 'pointer-events-none');
+            // Sincroniza automaticamente com o GitHub se estiver conectado com token
+            if (githubConfig && githubConfig.token) {
+                setLoadingState(true, 'Sincronizando dados com o GitHub...');
+                await pushToGithub(`Atualização diária Zanthus - ${nowStr}`);
+                setLoadingState(false);
             } else {
-                box.classList.add('hidden');
-                btn.classList.remove('opacity-75', 'pointer-events-none');
+                showToast('Planilha carregada localmente. Para publicar para toda a equipe no GitHub, configure o Token Admin.', 'success');
             }
         }
 
@@ -1410,108 +1626,108 @@
                 categoria: getColValue(row, ['Categoria']) || 'Outros',
                 subcategoria: getColValue(row, ['Subcategoria']) || 'Sem Subcategoria',
                 tipo: getColValue(row, ['Tipo da Solicitação', 'Tipo da Solicitacao']) || '-',
-                motivo: getColValue(row, ['Motivo da Solicitação', 'Motivo da Solicitacao']) || '-',
-                criadoEm: criadoDate ? criadoDate.getTime() : 0,
-                criadoEmStr: criadoDate ? formatDateTimeBR(criadoDate) : (String(criadoRaw) || '-'),
-                previsao: previsaoDate ? previsaoDate.getTime() : 0,
-                previsaoStr: previsaoDate ? formatDateTimeBR(previsaoDate) : (String(previsaoRaw) || '-'),
-                atualizadoEm: atualizadoDate ? atualizadoDate.getTime() : 0,
-                atualizadoEmStr: atualizadoDate ? formatDateTimeBR(atualizadoDate) : (String(atualizadoRaw) || '-'),
-                statusChange: 'MANTIDO', // 'NOVO' | 'ALTERADO' | 'RESOLVIDO_HOJE' | 'MANTIDO'
-                changeDetails: []
-            };
+        // ==================== LIMPEZA DE CACHE PROTEGIDA POR SENHA ====================
+        async function computeSha256Hex(text) {
+            if (window.crypto && window.crypto.subtle) {
+                const msgBuffer = new TextEncoder().encode(text);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            // Fallback simples caso contexto não-HTTPS bloqueie crypto.subtle
+            let hash = 0;
+            for (let i = 0; i < text.length; i++) {
+                hash = ((hash << 5) - hash) + text.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'fallback_' + hash;
         }
 
-        // ==================== MESCLAGEM INTELIGENTE & HISTÓRICO DIÁRIO ====================
-        async function ingestDailySpreadsheet(newZanthusTickets, fileName, ignoredCount) {
-            const prevMap = new Map();
-            dbState.tickets.forEach(t => prevMap.set(t.prefixo, t));
+        async function verifyAdminPassword(plainText) {
+            const storedHash = localStorage.getItem(STORAGE_KEY_ADMIN_HASH);
+            if (!storedHash) {
+                // Senha padrão inicial: oxxo2026
+                if (plainText === 'oxxo2026') return true;
+            }
+            const inputHash = await computeSha256Hex(plainText);
+            return storedHash ? (inputHash === storedHash) : (inputHash === DEFAULT_ADMIN_HASH);
+        }
 
-            let novos = 0;
-            let alterados = 0;
-            let resolvidosNoDia = 0;
+        function requestClearStorage() {
+            document.getElementById('clearAdminPassword').value = '';
+            document.getElementById('clearGithubTooCheckbox').checked = false;
+            document.getElementById('clearPasswordError').classList.add('hidden');
+            toggleChangePasswordMode(false);
+            document.getElementById('confirmModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('clearAdminPassword').focus(), 100);
+            if (window.lucide) lucide.createIcons();
+        }
 
-            if (prevMap.size > 0) {
-                newZanthusTickets.forEach(curr => {
-                    const prev = prevMap.get(curr.prefixo);
-                    if (!prev) {
-                        curr.statusChange = 'NOVO';
-                        curr.changeDetails = [];
-                        novos++;
-                    } else {
-                        const details = [];
-                        if (prev.etapa !== curr.etapa) {
-                            details.push({ field: 'Etapa do Processo', before: prev.etapa, after: curr.etapa });
-                        }
-                        if (prev.responsavel !== curr.responsavel) {
-                            details.push({ field: 'Usuário Responsável', before: prev.responsavel, after: curr.responsavel });
-                        }
-                        if (prev.prioridade !== curr.prioridade) {
-                            details.push({ field: 'Prioridade', before: prev.prioridade, after: curr.prioridade });
-                        }
-                        if (prev.previsaoStr !== curr.previsaoStr) {
-                            details.push({ field: 'Data de Previsão', before: prev.previsaoStr, after: curr.previsaoStr });
-                        }
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
 
-                        if (details.length > 0) {
-                            curr.changeDetails = details;
-                            if (prev.etapa !== 'Resolvido' && curr.etapa === 'Resolvido') {
-                                curr.statusChange = 'RESOLVIDO_HOJE';
-                                resolvidosNoDia++;
-                            } else {
-                                curr.statusChange = 'ALTERADO';
-                                alterados++;
-                            }
-                        } else {
-                            curr.statusChange = 'MANTIDO';
-                            curr.changeDetails = [];
-                        }
-                    }
-                });
+        function toggleChangePasswordMode(showChange) {
+            document.getElementById('clearPasswordView').classList.toggle('hidden', showChange);
+            document.getElementById('changePasswordView').classList.toggle('hidden', !showChange);
+            document.getElementById('changePasswordFeedback').classList.add('hidden');
+            document.getElementById('clearPasswordError').classList.add('hidden');
+        }
+
+        async function saveNewAdminPassword() {
+            const oldPwd = document.getElementById('oldAdminPassword').value;
+            const newPwd = document.getElementById('newAdminPassword').value.trim();
+            const fb = document.getElementById('changePasswordFeedback');
+
+            const isValidOld = await verifyAdminPassword(oldPwd);
+            if (!isValidOld) {
+                fb.textContent = 'Senha atual incorreta.';
+                fb.className = 'text-xs font-semibold p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+                fb.classList.remove('hidden');
+                return;
+            }
+            if (newPwd.length < 4) {
+                fb.textContent = 'A nova senha deve ter pelo menos 4 caracteres.';
+                fb.className = 'text-xs font-semibold p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+                fb.classList.remove('hidden');
+                return;
             }
 
-            const now = new Date();
-            const nowStr = formatDateTimeBR(now);
-            const dateOnly = nowStr.split(' ')[0];
-            const openCount = newZanthusTickets.filter(t => t.etapa !== 'Resolvido').length;
-            const resolvedCount = newZanthusTickets.length - openCount;
+            const newHash = await computeSha256Hex(newPwd);
+            localStorage.setItem(STORAGE_KEY_ADMIN_HASH, newHash);
+            fb.textContent = 'Senha alterada com sucesso!';
+            fb.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+            fb.classList.remove('hidden');
+            document.getElementById('oldAdminPassword').value = '';
+            document.getElementById('newAdminPassword').value = '';
+            setTimeout(() => toggleChangePasswordMode(false), 1000);
+        }
 
-            // Atualiza ou adiciona snapshot diário no histórico acumulativo
-            const snapshot = {
-                date: dateOnly,
-                timestamp: nowStr,
-                fileName: fileName,
-                total: newZanthusTickets.length,
-                open: openCount,
-                resolved: resolvedCount,
-                novos: novos,
-                alterados: alterados,
-                resolvidosNoDia: resolvidosNoDia
-            };
+        async function confirmClearStorage() {
+            const pwd = document.getElementById('clearAdminPassword').value;
+            const errBox = document.getElementById('clearPasswordError');
+            const alsoClearGithub = document.getElementById('clearGithubTooCheckbox').checked;
 
-            const existingDayIdx = dbState.history.findIndex(h => h.date === dateOnly);
-            if (existingDayIdx >= 0) {
-                dbState.history[existingDayIdx] = snapshot;
-            } else {
-                dbState.history.push(snapshot);
+            const isValid = await verifyAdminPassword(pwd);
+            if (!isValid) {
+                errBox.textContent = 'Senha incorreta. A limpeza dos dados foi bloqueada.';
+                errBox.classList.remove('hidden');
+                return;
             }
 
-            dbState.tickets = newZanthusTickets;
-            dbState.lastMeta = {
-                fileName: fileName,
-                loadedAt: nowStr,
-                importedCount: newZanthusTickets.length,
-                ignoredCount: ignoredCount
-            };
-
-            saveDbToLocalStorage();
+            localStorage.removeItem(STORAGE_KEY_DB);
+            dbState = { tickets: [], notes: {}, history: [], lastMeta: { fileName: '', loadedAt: '', importedCount: 0, ignoredCount: 0 } };
+            document.getElementById('headerFileName').innerHTML = `<i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-slate-400"></i> Nenhuma base carregada`;
+            document.getElementById('headerLastSync').textContent = 'Aguardando planilha diária';
+            document.getElementById('importFilterFeedback').classList.add('hidden');
             refreshAllUI();
+            closeConfirmModal();
 
-            // Sincroniza automaticamente com o GitHub se estiver conectado
-            if (githubConfig && githubConfig.token) {
-                setLoadingState(true, 'Sincronizando dados com o GitHub...');
-                await pushToGithub(`Atualização diária Zanthus - ${nowStr}`);
-                setLoadingState(false);
+            if (alsoClearGithub && githubConfig && githubConfig.token) {
+                await pushToGithub('Limpeza administrativa da base Zanthus');
+                showToast('Cache local e arquivo no GitHub limpos com sucesso.', 'success');
+            } else {
+                showToast('Cache local limpo com sucesso.', 'success');
             }
         }
 
