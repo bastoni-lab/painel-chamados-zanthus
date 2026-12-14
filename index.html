@@ -74,7 +74,6 @@
 
     <!-- ==================== CABEÇALHO SUPERIOR ==================== -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-        <!-- Faixa superior identidade visual OXXO -->
         <div class="h-1.5 w-full bg-gradient-to-r from-oxxo-red via-oxxo-red to-oxxo-yellow"></div>
 
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
@@ -104,7 +103,7 @@
                             <button onclick="openGithubModal()" id="githubStatusBadge"
                                     class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition cursor-pointer">
                                 <span id="githubStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-                                <span id="githubStatusText">Configurar GitHub</span>
+                                <span id="githubStatusText">Leitura Pública: bastoni-lab/painel-chamados-zanthus</span>
                             </button>
                         </div>
                     </div>
@@ -148,6 +147,7 @@
                         <i data-lucide="download" class="w-4 h-4 text-slate-500"></i>
                         <span class="hidden md:inline">Exportar</span>
                     </button>
+
                     <!-- Limpar Cache Local (Protegido por Senha) -->
                     <button onclick="requestClearStorage()" title="Limpar dados (protegido por senha)"
                             class="inline-flex items-center gap-1.5 bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
@@ -191,7 +191,7 @@
 
             <div class="flex flex-wrap items-center gap-2 shrink-0" onclick="event.stopPropagation()">
                 <span id="historyCountBadge" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200/70">
-                    0 cargas registradas
+                    0 carga(s) diária(s) no histórico
                 </span>
             </div>
         </div>
@@ -470,7 +470,7 @@
                 </div>
                 <h4 class="text-base font-bold text-slate-800">Nenhum chamado Zanthus exibido</h4>
                 <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">
-                    Importe sua planilha diária <code class="bg-slate-100 px-1 rounded">.xlsx</code> ou conecte seu repositório GitHub para carregar os dados salvos.
+                    Importe sua planilha diária <code class="bg-slate-100 px-1 rounded">.xlsx</code> ou clique em <strong>Puxar</strong> para sincronizar com o GitHub.
                 </p>
             </div>
 
@@ -552,6 +552,27 @@
                         Requer permissão <strong>Repositories → Contents: Read and write</strong>. Fica salvo apenas neste navegador.
                     </p>
                 </div>
+
+                <div id="ghTestFeedback" class="hidden text-xs p-3 rounded-xl font-medium"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="disconnectGithub()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+                        Remover Token (Modo Leitura Pública)
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeGithubModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                            Fechar
+                        </button>
+                        <button type="button" id="btnTestSaveGithub" onclick="testAndSaveGithubConfig()"
+                                class="px-4 py-2 rounded-xl text-xs font-bold bg-oxxo-red hover:bg-oxxo-redDark text-white shadow-xs transition cursor-pointer">
+                            Testar Conexão & Salvar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL DE CONFIRMAÇÃO DE LIMPEZA COM SENHA ==================== -->
     <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
@@ -731,29 +752,6 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL DE CONFIRMAÇÃO DE LIMPEZA ==================== -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-            <div class="flex items-center gap-3 text-red-600 mb-3">
-                <div class="p-2.5 bg-red-50 rounded-xl">
-                    <i data-lucide="alert-octagon" class="w-6 h-6"></i>
-                </div>
-                <h3 class="text-base font-bold text-slate-900">Limpar Cache Local?</h3>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed mb-5">
-                Isso limpará os chamados armazenados no cache local deste navegador (os arquivos já salvos no seu repositório GitHub não serão apagados). Deseja continuar?
-            </p>
-            <div class="flex justify-end gap-2.5">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
-                    Cancelar
-                </button>
-                <button onclick="confirmClearStorage()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">
-                    Limpar Cache Local
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
         <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs font-medium max-w-md">
@@ -775,7 +773,7 @@
         };
 
         // Hash SHA-256 da senha padrão de limpeza ("oxxo2026")
-        const DEFAULT_ADMIN_HASH = '7f6d9e8b4c2a1f0e3d5c7b9a8e6f4d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e';
+        const DEFAULT_ADMIN_HASH = '7d9c54fadb61ed365c53d8a778e00e70aff2e0fdb116d8c2ffcf921f79917e40';
         const STORAGE_KEY_ADMIN_HASH = 'oxxo_zanthus_admin_hash_v1';
 
         // Chaves de armazenamento local
@@ -906,109 +904,6 @@
             closeGithubModal();
             showToast('Token removido. Painel operando em modo Leitura Pública.', 'success');
         }
-        };
-
-        let githubConfig = null; // { owner, repo, branch, path, token }
-        let filteredTickets = [];
-        let activeTagFilter = 'ALL'; // 'ALL' | 'NOVO' | 'ALTERADO' | 'RESOLVIDO_HOJE'
-        let currentModalPrefixo = null;
-        let referenceNow = new Date();
-
-        // Paginação e Ordenação
-        let currentPage = 1;
-        let pageSize = 30;
-        let sortField = 'urgency';
-        let sortAsc = true;
-
-        // Instâncias Chart.js
-        let chartStageInstance = null;
-        let chartPriorityInstance = null;
-        let chartSubcategoriesInstance = null;
-        let chartHistoryEvolutionInstance = null;
-
-        // ==================== INICIALIZAÇÃO ====================
-        window.addEventListener('DOMContentLoaded', async () => {
-            if (window.lucide) lucide.createIcons();
-            setupDragAndDrop();
-            loadGithubConfigFromStorage();
-            loadDbFromLocalStorage();
-
-            // Se GitHub estiver configurado, sincroniza automaticamente ao abrir
-            if (githubConfig && githubConfig.token && githubConfig.owner && githubConfig.repo) {
-                await pullFromGithub(false);
-            }
-        });
-
-        function triggerFileSelect() {
-            const input = document.getElementById('excelFileInput');
-            input.value = '';
-            input.click();
-        }
-
-        // ==================== INTEGRAÇÃO GITHUB REST API ====================
-        function loadGithubConfigFromStorage() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_GH_CONFIG);
-                if (raw) {
-                    githubConfig = JSON.parse(raw);
-                    updateGithubStatusUI('connected', `GitHub: ${githubConfig.owner}/${githubConfig.repo}`);
-                    document.getElementById('githubQuickActions').classList.remove('hidden');
-                } else {
-                    updateGithubStatusUI('unconfigured', 'Configurar GitHub');
-                }
-            } catch (e) {
-                console.warn('Erro ao ler configuração GitHub:', e);
-            }
-        }
-
-        function updateGithubStatusUI(state, text) {
-            const badge = document.getElementById('githubStatusBadge');
-            const dot = document.getElementById('githubStatusDot');
-            const label = document.getElementById('githubStatusText');
-
-            label.textContent = text;
-            dot.classList.remove('animate-spin-slow', 'bg-slate-400', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500');
-
-            if (state === 'connected') {
-                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
-                dot.classList.add('bg-emerald-500');
-            } else if (state === 'syncing') {
-                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 transition cursor-pointer';
-                dot.classList.add('bg-amber-500');
-            } else if (state === 'error') {
-                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition cursor-pointer';
-                dot.classList.add('bg-rose-500');
-            } else {
-                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition cursor-pointer';
-                dot.classList.add('bg-slate-400');
-            }
-        }
-
-        function openGithubModal() {
-            if (githubConfig) {
-                document.getElementById('ghOwner').value = githubConfig.owner || '';
-                document.getElementById('ghRepo').value = githubConfig.repo || 'painel-chamados-zanthus';
-                document.getElementById('ghBranch').value = githubConfig.branch || 'main';
-                document.getElementById('ghPath').value = githubConfig.path || 'dados_zanthus.json';
-                document.getElementById('ghToken').value = githubConfig.token || '';
-            }
-            document.getElementById('ghTestFeedback').classList.add('hidden');
-            document.getElementById('githubModal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function closeGithubModal() {
-            document.getElementById('githubModal').classList.add('hidden');
-        }
-
-        function disconnectGithub() {
-            localStorage.removeItem(STORAGE_KEY_GH_CONFIG);
-            githubConfig = null;
-            document.getElementById('githubQuickActions').classList.add('hidden');
-            updateGithubStatusUI('unconfigured', 'Configurar GitHub');
-            closeGithubModal();
-            showToast('Desconectado do GitHub neste navegador.', 'success');
-        }
 
         // Codificação e decodificação Base64 UTF-8 segura para acentos em português
         function utf8ToBase64(str) {
@@ -1075,10 +970,9 @@
                 localStorage.setItem(STORAGE_KEY_GH_CONFIG, JSON.stringify(githubConfig));
                 updateGithubStatusUI('connected', `GitHub Admin: ${owner}/${repo}`);
 
-                feedback.textContent = 'Conexão validada! Verificando dados existentes no repositório...';
+                feedback.textContent = 'Conexão validada! Sincronizando dados...';
                 feedback.className = 'text-xs p-3 rounded-xl font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
 
-                // 3. Tenta puxar dados_zanthus.json caso já exista; se não existir e houver dados locais, envia!
                 const pulled = await pullFromGithub(false);
                 if (!pulled && dbState.tickets.length > 0) {
                     await pushToGithub('Carga inicial Zanthus pelo painel');
@@ -1119,7 +1013,6 @@
                 let remoteDb = null;
 
                 if (hasToken) {
-                    // Modo Autenticado (via GitHub REST API sem cache de CDN)
                     const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
                     const res = await fetch(url, {
                         headers: {
@@ -1138,7 +1031,7 @@
                     const fileData = await res.json();
                     remoteDb = JSON.parse(base64ToUtf8(fileData.content));
                 } else {
-                    // Modo Leitura Pública (Zero configuração para visitantes — tenta relativo no GitHub Pages e fallback raw.githubusercontent)
+                    // Modo Leitura Pública (tenta relativo no GitHub Pages e fallback raw/API pública)
                     const candidateUrls = [];
                     if (window.location.protocol.startsWith('http')) {
                         candidateUrls.push(`./${path}?t=${Date.now()}`);
@@ -1248,6 +1141,7 @@
                     const errJson = await putRes.json().catch(() => ({}));
                     throw new Error(errJson.message || `Erro HTTP ${putRes.status} ao gravar no GitHub.`);
                 }
+
                 updateGithubStatusUI('connected', `GitHub Admin: Salvo (${nowStr.split(' ')[1]})`);
                 showToast('Base salva com sucesso no GitHub!', 'success');
                 return true;
@@ -1443,13 +1337,15 @@
             const box = document.getElementById('importProgressBox');
             const label = document.getElementById('importProgressText');
             const btn = document.getElementById('btnUploadTrigger');
-            // Sincroniza automaticamente com o GitHub se estiver conectado com token
-            if (githubConfig && githubConfig.token) {
-                setLoadingState(true, 'Sincronizando dados com o GitHub...');
-                await pushToGithub(`Atualização diária Zanthus - ${nowStr}`);
-                setLoadingState(false);
+            if (isLoading) {
+                label.textContent = text;
+                box.classList.remove('hidden');
+                btn.disabled = true;
+                btn.classList.add('opacity-70');
             } else {
-                showToast('Planilha carregada localmente. Para publicar para toda a equipe no GitHub, configure o Token Admin.', 'success');
+                box.classList.add('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
             }
         }
 
@@ -1522,6 +1418,107 @@
             };
 
             reader.readAsArrayBuffer(file);
+        }
+
+        // ==================== INGESTÃO DIÁRIA E COMPARATIVO (ANTES VS. AGORA) ====================
+        async function ingestDailySpreadsheet(newTickets, fileName, ignoredCount) {
+            const prevMap = new Map();
+            dbState.tickets.forEach(t => prevMap.set(t.prefixo, t));
+            const hasPrev = prevMap.size > 0;
+
+            let novosCount = 0;
+            let alteradosCount = 0;
+            let resolvidosHojeCount = 0;
+
+            const mergedTickets = newTickets.map(t => {
+                const prev = prevMap.get(t.prefixo);
+                let statusChange = 'SEM_ALTERACAO';
+                const changeDetails = [];
+
+                if (!prev) {
+                    if (hasPrev) {
+                        statusChange = 'NOVO';
+                        novosCount++;
+                    }
+                } else {
+                    const trackedFields = [
+                        { key: 'etapa', label: 'Etapa do Processo' },
+                        { key: 'responsavel', label: 'Responsável' },
+                        { key: 'prioridade', label: 'Prioridade' },
+                        { key: 'previsaoStr', label: 'Data de Previsão' },
+                        { key: 'subcategoria', label: 'Subcategoria' }
+                    ];
+
+                    trackedFields.forEach(f => {
+                        if ((prev[f.key] || '') !== (t[f.key] || '')) {
+                            changeDetails.push({
+                                field: f.label,
+                                before: prev[f.key] || '-',
+                                after: t[f.key] || '-'
+                            });
+                        }
+                    });
+
+                    if (prev.etapa !== 'Resolvido' && t.etapa === 'Resolvido') {
+                        statusChange = 'RESOLVIDO_HOJE';
+                        resolvidosHojeCount++;
+                    } else if (changeDetails.length > 0) {
+                        statusChange = 'ALTERADO';
+                        alteradosCount++;
+                    }
+                }
+
+                return {
+                    ...t,
+                    statusChange,
+                    changeDetails
+                };
+            });
+
+            const now = new Date();
+            const nowStr = formatDateTimeBR(now);
+            const dateOnly = nowStr.split(' ')[0];
+
+            const openCount = mergedTickets.filter(t => t.etapa !== 'Resolvido').length;
+            const resolvedCount = mergedTickets.filter(t => t.etapa === 'Resolvido').length;
+
+            // Registra ou atualiza snapshot diário no histórico
+            const snapshot = {
+                date: dateOnly,
+                timestamp: now.toISOString(),
+                fileName,
+                total: mergedTickets.length,
+                open: openCount,
+                resolved: resolvedCount,
+                novos: novosCount,
+                alterados: alteradosCount,
+                resolvidosNoDia: resolvidosHojeCount
+            };
+
+            const existingIdx = dbState.history.findIndex(h => h.date === dateOnly);
+            if (existingIdx >= 0) {
+                dbState.history[existingIdx] = snapshot;
+            } else {
+                dbState.history.push(snapshot);
+            }
+
+            dbState.tickets = mergedTickets;
+            dbState.lastMeta = {
+                fileName,
+                loadedAt: nowStr,
+                importedCount: mergedTickets.length,
+                ignoredCount
+            };
+
+            saveDbToLocalStorage();
+            refreshAllUI();
+
+            // Sincroniza automaticamente com o GitHub se estiver conectado com token admin
+            if (githubConfig && githubConfig.token) {
+                setLoadingState(true, 'Sincronizando dados com o GitHub...');
+                await pushToGithub(`Atualização diária Zanthus - ${nowStr}`);
+                setLoadingState(false);
+            }
         }
 
         // ==================== NORMALIZAÇÃO DOS 16 CAMPOS ====================
@@ -1626,6 +1623,18 @@
                 categoria: getColValue(row, ['Categoria']) || 'Outros',
                 subcategoria: getColValue(row, ['Subcategoria']) || 'Sem Subcategoria',
                 tipo: getColValue(row, ['Tipo da Solicitação', 'Tipo da Solicitacao']) || '-',
+                motivo: getColValue(row, ['Motivo da Solicitação', 'Motivo da Solicitacao']) || '-',
+                criadoEm: criadoDate ? criadoDate.getTime() : 0,
+                criadoEmStr: formatDateTimeBR(criadoDate),
+                previsao: previsaoDate ? previsaoDate.getTime() : 0,
+                previsaoStr: formatDateTimeBR(previsaoDate),
+                atualizadoEm: atualizadoDate ? atualizadoDate.getTime() : 0,
+                atualizadoEmStr: formatDateTimeBR(atualizadoDate),
+                statusChange: 'SEM_ALTERACAO',
+                changeDetails: []
+            };
+        }
+
         // ==================== LIMPEZA DE CACHE PROTEGIDA POR SENHA ====================
         async function computeSha256Hex(text) {
             if (window.crypto && window.crypto.subtle) {
@@ -1634,7 +1643,6 @@
                 const hashArray = Array.from(new Uint8Array(hashBuffer));
                 return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
             }
-            // Fallback simples caso contexto não-HTTPS bloqueie crypto.subtle
             let hash = 0;
             for (let i = 0; i < text.length; i++) {
                 hash = ((hash << 5) - hash) + text.charCodeAt(i);
@@ -1645,10 +1653,7 @@
 
         async function verifyAdminPassword(plainText) {
             const storedHash = localStorage.getItem(STORAGE_KEY_ADMIN_HASH);
-            if (!storedHash) {
-                // Senha padrão inicial: oxxo2026
-                if (plainText === 'oxxo2026') return true;
-            }
+            if (!storedHash && plainText === 'oxxo2026') return true;
             const inputHash = await computeSha256Hex(plainText);
             return storedHash ? (inputHash === storedHash) : (inputHash === DEFAULT_ADMIN_HASH);
         }
@@ -1759,7 +1764,6 @@
         }
 
         function refreshAllUI() {
-            // Calcula data de referência SLA a partir da planilha
             let maxTs = 0;
             dbState.tickets.forEach(t => {
                 if (t.atualizadoEm > maxTs) maxTs = t.atualizadoEm;
@@ -1768,7 +1772,6 @@
             referenceNow = maxTs > 0 ? new Date(maxTs) : new Date();
             document.getElementById('referenceDateLabel').textContent = `Ref. SLA: ${formatDateTimeBR(referenceNow)}`;
 
-            // Atualiza cabeçalho e feedback
             if (dbState.lastMeta && dbState.lastMeta.fileName) {
                 document.getElementById('headerFileName').innerHTML = `<i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i> ${escapeHtml(dbState.lastMeta.fileName)} (${dbState.tickets.length} chamados Zanthus)`;
                 document.getElementById('headerLastSync').textContent = `Última carga: ${dbState.lastMeta.loadedAt}`;
@@ -2377,20 +2380,6 @@
                 a.click();
                 showToast('Exportado em JSON.', 'success');
             }
-        }
-
-        // ==================== LIMPEZA DE CACHE ====================
-        function requestClearStorage() { document.getElementById('confirmModal').classList.remove('hidden'); }
-        function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); }
-        function confirmClearStorage() {
-            localStorage.removeItem(STORAGE_KEY_DB);
-            dbState = { tickets: [], notes: {}, history: [], lastMeta: { fileName: '', loadedAt: '', importedCount: 0, ignoredCount: 0 } };
-            document.getElementById('headerFileName').innerHTML = `<i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-slate-400"></i> Nenhuma base carregada`;
-            document.getElementById('headerLastSync').textContent = 'Aguardando planilha diária';
-            document.getElementById('importFilterFeedback').classList.add('hidden');
-            refreshAllUI();
-            closeConfirmModal();
-            showToast('Cache local limpo com sucesso.', 'success');
         }
 
         // ==================== UTILITÁRIOS ====================
