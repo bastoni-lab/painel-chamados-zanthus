@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle de Chamados — OXXO | FORNECEDOR ZANTHUS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SheetJS com fallbacks de CDN + Motor Nativo Offline embutido -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"
+            onerror="loadSheetJsFallback(0)"></script>
+    <script>
+        function loadSheetJsFallback(step) {
+            const urls = [
+                'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+                'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js',
+                'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+            ];
+            if (step >= urls.length) return;
+            const s = document.createElement('script');
+            s.src = urls[step];
+            s.onerror = () => loadSheetJsFallback(step + 1);
+            document.head.appendChild(s);
+        }
+    </script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        oxxo: {
+                            red: '#E30613',
+                            redDark: '#B8040F',
+                            yellow: '#FFD100',
+                            yellowLight: '#FEF9C3',
+                            dark: '#0F172A',
+                            slate: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .drag-active {
+            border-color: #E30613 !important;
+            background-color: #FEF2F2 !important;
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow { animation: spinSlow 1.5s linear infinite; }
+    </style>
+</head>
+<body class="bg-oxxo-slate text-slate-800 font-sans antialiased selection:bg-oxxo-red selection:text-white">
+
+    <!-- ==================== CABEÇALHO SUPERIOR ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <!-- Faixa superior identidade visual OXXO -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-oxxo-red via-oxxo-red to-oxxo-yellow"></div>
+
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+
+                <!-- Logo, Título e Metadados -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="bg-oxxo-red text-white font-extrabold text-xl tracking-tight px-3.5 py-2 rounded-xl shadow-xs border-b-4 border-oxxo-yellow select-none flex items-center gap-1.5 shrink-0">
+                        <span>OXXO</span>
+                        <span class="text-[11px] font-bold bg-white/20 px-1.5 py-0.5 rounded text-white">ITSM</span>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+                                Painel de Controle de Chamados — OXXO | FORNECEDOR ZANTHUS
+                            </h1>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1">
+                            <span id="headerFileName" class="font-medium text-slate-700 flex items-center gap-1">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                Nenhuma base carregada
+                            </span>
+                            <span>•</span>
+                            <span id="headerLastSync">Aguardando planilha diária</span>
+                            <span>•</span>
+                            <!-- Indicador de Status GitHub -->
+                            <button onclick="openGithubModal()" id="githubStatusBadge"
+                                    class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition cursor-pointer">
+                                <span id="githubStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                                <span id="githubStatusText">Configurar GitHub</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Ações (GitHub + Importação + Exportação) -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="file" id="excelFileInput" accept=".xlsx,.xls" onclick="this.value=null" class="hidden" />
+
+                    <!-- Botão Configurar GitHub -->
+                    <button onclick="openGithubModal()"
+                            class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                        <i data-lucide="github" class="w-4 h-4 text-oxxo-yellow"></i>
+                        <span>Configurar GitHub</span>
+                    </button>
+
+                    <!-- Botões Manuais Sync GitHub (visíveis quando configurado) -->
+                    <div id="githubQuickActions" class="hidden flex items-center gap-1.5">
+                        <button onclick="pullFromGithub(true)" title="Baixar dados mais recentes do repositório GitHub"
+                                class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
+                            <i data-lucide="cloud-download" class="w-4 h-4 text-sky-600"></i>
+                            <span class="hidden sm:inline">Puxar</span>
+                        </button>
+                        <button onclick="pushToGithub('Sincronização manual pelo painel')" title="Salvar base atual no repositório GitHub"
+                                class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
+                            <i data-lucide="cloud-upload" class="w-4 h-4 text-emerald-600"></i>
+                            <span class="hidden sm:inline">Salvar</span>
+                        </button>
+                    </div>
+
+                    <!-- Botão Principal: Carregar Planilha (.xlsx) -->
+                    <button id="btnUploadTrigger" onclick="triggerFileSelect()"
+                            class="inline-flex items-center gap-2 bg-oxxo-red hover:bg-oxxo-redDark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer active:scale-[0.99]">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span>Carregar Planilha (.xlsx)</span>
+                    </button>
+
+                    <!-- Exportar Visão -->
+                    <button onclick="exportFilteredExcel()" title="Exportar tabela filtrada para Excel"
+                            class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-xs sm:text-sm px-3 py-2.5 rounded-xl transition cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4 text-slate-500"></i>
+                        <span class="hidden md:inline">Exportar</span>
+                    </button>
+
+                    <!-- Limpar Cache Local -->
+                    <button onclick="requestClearStorage()" title="Limpar cache local do navegador"
+                            class="inline-flex items-center justify-center bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 p-2.5 rounded-xl transition cursor-pointer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- ZONA DE DRAG & DROP + FEEDBACK DE IMPORTAÇÃO & SYNC -->
+        <div id="dropZone"
+             onclick="triggerFileSelect()"
+             class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-4 sm:p-5 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-oxxo-red/70 cursor-pointer">
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-red-50 text-oxxo-red flex items-center justify-center shrink-0">
+                    <i data-lucide="file-up" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-slate-900">
+                        Importação Diária: Arraste e solte a planilha <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-oxxo-red font-mono">oxxo-itsm_*.xlsx</code> aqui
+                    </p>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Filtro exclusivo ativo: somente registros com <strong>Grupo Atribuído = FORNECEDOR ZANTHUS</strong> são importados, comparados pelo <strong>Prefixo</strong> e sincronizados automaticamente com o GitHub.
+                    </p>
+
+                    <!-- Barra de Progresso -->
+                    <div id="importProgressBox" class="hidden mt-2 flex items-center gap-2 text-xs font-semibold text-oxxo-red">
+                        <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                        <span id="importProgressText">Processando planilha...</span>
+                    </div>
+
+                    <!-- Feedback pós-importação -->
+                    <div id="importFilterFeedback" class="hidden mt-2"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                <span id="historyCountBadge" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200/70">
+                    0 cargas registradas
+                </span>
+            </div>
+        </div>
+
+        <!-- ==================== 6 CARDS KPI CLICÁVEIS ==================== -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <!-- KPI 1: Total Zanthus -->
+            <div onclick="applyKpiPreset('ALL')"
+                 class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-slate-300 transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Zanthus</span>
+                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2">
+                    <span id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+                </div>
+                <p id="kpiTotalSub" class="text-[11px] text-slate-500 mt-1">Base completa importada</p>
+            </div>
+
+            <!-- KPI 2: Em Aberto -->
+            <div onclick="applyKpiPreset('OPEN')"
+                 class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-300 transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Em Aberto</span>
+                    <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2">
+                    <span id="kpiOpen" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+                    <span id="kpiOpenPct" class="text-xs font-bold text-amber-600">0%</span>
+                </div>
+                <p id="kpiOpenSub" class="text-[11px] text-slate-500 mt-1">Aguardando solução</p>
+            </div>
+
+            <!-- KPI 3: Novos na Última Carga -->
+            <div onclick="applyKpiPreset('NOVO')"
+                 class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-emerald-300 transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Novos na Carga</span>
+                    <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2">
+                    <span id="kpiNew" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Entraram desde a última carga</p>
+            </div>
+
+            <!-- KPI 4: Alterados na Última Carga -->
+            <div onclick="applyKpiPreset('ALTERADO')"
+                 class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-yellow-400 transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Alterados na Carga</span>
+                    <div class="w-8 h-8 rounded-xl bg-yellow-100 text-amber-800 flex items-center justify-center group-hover:bg-oxxo-yellow group-hover:text-slate-900 transition">
+                        <i data-lucide="git-compare" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2">
+                    <span id="kpiUpdated" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Etapa, resp., prio. ou prazo</p>
+            </div>
+
+            <!-- KPI 5: Crítica & Alta (Em Aberto) -->
+            <div onclick="applyKpiPreset('CRITICAL_HIGH')"
+                 class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-red-300 transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Crítica & Alta</span>
+                    <div class="w-8 h-8 rounded-xl bg-red-50 text-oxxo-red flex items-center justify-center group-hover:bg-oxxo-red group-hover:text-white transition">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2">
+                    <span id="kpiCritical" class="text-2xl sm:text-3xl font-extrabold text-oxxo-red">0</span>
+                    <span id="kpiCriticalBreakdown" class="text-[11px] font-medium text-slate-500"></span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Em aberto de alta urgência</p>
+            </div>
+
+            <!-- KPI 6: Resolvidos -->
+            <div onclick="applyKpiPreset('RESOLVED')"
+                 class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-sky-300 transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Resolvidos</span>
+                    <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2">
+                    <span id="kpiResolved" class="text-2xl sm:text-3xl font-extrabold text-sky-700">0</span>
+                    <span id="kpiResolvedRate" class="text-xs font-bold text-emerald-600">0%</span>
+                </div>
+                <p id="kpiResolvedTodaySub" class="text-[11px] text-slate-500 mt-1">Encerrados na base</p>
+            </div>
+        </section>
+
+        <!-- ==================== 4 GRÁFICOS INTERATIVOS (2x2) ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Gráfico 1: Etapa do Processo -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Chamados por Etapa do Processo</h3>
+                        <p class="text-xs text-slate-500">Clique em uma barra para filtrar a tabela</p>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Fluxo ITSM</span>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="chartStage"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico 2: Distribuição por Prioridade -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Distribuição por Prioridade</h3>
+                        <p class="text-xs text-slate-500">Proporção de criticidade nos chamados filtrados</p>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Criticidade</span>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="chartPriority"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico 3: Top Subcategorias Zanthus -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Top Subcategorias Zanthus</h3>
+                        <p class="text-xs text-slate-500">Zanthus PDV, Manager, Sitef e sistemas correlatos (clique para filtrar)</p>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Subcategorias</span>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="chartSubcategories"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico 4: Evolução das Cargas Diárias -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Evolução das Cargas Diárias (Abertos vs. Resolvidos)</h3>
+                        <p class="text-xs text-slate-500">Histórico acumulativo salvo em <code class="text-[11px]">dados_zanthus.json</code></p>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Histórico</span>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="chartHistoryEvolution"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BARRA DE FILTROS AVANÇADOS ==================== -->
+        <section class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="filter" class="w-4 h-4 text-oxxo-red"></i>
+                    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Filtros Operacionais</h3>
+                    <span id="filteredBadge" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
+                        Exibindo 0 chamados
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 transition">
+                        <input type="checkbox" id="toggleOnlyOpen" checked onchange="applyFilters()" class="w-4 h-4 rounded accent-oxxo-red">
+                        <span class="text-xs font-semibold text-slate-700">Somente Em Aberto</span>
+                    </label>
+
+                    <button onclick="resetFilters()" class="text-xs font-bold text-oxxo-red hover:text-oxxo-redDark hover:underline px-2 py-1 cursor-pointer">
+                        Limpar Filtros
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                <!-- Busca Textual -->
+                <div class="sm:col-span-2 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="filterSearch" oninput="applyFilters()"
+                           placeholder="Buscar Prefixo, Loja/Solicitante, Motivo..."
+                           class="w-full pl-10 pr-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red transition">
+                </div>
+
+                <!-- Etapa do Processo -->
+                <div>
+                    <select id="filterStage" onchange="applyFilters()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                        <option value="">Etapa: Todas</option>
+                    </select>
+                </div>
+
+                <!-- Prioridade -->
+                <div>
+                    <select id="filterPriority" onchange="applyFilters()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                        <option value="">Prioridade: Todas</option>
+                    </select>
+                </div>
+
+                <!-- Subcategoria -->
+                <div>
+                    <select id="filterSubcategory" onchange="applyFilters()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                        <option value="">Subcategoria: Todas</option>
+                    </select>
+                </div>
+
+                <!-- Responsável -->
+                <div>
+                    <select id="filterAssignee" onchange="applyFilters()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                        <option value="">Responsável: Todos</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Linha Secundária: Tag de Alteração -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500">Tag de Alteração:</span>
+                    <button onclick="setChangeTagFilter('ALL')" data-tag="ALL" class="tag-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">Todos</button>
+                    <button onclick="setChangeTagFilter('NOVO')" data-tag="NOVO" class="tag-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer">Novos</button>
+                    <button onclick="setChangeTagFilter('ALTERADO')" data-tag="ALTERADO" class="tag-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 cursor-pointer">Alterados</button>
+                    <button onclick="setChangeTagFilter('RESOLVIDO_HOJE')" data-tag="RESOLVIDO_HOJE" class="tag-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-700 cursor-pointer">Resolvidos Hoje</button>
+                </div>
+                <span id="referenceDateLabel" class="text-xs text-slate-400">Ref. SLA: Hoje</span>
+            </div>
+        </section>
+
+        <!-- ==================== TABELA DE CHAMADOS ==================== -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 select-none">
+                            <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900" onclick="sortBy('prefixo')">
+                                <div class="flex items-center gap-1">Prefixo / Tag <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                            <th class="py-3.5 px-3 cursor-pointer hover:text-slate-900" onclick="sortBy('prioridade')">
+                                <div class="flex items-center gap-1">Prioridade <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                            <th class="py-3.5 px-3 cursor-pointer hover:text-slate-900" onclick="sortBy('solicitante')">
+                                <div class="flex items-center gap-1">Solicitante / Loja <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                            <th class="py-3.5 px-3 cursor-pointer hover:text-slate-900" onclick="sortBy('subcategoria')">
+                                <div class="flex items-center gap-1">Subcategoria / Motivo <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                            <th class="py-3.5 px-3 cursor-pointer hover:text-slate-900" onclick="sortBy('etapa')">
+                                <div class="flex items-center gap-1">Etapa do Processo <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                            <th class="py-3.5 px-3 cursor-pointer hover:text-slate-900" onclick="sortBy('responsavel')">
+                                <div class="flex items-center gap-1">Responsável <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                            <th class="py-3.5 px-3 cursor-pointer hover:text-slate-900" onclick="sortBy('sla')">
+                                <div class="flex items-center gap-1">SLA <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                            <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900" onclick="sortBy('previsao')">
+                                <div class="flex items-center gap-1">Previsão <i data-lucide="arrow-up-down" class="w-3 h-3"></i></div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketsTableBody" class="divide-y divide-slate-100 text-sm">
+                        <!-- Linhas via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="emptyState" class="hidden py-16 px-4 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="inbox" class="w-7 h-7"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-800">Nenhum chamado Zanthus exibido</h4>
+                <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                    Importe sua planilha diária <code class="bg-slate-100 px-1 rounded">.xlsx</code> ou conecte seu repositório GitHub para carregar os dados salvos.
+                </p>
+            </div>
+
+            <!-- Paginação -->
+            <div class="bg-slate-50 px-4 py-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+                <div class="flex items-center gap-2">
+                    <span>Mostrar</span>
+                    <select id="pageSizeSelect" onchange="changePageSize()" class="bg-white border border-slate-200 rounded-lg px-2 py-1 font-medium">
+                        <option value="15">15</option>
+                        <option value="30" selected>30</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <span>por página</span>
+                    <span class="text-slate-400 mx-1">|</span>
+                    <span id="paginationInfo">0 - 0 de 0</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button onclick="prevPage()" id="btnPrevPage" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 font-medium cursor-pointer">
+                        Anterior
+                    </button>
+                    <span id="pageIndicator" class="px-3 py-1.5 font-semibold text-slate-800">Página 1</span>
+                    <button onclick="nextPage()" id="btnNextPage" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 font-medium cursor-pointer">
+                        Próxima
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL DE CONFIGURAÇÃO DO GITHUB ==================== -->
+    <div id="githubModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-oxxo-yellow">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="github" class="w-5 h-5 text-oxxo-yellow"></i>
+                    <h3 class="text-base font-bold">Sincronização com Repositório GitHub</h3>
+                </div>
+                <button onclick="closeGithubModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 leading-relaxed">
+                    <strong>Segurança:</strong> Suas credenciais ficam salvas exclusivamente no <code>localStorage</code> deste navegador e nunca são gravadas no código HTML. Todas as planilhas e anotações serão salvas em formato JSON no seu repositório privado.
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Usuário / Owner do GitHub *</label>
+                        <input type="text" id="ghOwner" placeholder="ex: seu-usuario-github"
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Repositório *</label>
+                        <input type="text" id="ghRepo" value="painel-chamados-zanthus"
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Branch *</label>
+                        <input type="text" id="ghBranch" value="main"
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Caminho do Arquivo JSON *</label>
+                        <input type="text" id="ghPath" value="dados_zanthus.json"
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Personal Access Token (PAT) *</label>
+                    <input type="password" id="ghToken" placeholder="github_pat_..."
+                           class="w-full px-3 py-2 text-sm font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    <p class="text-[11px] text-slate-500 mt-1">
+                        Requer permissão <strong>Contents: Read and write</strong> no repositório selecionado.
+                    </p>
+                </div>
+
+                <div id="ghTestFeedback" class="hidden text-xs p-3 rounded-xl font-medium"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button onclick="disconnectGithub()" type="button"
+                            class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+                        Desconectar
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeGithubModal()" type="button"
+                                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                            Fechar
+                        </button>
+                        <button id="btnTestSaveGithub" onclick="testAndSaveGithubConfig()" type="button"
+                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-oxxo-red hover:bg-oxxo-redDark text-white shadow-xs cursor-pointer">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>Testar Conexão & Salvar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE DETALHES DO CHAMADO ==================== -->
+    <div id="ticketModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="modalPrefixo" class="bg-oxxo-red text-white font-mono font-bold text-sm px-3 py-1 rounded-lg">ITSM-00000</span>
+                    <span id="modalPrioridadeBadge"></span>
+                    <span id="modalDeltaBadge"></span>
+                </div>
+                <button onclick="closeTicketModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+                <!-- Histórico de alterações detectadas entre planilhas -->
+                <div id="modalDiffSection" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5 mb-2.5">
+                        <i data-lucide="history" class="w-4 h-4"></i>
+                        Alterações Detectadas na Última Planilha (Antes → Agora)
+                    </h4>
+                    <div id="modalDiffList" class="space-y-1.5 text-xs text-slate-700"></div>
+                </div>
+
+                <!-- Resumo Principal -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase text-slate-400">Solicitante / Loja</span>
+                        <p id="modalSolicitante" class="text-sm font-bold text-slate-900 mt-0.5">-</p>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase text-slate-400">Área & Processo</span>
+                        <p id="modalAreaProcesso" class="text-sm font-semibold text-slate-800 mt-0.5">-</p>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase text-slate-400">Etapa Atual do Processo</span>
+                        <p id="modalEtapa" class="text-sm font-bold text-oxxo-red mt-0.5">-</p>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase text-slate-400">SLA Consumido</span>
+                        <div id="modalSlaBar" class="mt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Todos os 16 Campos Estruturados -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Grupo Atribuído</span>
+                        <span id="modalGrupo" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Usuário Responsável</span>
+                        <span id="modalResponsavel" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Categoria</span>
+                        <span id="modalCategoria" class="font-medium text-slate-800">-</span>
+                    </div>
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Subcategoria</span>
+                        <span id="modalSubcategoria" class="font-medium text-slate-800">-</span>
+                    </div>
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Tipo da Solicitação</span>
+                        <span id="modalTipo" class="font-medium text-slate-800">-</span>
+                    </div>
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Motivo da Solicitação</span>
+                        <span id="modalMotivo" class="font-medium text-slate-800">-</span>
+                    </div>
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Criado Em</span>
+                        <span id="modalCriadoEm" class="font-mono text-xs text-slate-700">-</span>
+                    </div>
+                    <div class="border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Data de Previsão</span>
+                        <span id="modalPrevisao" class="font-mono text-xs font-semibold text-slate-800">-</span>
+                    </div>
+                    <div class="sm:col-span-2 border-b border-slate-100 pb-2">
+                        <span class="text-xs text-slate-400 block">Atualizado Em (ITSM)</span>
+                        <span id="modalAtualizadoEm" class="font-mono text-xs text-slate-700">-</span>
+                    </div>
+                </div>
+
+                <!-- Anotação de Acompanhamento (Sincronizada com GitHub) -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="modalAnalystNote" class="text-xs font-bold text-blue-950 flex items-center gap-1.5">
+                            <i data-lucide="sticky-note" class="w-3.5 h-3.5 text-blue-600"></i>
+                            Anotação de Acompanhamento (Salva localmente + GitHub)
+                        </label>
+                        <span id="noteSavedStatus" class="text-[11px] text-emerald-600 font-semibold hidden">Salvo!</span>
+                    </div>
+                    <textarea id="modalAnalystNote" rows="2"
+                              placeholder="Ex: Cobrado Zanthus em 14/12; aguardando retorno da loja..."
+                              class="w-full text-xs p-2.5 rounded-lg border border-blue-200 bg-white focus:outline-none focus:border-blue-500"></textarea>
+                    <div class="flex justify-end mt-2">
+                        <button onclick="saveAnalystNote()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+                            Salvar & Sincronizar Anotação
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE CONFIRMAÇÃO DE LIMPEZA ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center gap-3 text-red-600 mb-3">
+                <div class="p-2.5 bg-red-50 rounded-xl">
+                    <i data-lucide="alert-octagon" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-900">Limpar Cache Local?</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-5">
+                Isso limpará os chamados armazenados no cache local deste navegador (os arquivos já salvos no seu repositório GitHub não serão apagados). Deseja continuar?
+            </p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                    Cancelar
+                </button>
+                <button onclick="confirmClearStorage()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">
+                    Limpar Cache Local
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs font-medium max-w-md">
+            <i id="toastIcon" data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toastMessage">Operação concluída</span>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        const TARGET_GROUP = 'FORNECEDOR ZANTHUS';
+
+        // Chaves de armazenamento local
+        const STORAGE_KEY_DB = 'oxxo_zanthus_db_v3';
+        const STORAGE_KEY_GH_CONFIG = 'oxxo_zanthus_github_cfg_v1';
+
+        // Estado principal unificado (espelhado em dados_zanthus.json no GitHub)
+        let dbState = {
+            tickets: [],       // Lista atual de chamados FORNECEDOR ZANTHUS
+            notes: {},         // { "ITSM-43048": "Texto da anotação..." }
+            history: [],       // [{ date, timestamp, fileName, total, open, resolved, novos, alterados, resolvidosNoDia }]
+            lastMeta: {
+                fileName: '',
+                loadedAt: '',
+                importedCount: 0,
+                ignoredCount: 0
+            }
+        };
+
+        let githubConfig = null; // { owner, repo, branch, path, token }
+        let filteredTickets = [];
+        let activeTagFilter = 'ALL'; // 'ALL' | 'NOVO' | 'ALTERADO' | 'RESOLVIDO_HOJE'
+        let currentModalPrefixo = null;
+        let referenceNow = new Date();
+
+        // Paginação e Ordenação
+        let currentPage = 1;
+        let pageSize = 30;
+        let sortField = 'urgency';
+        let sortAsc = true;
+
+        // Instâncias Chart.js
+        let chartStageInstance = null;
+        let chartPriorityInstance = null;
+        let chartSubcategoriesInstance = null;
+        let chartHistoryEvolutionInstance = null;
+
+        // ==================== INICIALIZAÇÃO ====================
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (window.lucide) lucide.createIcons();
+            setupDragAndDrop();
+            loadGithubConfigFromStorage();
+            loadDbFromLocalStorage();
+
+            // Se GitHub estiver configurado, sincroniza automaticamente ao abrir
+            if (githubConfig && githubConfig.token && githubConfig.owner && githubConfig.repo) {
+                await pullFromGithub(false);
+            }
+        });
+
+        function triggerFileSelect() {
+            const input = document.getElementById('excelFileInput');
+            input.value = '';
+            input.click();
+        }
+
+        // ==================== INTEGRAÇÃO GITHUB REST API ====================
+        function loadGithubConfigFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_GH_CONFIG);
+                if (raw) {
+                    githubConfig = JSON.parse(raw);
+                    updateGithubStatusUI('connected', `GitHub: ${githubConfig.owner}/${githubConfig.repo}`);
+                    document.getElementById('githubQuickActions').classList.remove('hidden');
+                } else {
+                    updateGithubStatusUI('unconfigured', 'Configurar GitHub');
+                }
+            } catch (e) {
+                console.warn('Erro ao ler configuração GitHub:', e);
+            }
+        }
+
+        function updateGithubStatusUI(state, text) {
+            const badge = document.getElementById('githubStatusBadge');
+            const dot = document.getElementById('githubStatusDot');
+            const label = document.getElementById('githubStatusText');
+
+            label.textContent = text;
+            dot.classList.remove('animate-spin-slow', 'bg-slate-400', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500');
+
+            if (state === 'connected') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
+                dot.classList.add('bg-emerald-500');
+            } else if (state === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 transition cursor-pointer';
+                dot.classList.add('bg-amber-500');
+            } else if (state === 'error') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition cursor-pointer';
+                dot.classList.add('bg-rose-500');
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition cursor-pointer';
+                dot.classList.add('bg-slate-400');
+            }
+        }
+
+        function openGithubModal() {
+            if (githubConfig) {
+                document.getElementById('ghOwner').value = githubConfig.owner || '';
+                document.getElementById('ghRepo').value = githubConfig.repo || 'painel-chamados-zanthus';
+                document.getElementById('ghBranch').value = githubConfig.branch || 'main';
+                document.getElementById('ghPath').value = githubConfig.path || 'dados_zanthus.json';
+                document.getElementById('ghToken').value = githubConfig.token || '';
+            }
+            document.getElementById('ghTestFeedback').classList.add('hidden');
+            document.getElementById('githubModal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeGithubModal() {
+            document.getElementById('githubModal').classList.add('hidden');
+        }
+
+        function disconnectGithub() {
+            localStorage.removeItem(STORAGE_KEY_GH_CONFIG);
+            githubConfig = null;
+            document.getElementById('githubQuickActions').classList.add('hidden');
+            updateGithubStatusUI('unconfigured', 'Configurar GitHub');
+            closeGithubModal();
+            showToast('Desconectado do GitHub neste navegador.', 'success');
+        }
+
+        // Codificação e decodificação Base64 UTF-8 segura para acentos em português
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binString = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binString += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binString);
+        }
+
+        function base64ToUtf8(base64Str) {
+            const clean = base64Str.replace(/\s/g, '');
+            const binString = atob(clean);
+            const bytes = new Uint8Array(binString.length);
+            for (let i = 0; i < binString.length; i++) {
+                bytes[i] = binString.charCodeAt(i);
+            }
+            return new TextDecoder('utf-8').decode(bytes);
+        }
+
+        async function testAndSaveGithubConfig() {
+            const owner = document.getElementById('ghOwner').value.trim();
+            const repo = document.getElementById('ghRepo').value.trim() || 'painel-chamados-zanthus';
+            const branch = document.getElementById('ghBranch').value.trim() || 'main';
+            const path = document.getElementById('ghPath').value.trim() || 'dados_zanthus.json';
+            const token = document.getElementById('ghToken').value.trim();
+            const feedback = document.getElementById('ghTestFeedback');
+            const btn = document.getElementById('btnTestSaveGithub');
+
+            if (!owner || !repo || !token) {
+                feedback.textContent = 'Preencha o Usuário/Owner, Repositório e Personal Access Token.';
+                feedback.className = 'text-xs p-3 rounded-xl font-medium bg-rose-50 text-rose-700 border border-rose-200';
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+            feedback.textContent = 'Validando credenciais e acesso ao repositório...';
+            feedback.className = 'text-xs p-3 rounded-xl font-medium bg-slate-100 text-slate-700';
+            feedback.classList.remove('hidden');
+
+            try {
+                const headers = {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json'
+                };
+
+                // 1. Valida Token (/user)
+                const userRes = await fetch('https://api.github.com/user', { headers });
+                if (!userRes.ok) {
+                    throw new Error('Token inválido ou expirado (HTTP ' + userRes.status + ').');
+                }
+
+                // 2. Valida acesso ao repositório
+                const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, { headers });
+                if (!repoRes.ok) {
+                    throw new Error(`Repositório "${owner}/${repo}" não encontrado ou sem permissão.`);
+                }
+
+                // Salva configuração no localStorage
+                githubConfig = { owner, repo, branch, path, token };
+                localStorage.setItem(STORAGE_KEY_GH_CONFIG, JSON.stringify(githubConfig));
+                document.getElementById('githubQuickActions').classList.remove('hidden');
+                updateGithubStatusUI('connected', `GitHub: ${owner}/${repo}`);
+
+                feedback.textContent = 'Conexão validada! Verificando dados existentes no repositório...';
+                feedback.className = 'text-xs p-3 rounded-xl font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+
+                // 3. Tenta puxar dados_zanthus.json caso já exista; se não existir e houver dados locais, envia!
+                const pulled = await pullFromGithub(false);
+                if (!pulled && dbState.tickets.length > 0) {
+                    await pushToGithub('Carga inicial Zanthus pelo painel');
+                }
+
+                setTimeout(() => {
+                    closeGithubModal();
+                    showToast('GitHub conectado e sincronizado com sucesso!', 'success');
+                }, 700);
+            } catch (err) {
+                feedback.textContent = err.message || 'Falha ao conectar ao GitHub.';
+                feedback.className = 'text-xs p-3 rounded-xl font-medium bg-rose-50 text-rose-700 border border-rose-200';
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+            }
+        }
+
+        async function pullFromGithub(notifyUser = true) {
+            if (!githubConfig || !githubConfig.token) {
+                if (notifyUser) showToast('Configure o GitHub primeiro.', 'error');
+                return false;
+            }
+
+            updateGithubStatusUI('syncing', 'Sincronizando GitHub...');
+
+            try {
+                const { owner, repo, branch, path, token } = githubConfig;
+                const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+
+                const res = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (res.status === 404) {
+                    updateGithubStatusUI('connected', `GitHub: ${owner}/${repo} (Novo)`);
+                    if (notifyUser) showToast('Arquivo ainda não existe no repositório. Importe uma planilha para criá-lo.', 'success');
+                    return false;
+                }
+
+                if (!res.ok) {
+                    throw new Error(`Erro HTTP ${res.status} ao ler do GitHub.`);
+                }
+
+                const fileData = await res.json();
+                const jsonText = base64ToUtf8(fileData.content);
+                const remoteDb = JSON.parse(jsonText);
+
+                if (remoteDb && Array.isArray(remoteDb.tickets)) {
+                    dbState = {
+                        tickets: remoteDb.tickets.filter(t => isTargetZanthusGroup(t.grupo)),
+                        notes: remoteDb.notes || {},
+                        history: Array.isArray(remoteDb.history) ? remoteDb.history : [],
+                        lastMeta: remoteDb.lastMeta || dbState.lastMeta
+                    };
+                    saveDbToLocalStorage();
+                    refreshAllUI();
+                }
+
+                updateGithubStatusUI('connected', `GitHub: Sincronizado`);
+                if (notifyUser) showToast('Dados atualizados a partir do GitHub!', 'success');
+                return true;
+            } catch (err) {
+                console.error('Erro pullFromGithub:', err);
+                updateGithubStatusUI('error', 'GitHub: Erro de leitura');
+                if (notifyUser) showToast('Falha ao baixar do GitHub: ' + err.message, 'error');
+                return false;
+            }
+        }
+
+        async function pushToGithub(customMessage = null) {
+            if (!githubConfig || !githubConfig.token) return false;
+
+            updateGithubStatusUI('syncing', 'Salvando no GitHub...');
+
+            try {
+                const { owner, repo, branch, path, token } = githubConfig;
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+                const headers = {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                };
+
+                // 1. Verifica se o arquivo já existe para obter o SHA atual
+                let currentSha = null;
+                const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers });
+                if (checkRes.ok) {
+                    const existing = await checkRes.json();
+                    currentSha = existing.sha;
+                }
+
+                // 2. Serializa o estado completo em JSON formatado e converte para Base64 UTF-8
+                const payloadObj = {
+                    updatedAt: new Date().toISOString(),
+                    scope: TARGET_GROUP,
+                    lastMeta: dbState.lastMeta,
+                    history: dbState.history,
+                    notes: dbState.notes,
+                    tickets: dbState.tickets
+                };
+                const contentBase64 = utf8ToBase64(JSON.stringify(payloadObj, null, 2));
+
+                const nowStr = formatDateTimeBR(new Date());
+                const commitMessage = customMessage || `Atualização diária Zanthus - ${nowStr}`;
+
+                const body = {
+                    message: commitMessage,
+                    content: contentBase64,
+                    branch: branch
+                };
+                if (currentSha) body.sha = currentSha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(body)
+                });
+
+                if (!putRes.ok) {
+                    const errJson = await putRes.json().catch(() => ({}));
+                    throw new Error(errJson.message || `Erro HTTP ${putRes.status} ao gravar no GitHub.`);
+                }
+
+                updateGithubStatusUI('connected', `GitHub: Salvo (${nowStr.split(' ')[1]})`);
+                return true;
+            } catch (err) {
+                console.error('Erro pushToGithub:', err);
+                updateGithubStatusUI('error', 'GitHub: Erro ao salvar');
+                showToast('Aviso: salvo localmente, mas falhou ao enviar ao GitHub: ' + err.message, 'error');
+                return false;
+            }
+        }
+
+        // ==================== DRAG & DROP E UPLOAD DE EXCEL ====================
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('excelFileInput');
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(ev => {
+                dropZone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); }, false);
+            });
+            ['dragenter', 'dragover'].forEach(ev => {
+                dropZone.addEventListener(ev, () => dropZone.classList.add('drag-active'), false);
+            });
+            ['dragleave', 'drop'].forEach(ev => {
+                dropZone.addEventListener(ev, () => dropZone.classList.remove('drag-active'), false);
+            });
+
+            dropZone.addEventListener('drop', e => {
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    processUploadedFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', e => {
+                if (e.target.files && e.target.files.length > 0) {
+                    processUploadedFile(e.target.files[0]);
+                }
+            });
+        }
+
+        // Motor nativo offline de leitura .xlsx (ZIP + sharedStrings.xml + sheet1.xml)
+        async function parseXlsxNatively(arrayBuffer) {
+            const view = new DataView(arrayBuffer);
+            const bytes = new Uint8Array(arrayBuffer);
+            const decoder = new TextDecoder('utf-8');
+
+            let eocdOffset = -1;
+            const minOffset = Math.max(0, bytes.length - 65558);
+            for (let i = bytes.length - 22; i >= minOffset; i--) {
+                if (view.getUint32(i, true) === 0x06054b50) {
+                    eocdOffset = i;
+                    break;
+                }
+            }
+            if (eocdOffset === -1) throw new Error('Arquivo .xlsx inválido.');
+
+            const totalEntries = view.getUint16(eocdOffset + 10, true);
+            const cdOffset = view.getUint32(eocdOffset + 16, true);
+
+            const entries = {};
+            let ptr = cdOffset;
+            for (let i = 0; i < totalEntries; i++) {
+                if (view.getUint32(ptr, true) !== 0x02014b50) break;
+                const compression = view.getUint16(ptr + 10, true);
+                const compressedSize = view.getUint32(ptr + 20, true);
+                const fileNameLen = view.getUint16(ptr + 28, true);
+                const extraLen = view.getUint16(ptr + 30, true);
+                const commentLen = view.getUint16(ptr + 32, true);
+                const localHeaderOffset = view.getUint32(ptr + 42, true);
+
+                const fileName = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + fileNameLen));
+                entries[fileName] = { compression, compressedSize, localHeaderOffset };
+                ptr += 46 + fileNameLen + extraLen + commentLen;
+            }
+
+            async function extractEntryText(entryName) {
+                const entry = entries[entryName];
+                if (!entry) return null;
+                const lh = entry.localHeaderOffset;
+                const fnLen = view.getUint16(lh + 26, true);
+                const exLen = view.getUint16(lh + 28, true);
+                const dataStart = lh + 30 + fnLen + exLen;
+                const compressedData = bytes.subarray(dataStart, dataStart + entry.compressedSize);
+
+                if (entry.compression === 0) return decoder.decode(compressedData);
+                if (entry.compression === 8) {
+                    const ds = new DecompressionStream('deflate-raw');
+                    const writer = ds.writable.getWriter();
+                    writer.write(compressedData);
+                    writer.close();
+                    const buf = await new Response(ds.readable).arrayBuffer();
+                    return decoder.decode(buf);
+                }
+                throw new Error('Compressão não suportada.');
+            }
+
+            const sharedStrings = [];
+            const ssXml = await extractEntryText('xl/sharedStrings.xml');
+            if (ssXml) {
+                const doc = new DOMParser().parseFromString(ssXml, 'application/xml');
+                const siNodes = doc.getElementsByTagName('si');
+                for (let i = 0; i < siNodes.length; i++) {
+                    const tNodes = siNodes[i].getElementsByTagName('t');
+                    let text = '';
+                    for (let j = 0; j < tNodes.length; j++) text += tNodes[j].textContent || '';
+                    sharedStrings.push(text);
+                }
+            }
+
+            let targetSheetPath = 'xl/worksheets/sheet1.xml';
+            const wbXml = await extractEntryText('xl/workbook.xml');
+            const relsXml = await extractEntryText('xl/_rels/workbook.xml.rels');
+            if (wbXml && relsXml) {
+                const wbDoc = new DOMParser().parseFromString(wbXml, 'application/xml');
+                const relsDoc = new DOMParser().parseFromString(relsXml, 'application/xml');
+                const relMap = {};
+                const relNodes = relsDoc.getElementsByTagName('Relationship');
+                for (let i = 0; i < relNodes.length; i++) {
+                    relMap[relNodes[i].getAttribute('Id')] = relNodes[i].getAttribute('Target');
+                }
+                const sheets = wbDoc.getElementsByTagName('sheet');
+                for (let i = 0; i < sheets.length; i++) {
+                    const name = sheets[i].getAttribute('name') || '';
+                    const rId = sheets[i].getAttribute('r:id') || sheets[i].getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+                    const target = relMap[rId];
+                    if (target && (name.trim().toLowerCase() === 'results' || i === 0)) {
+                        targetSheetPath = target.startsWith('/') ? target.slice(1) : (target.startsWith('xl/') ? target : 'xl/' + target);
+                        if (name.trim().toLowerCase() === 'results') break;
+                    }
+                }
+            }
+
+            const sheetXml = await extractEntryText(targetSheetPath) || await extractEntryText('xl/worksheets/sheet1.xml');
+            if (!sheetXml) throw new Error('Aba da planilha não encontrada.');
+
+            function colLettersToIndex(letters) {
+                let col = 0;
+                for (let i = 0; i < letters.length; i++) col = col * 26 + (letters.charCodeAt(i) - 64);
+                return col - 1;
+            }
+
+            const sheetDoc = new DOMParser().parseFromString(sheetXml, 'application/xml');
+            const rowNodes = sheetDoc.getElementsByTagName('row');
+            const matrix = [];
+
+            for (let r = 0; r < rowNodes.length; r++) {
+                const rowCells = [];
+                const cNodes = rowNodes[r].getElementsByTagName('c');
+                for (let c = 0; c < cNodes.length; c++) {
+                    const cell = cNodes[c];
+                    const ref = cell.getAttribute('r') || '';
+                    const lettersMatch = ref.match(/^[A-Z]+/);
+                    const colIdx = lettersMatch ? colLettersToIndex(lettersMatch[0]) : c;
+                    const type = cell.getAttribute('t');
+
+                    let val = '';
+                    if (type === 'inlineStr') {
+                        const tNodes = cell.getElementsByTagName('t');
+                        for (let k = 0; k < tNodes.length; k++) val += tNodes[k].textContent || '';
+                    } else {
+                        const vNode = cell.getElementsByTagName('v')[0];
+                        if (vNode) {
+                            const rawV = vNode.textContent || '';
+                            if (type === 's') val = sharedStrings[parseInt(rawV, 10)] ?? '';
+                            else if (type === 'b') val = rawV === '1' ? 'TRUE' : 'FALSE';
+                            else if (type === 'str') val = rawV;
+                            else {
+                                const num = Number(rawV);
+                                val = (!isNaN(num) && rawV.trim() !== '') ? num : rawV;
+                            }
+                        }
+                    }
+                    rowCells[colIdx] = val;
+                }
+                matrix.push(rowCells);
+            }
+
+            if (matrix.length < 2) return [];
+            const headers = matrix[0].map(h => String(h ?? '').trim());
+            const rows = [];
+            for (let r = 1; r < matrix.length; r++) {
+                const line = matrix[r];
+                if (!line || line.every(v => v === undefined || v === null || String(v).trim() === '')) continue;
+                const obj = {};
+                headers.forEach((h, idx) => {
+                    if (h) obj[h] = line[idx] !== undefined ? line[idx] : '';
+                });
+                rows.push(obj);
+            }
+            return rows;
+        }
+
+        function setLoadingState(isLoading, text = 'Processando planilha...') {
+            const box = document.getElementById('importProgressBox');
+            const label = document.getElementById('importProgressText');
+            const btn = document.getElementById('btnUploadTrigger');
+            if (isLoading) {
+                label.textContent = text;
+                box.classList.remove('hidden');
+                btn.classList.add('opacity-75', 'pointer-events-none');
+            } else {
+                box.classList.add('hidden');
+                btn.classList.remove('opacity-75', 'pointer-events-none');
+            }
+        }
+
+        function normalizeTextKey(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toUpperCase();
+        }
+
+        function isTargetZanthusGroup(groupValue) {
+            const norm = normalizeTextKey(groupValue);
+            return norm === TARGET_GROUP || norm.includes('FORNECEDOR ZANTHUS');
+        }
+
+        function processUploadedFile(file) {
+            setLoadingState(true, `Lendo "${file.name}"...`);
+            const reader = new FileReader();
+
+            reader.onerror = () => {
+                setLoadingState(false);
+                showToast('Não foi possível ler o arquivo selecionado.', 'error');
+            };
+
+            reader.onload = async (e) => {
+                try {
+                    const arrayBuffer = e.target.result;
+                    let rawRows = [];
+
+                    if (typeof XLSX !== 'undefined') {
+                        try {
+                            const wb = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array', cellDates: false });
+                            const sheetName = wb.SheetNames.find(n => n.trim().toLowerCase() === 'results') || wb.SheetNames[0];
+                            rawRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: '' });
+                        } catch (sheetErr) {
+                            rawRows = await parseXlsxNatively(arrayBuffer);
+                        }
+                    } else {
+                        rawRows = await parseXlsxNatively(arrayBuffer);
+                    }
+
+                    if (!rawRows || rawRows.length === 0) {
+                        setLoadingState(false);
+                        showToast('A planilha está vazia ou sem linhas válidas.', 'error');
+                        return;
+                    }
+
+                    const allValid = rawRows.map((r, i) => normalizeRow(r, i)).filter(t => t.prefixo);
+                    const zanthusOnly = allValid.filter(t => isTargetZanthusGroup(t.grupo));
+                    const ignoredCount = allValid.length - zanthusOnly.length;
+
+                    if (zanthusOnly.length === 0) {
+                        setLoadingState(false);
+                        showToast(`Nenhum chamado do FORNECEDOR ZANTHUS encontrado (${allValid.length} linhas lidas).`, 'error');
+                        return;
+                    }
+
+                    await ingestDailySpreadsheet(zanthusOnly, file.name, ignoredCount);
+                    setLoadingState(false);
+
+                    const msg = `${zanthusOnly.length} chamados Zanthus importados • ${ignoredCount} de outros grupos ignorados`;
+                    showToast(msg, 'success');
+                } catch (err) {
+                    console.error('Erro na importação:', err);
+                    setLoadingState(false);
+                    showToast('Erro ao processar planilha: ' + (err.message || 'formato inválido'), 'error');
+                }
+            };
+
+            reader.readAsArrayBuffer(file);
+        }
+
+        // ==================== NORMALIZAÇÃO DOS 16 CAMPOS ====================
+        function getColValue(row, names) {
+            const keys = Object.keys(row);
+            for (const target of names) {
+                const normTarget = normalizeTextKey(target);
+                const found = keys.find(k => normalizeTextKey(k) === normTarget);
+                if (found !== undefined && row[found] !== null && row[found] !== undefined) {
+                    return String(row[found]).trim();
+                }
+            }
+            return '';
+        }
+
+        function getRawColValue(row, names) {
+            const keys = Object.keys(row);
+            for (const target of names) {
+                const normTarget = normalizeTextKey(target);
+                const found = keys.find(k => normalizeTextKey(k) === normTarget);
+                if (found !== undefined) return row[found];
+            }
+            return '';
+        }
+
+        function parseFlexibleDate(val) {
+            if (!val && val !== 0) return null;
+            if (val instanceof Date && !isNaN(val)) return val;
+
+            if (typeof val === 'number' || (!isNaN(val) && String(val).trim() !== '' && !String(val).includes('-') && !String(val).includes('/'))) {
+                const serial = parseFloat(val);
+                if (serial > 20000 && serial < 90000) {
+                    const utcDays = Math.floor(serial - 25569);
+                    const dateInfo = new Date(utcDays * 86400 * 1000);
+                    const fractionalDay = serial - Math.floor(serial) + 0.0000001;
+                    let totalSeconds = Math.floor(86400 * fractionalDay);
+                    const seconds = totalSeconds % 60;
+                    totalSeconds -= seconds;
+                    const hours = Math.floor(totalSeconds / 3600);
+                    const minutes = Math.floor(totalSeconds / 60) % 60;
+                    return new Date(dateInfo.getUTCFullYear(), dateInfo.getUTCMonth(), dateInfo.getUTCDate(), hours, minutes, seconds);
+                }
+            }
+
+            const str = String(val).trim();
+            if (!str || str === '-' || str.toLowerCase() === 'nan') return null;
+
+            const brMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+            if (brMatch) {
+                const [, d, m, y, hh = '0', mm = '0', ss = '0'] = brMatch;
+                return new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss));
+            }
+
+            const isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+            if (isoMatch) {
+                const [, y, m, d, hh = '0', mm = '0', ss = '0'] = isoMatch;
+                return new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss));
+            }
+
+            const fb = new Date(str);
+            return isNaN(fb) ? null : fb;
+        }
+
+        function formatDateTimeBR(dateObj) {
+            if (!dateObj || isNaN(dateObj)) return '-';
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(dateObj.getDate())}/${pad(dateObj.getMonth() + 1)}/${dateObj.getFullYear()} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+        }
+
+        function parseSlaPercent(val) {
+            if (val === '' || val === null || val === undefined) return 0;
+            if (typeof val === 'number') {
+                return val <= 2 && val > 0 && String(val).includes('.') ? Math.round(val * 100) : Math.round(val);
+            }
+            const cleaned = String(val).replace('%', '').replace(',', '.').trim();
+            const num = parseFloat(cleaned);
+            return isNaN(num) ? 0 : Math.round(num);
+        }
+
+        function normalizeRow(row, idx) {
+            const criadoRaw = getRawColValue(row, ['Criado Em', 'Criado em']);
+            const previsaoRaw = getRawColValue(row, ['Data de Previsão', 'Data de Previsao']);
+            const atualizadoRaw = getRawColValue(row, ['Atualizado Em', 'Atualizado em']);
+
+            const criadoDate = parseFlexibleDate(criadoRaw);
+            const previsaoDate = parseFlexibleDate(previsaoRaw);
+            const atualizadoDate = parseFlexibleDate(atualizadoRaw);
+
+            const rawResp = getColValue(row, ['Usuário Responsável', 'Usuario Responsavel']);
+
+            return {
+                id: idx,
+                area: getColValue(row, ['Área', 'Area']) || 'NÃO INFORMADO',
+                prefixo: getColValue(row, ['Prefixo']),
+                etapa: getColValue(row, ['Etapa do Processo']) || 'Triagem',
+                processo: getColValue(row, ['Processo']) || 'Incidente',
+                prioridade: getColValue(row, ['Prioridade']) || 'Média',
+                sla: parseSlaPercent(getRawColValue(row, ['SLA Consumido'])),
+                grupo: getColValue(row, ['Grupo Atribuído', 'Grupo Atribuido']) || 'SEM GRUPO',
+                responsavel: rawResp ? rawResp : 'Sem Responsável',
+                solicitante: getColValue(row, ['Solicitante']) || 'Não informado',
+                categoria: getColValue(row, ['Categoria']) || 'Outros',
+                subcategoria: getColValue(row, ['Subcategoria']) || 'Sem Subcategoria',
+                tipo: getColValue(row, ['Tipo da Solicitação', 'Tipo da Solicitacao']) || '-',
+                motivo: getColValue(row, ['Motivo da Solicitação', 'Motivo da Solicitacao']) || '-',
+                criadoEm: criadoDate ? criadoDate.getTime() : 0,
+                criadoEmStr: criadoDate ? formatDateTimeBR(criadoDate) : (String(criadoRaw) || '-'),
+                previsao: previsaoDate ? previsaoDate.getTime() : 0,
+                previsaoStr: previsaoDate ? formatDateTimeBR(previsaoDate) : (String(previsaoRaw) || '-'),
+                atualizadoEm: atualizadoDate ? atualizadoDate.getTime() : 0,
+                atualizadoEmStr: atualizadoDate ? formatDateTimeBR(atualizadoDate) : (String(atualizadoRaw) || '-'),
+                statusChange: 'MANTIDO', // 'NOVO' | 'ALTERADO' | 'RESOLVIDO_HOJE' | 'MANTIDO'
+                changeDetails: []
+            };
+        }
+
+        // ==================== MESCLAGEM INTELIGENTE & HISTÓRICO DIÁRIO ====================
+        async function ingestDailySpreadsheet(newZanthusTickets, fileName, ignoredCount) {
+            const prevMap = new Map();
+            dbState.tickets.forEach(t => prevMap.set(t.prefixo, t));
+
+            let novos = 0;
+            let alterados = 0;
+            let resolvidosNoDia = 0;
+
+            if (prevMap.size > 0) {
+                newZanthusTickets.forEach(curr => {
+                    const prev = prevMap.get(curr.prefixo);
+                    if (!prev) {
+                        curr.statusChange = 'NOVO';
+                        curr.changeDetails = [];
+                        novos++;
+                    } else {
+                        const details = [];
+                        if (prev.etapa !== curr.etapa) {
+                            details.push({ field: 'Etapa do Processo', before: prev.etapa, after: curr.etapa });
+                        }
+                        if (prev.responsavel !== curr.responsavel) {
+                            details.push({ field: 'Usuário Responsável', before: prev.responsavel, after: curr.responsavel });
+                        }
+                        if (prev.prioridade !== curr.prioridade) {
+                            details.push({ field: 'Prioridade', before: prev.prioridade, after: curr.prioridade });
+                        }
+                        if (prev.previsaoStr !== curr.previsaoStr) {
+                            details.push({ field: 'Data de Previsão', before: prev.previsaoStr, after: curr.previsaoStr });
+                        }
+
+                        if (details.length > 0) {
+                            curr.changeDetails = details;
+                            if (prev.etapa !== 'Resolvido' && curr.etapa === 'Resolvido') {
+                                curr.statusChange = 'RESOLVIDO_HOJE';
+                                resolvidosNoDia++;
+                            } else {
+                                curr.statusChange = 'ALTERADO';
+                                alterados++;
+                            }
+                        } else {
+                            curr.statusChange = 'MANTIDO';
+                            curr.changeDetails = [];
+                        }
+                    }
+                });
+            }
+
+            const now = new Date();
+            const nowStr = formatDateTimeBR(now);
+            const dateOnly = nowStr.split(' ')[0];
+            const openCount = newZanthusTickets.filter(t => t.etapa !== 'Resolvido').length;
+            const resolvedCount = newZanthusTickets.length - openCount;
+
+            // Atualiza ou adiciona snapshot diário no histórico acumulativo
+            const snapshot = {
+                date: dateOnly,
+                timestamp: nowStr,
+                fileName: fileName,
+                total: newZanthusTickets.length,
+                open: openCount,
+                resolved: resolvedCount,
+                novos: novos,
+                alterados: alterados,
+                resolvidosNoDia: resolvidosNoDia
+            };
+
+            const existingDayIdx = dbState.history.findIndex(h => h.date === dateOnly);
+            if (existingDayIdx >= 0) {
+                dbState.history[existingDayIdx] = snapshot;
+            } else {
+                dbState.history.push(snapshot);
+            }
+
+            dbState.tickets = newZanthusTickets;
+            dbState.lastMeta = {
+                fileName: fileName,
+                loadedAt: nowStr,
+                importedCount: newZanthusTickets.length,
+                ignoredCount: ignoredCount
+            };
+
+            saveDbToLocalStorage();
+            refreshAllUI();
+
+            // Sincroniza automaticamente com o GitHub se estiver conectado
+            if (githubConfig && githubConfig.token) {
+                setLoadingState(true, 'Sincronizando dados com o GitHub...');
+                await pushToGithub(`Atualização diária Zanthus - ${nowStr}`);
+                setLoadingState(false);
+            }
+        }
+
+        // ==================== PERSISTÊNCIA LOCAL ====================
+        function saveDbToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_DB, JSON.stringify(dbState));
+            } catch (e) {
+                console.warn('Cache local cheio:', e);
+            }
+        }
+
+        function loadDbFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_DB);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    dbState = {
+                        tickets: Array.isArray(parsed.tickets) ? parsed.tickets.filter(t => isTargetZanthusGroup(t.grupo)) : [],
+                        notes: parsed.notes || {},
+                        history: Array.isArray(parsed.history) ? parsed.history : [],
+                        lastMeta: parsed.lastMeta || dbState.lastMeta
+                    };
+                }
+            } catch (e) {
+                console.warn('Erro ao restaurar base local:', e);
+            }
+            refreshAllUI();
+        }
+
+        function refreshAllUI() {
+            // Calcula data de referência SLA a partir da planilha
+            let maxTs = 0;
+            dbState.tickets.forEach(t => {
+                if (t.atualizadoEm > maxTs) maxTs = t.atualizadoEm;
+                if (t.criadoEm > maxTs) maxTs = t.criadoEm;
+            });
+            referenceNow = maxTs > 0 ? new Date(maxTs) : new Date();
+            document.getElementById('referenceDateLabel').textContent = `Ref. SLA: ${formatDateTimeBR(referenceNow)}`;
+
+            // Atualiza cabeçalho e feedback
+            if (dbState.lastMeta && dbState.lastMeta.fileName) {
+                document.getElementById('headerFileName').innerHTML = `<i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i> ${escapeHtml(dbState.lastMeta.fileName)} (${dbState.tickets.length} chamados Zanthus)`;
+                document.getElementById('headerLastSync').textContent = `Última carga: ${dbState.lastMeta.loadedAt}`;
+
+                const fb = document.getElementById('importFilterFeedback');
+                fb.className = 'text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg mt-2';
+                fb.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> <span>${dbState.lastMeta.importedCount} chamados FORNECEDOR ZANTHUS carregados • ${dbState.lastMeta.ignoredCount || 0} de outros grupos ignorados</span>`;
+            }
+
+            document.getElementById('historyCountBadge').textContent = `${dbState.history.length} carga(s) diária(s) no histórico`;
+
+            populateFilterDropdowns();
+            applyFilters();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ==================== FILTROS, KPIs E ORDENAÇÃO ====================
+        function isTicketOverdue(t) {
+            if (t.etapa === 'Resolvido') return false;
+            return t.previsao > 0 && t.previsao < referenceNow.getTime();
+        }
+
+        function populateFilterDropdowns() {
+            const fill = (id, label, values) => {
+                const sel = document.getElementById(id);
+                const prev = sel.value;
+                const unique = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+                sel.innerHTML = `<option value="">${label}: Todos</option>` +
+                    unique.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+                if (unique.includes(prev)) sel.value = prev;
+            };
+
+            fill('filterStage', 'Etapa', dbState.tickets.map(t => t.etapa));
+            fill('filterPriority', 'Prioridade', dbState.tickets.map(t => t.prioridade));
+            fill('filterSubcategory', 'Subcategoria', dbState.tickets.map(t => t.subcategoria));
+
+            const respSel = document.getElementById('filterAssignee');
+            const prevResp = respSel.value;
+            const rawResp = [...new Set(dbState.tickets.map(t => t.responsavel).filter(Boolean))];
+            const hasUnassigned = rawResp.includes('Sem Responsável');
+            const named = rawResp.filter(r => r !== 'Sem Responsável').sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+            let html = `<option value="">Responsável: Todos</option>`;
+            if (hasUnassigned) html += `<option value="SEM_RESPONSAVEL">⚠️ Sem Responsável</option>`;
+            html += named.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+            respSel.innerHTML = html;
+            if (prevResp) respSel.value = prevResp;
+        }
+
+        function setChangeTagFilter(tag) {
+            activeTagFilter = tag;
+            document.querySelectorAll('.tag-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-tag') === tag) {
+                    btn.className = 'tag-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer';
+                } else {
+                    btn.className = 'tag-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+                }
+            });
+            if (tag === 'RESOLVIDO_HOJE') {
+                document.getElementById('toggleOnlyOpen').checked = false;
+            }
+            applyFilters();
+        }
+
+        function applyKpiPreset(preset) {
+            resetFilters();
+            if (preset === 'ALL') {
+                document.getElementById('toggleOnlyOpen').checked = false;
+            } else if (preset === 'OPEN') {
+                document.getElementById('toggleOnlyOpen').checked = true;
+            } else if (preset === 'NOVO') {
+                document.getElementById('toggleOnlyOpen').checked = false;
+                setChangeTagFilter('NOVO');
+                return;
+            } else if (preset === 'ALTERADO') {
+                document.getElementById('toggleOnlyOpen').checked = false;
+                setChangeTagFilter('ALTERADO');
+                return;
+            } else if (preset === 'CRITICAL_HIGH') {
+                document.getElementById('toggleOnlyOpen').checked = true;
+                filteredTickets = dbState.tickets.filter(t => t.etapa !== 'Resolvido' && (t.prioridade === 'Crítica' || t.prioridade === 'Alta'));
+                sortTicketsArray();
+                document.getElementById('filteredBadge').textContent = `Exibindo ${filteredTickets.length} (Crítica & Alta)`;
+                currentPage = 1;
+                renderCharts(filteredTickets);
+                renderTable();
+                return;
+            } else if (preset === 'RESOLVED') {
+                document.getElementById('toggleOnlyOpen').checked = false;
+                document.getElementById('filterStage').value = 'Resolvido';
+            }
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('filterSearch').value.trim().toLowerCase();
+            const stage = document.getElementById('filterStage').value;
+            const priority = document.getElementById('filterPriority').value;
+            const subcat = document.getElementById('filterSubcategory').value;
+            const assignee = document.getElementById('filterAssignee').value;
+            const onlyOpen = document.getElementById('toggleOnlyOpen').checked;
+
+            filteredTickets = dbState.tickets.filter(t => {
+                if (onlyOpen && t.etapa === 'Resolvido') return false;
+                if (activeTagFilter !== 'ALL' && t.statusChange !== activeTagFilter) return false;
+                if (stage && t.etapa !== stage) return false;
+                if (priority && t.prioridade !== priority) return false;
+                if (subcat && t.subcategoria !== subcat) return false;
+
+                if (assignee === 'SEM_RESPONSAVEL') {
+                    if (t.responsavel !== 'Sem Responsável') return false;
+                } else if (assignee && t.responsavel !== assignee) {
+                    return false;
+                }
+
+                if (search) {
+                    const hay = `${t.prefixo} ${t.solicitante} ${t.responsavel} ${t.subcategoria} ${t.tipo} ${t.motivo}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+
+            sortTicketsArray();
+            document.getElementById('filteredBadge').textContent = `Exibindo ${filteredTickets.length} de ${dbState.tickets.length} chamados`;
+            currentPage = 1;
+
+            updateKPIs(dbState.tickets);
+            renderCharts(filteredTickets.length > 0 ? filteredTickets : dbState.tickets);
+            renderTable();
+        }
+
+        function resetFilters() {
+            document.getElementById('filterSearch').value = '';
+            document.getElementById('filterStage').value = '';
+            document.getElementById('filterPriority').value = '';
+            document.getElementById('filterSubcategory').value = '';
+            document.getElementById('filterAssignee').value = '';
+            document.getElementById('toggleOnlyOpen').checked = true;
+            activeTagFilter = 'ALL';
+            document.querySelectorAll('.tag-filter-btn').forEach(btn => {
+                btn.className = btn.getAttribute('data-tag') === 'ALL'
+                    ? 'tag-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer'
+                    : 'tag-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+            });
+            applyFilters();
+        }
+
+        function sortBy(field) {
+            if (sortField === field) sortAsc = !sortAsc;
+            else { sortField = field; sortAsc = true; }
+            sortTicketsArray();
+            renderTable();
+        }
+
+        function sortTicketsArray() {
+            const prioRank = { 'Crítica': 4, 'Alta': 3, 'Média': 2, 'Baixa': 1 };
+            filteredTickets.sort((a, b) => {
+                if (sortField === 'urgency') {
+                    const openA = a.etapa === 'Resolvido' ? 1 : 0;
+                    const openB = b.etapa === 'Resolvido' ? 1 : 0;
+                    if (openA !== openB) return openA - openB;
+                    const pDiff = (prioRank[b.prioridade] || 0) - (prioRank[a.prioridade] || 0);
+                    if (pDiff !== 0) return pDiff;
+                    return b.sla - a.sla;
+                }
+                let vA = a[sortField];
+                let vB = b[sortField];
+                if (sortField === 'prioridade') {
+                    vA = prioRank[vA] || 0;
+                    vB = prioRank[vB] || 0;
+                }
+                if (typeof vA === 'string') {
+                    return sortAsc ? vA.localeCompare(vB, 'pt-BR') : vB.localeCompare(vA, 'pt-BR');
+                }
+                return sortAsc ? (vA - vB) : (vB - vA);
+            });
+        }
+
+        function updateKPIs(dataset) {
+            const total = dataset.length;
+            const openTickets = dataset.filter(t => t.etapa !== 'Resolvido');
+            const resolvedTickets = dataset.filter(t => t.etapa === 'Resolvido');
+            const newCount = dataset.filter(t => t.statusChange === 'NOVO').length;
+            const updatedCount = dataset.filter(t => t.statusChange === 'ALTERADO').length;
+            const resolvedToday = dataset.filter(t => t.statusChange === 'RESOLVIDO_HOJE').length;
+
+            const critCount = openTickets.filter(t => t.prioridade === 'Crítica').length;
+            const highCount = openTickets.filter(t => t.prioridade === 'Alta').length;
+
+            document.getElementById('kpiTotal').textContent = total.toLocaleString('pt-BR');
+            document.getElementById('kpiOpen').textContent = openTickets.length.toLocaleString('pt-BR');
+            document.getElementById('kpiOpenPct').textContent = total > 0 ? `${Math.round((openTickets.length / total) * 100)}%` : '0%';
+            document.getElementById('kpiNew').textContent = newCount.toLocaleString('pt-BR');
+            document.getElementById('kpiUpdated').textContent = updatedCount.toLocaleString('pt-BR');
+            document.getElementById('kpiCritical').textContent = (critCount + highCount).toLocaleString('pt-BR');
+            document.getElementById('kpiCriticalBreakdown').textContent = `(${critCount} Crít / ${highCount} Alta)`;
+
+            document.getElementById('kpiResolved').textContent = resolvedTickets.length.toLocaleString('pt-BR');
+            document.getElementById('kpiResolvedRate').textContent = total > 0 ? `${Math.round((resolvedTickets.length / total) * 100)}%` : '0%';
+            document.getElementById('kpiResolvedTodaySub').textContent = resolvedToday > 0 ? `+${resolvedToday} resolvidos na última carga` : 'Encerrados na base';
+        }
+
+        // ==================== GRÁFICOS (CHART.JS) ====================
+        function renderCharts(dataset) {
+            if (typeof Chart === 'undefined') return;
+
+            // 1. Etapa do Processo
+            const stageCounts = {};
+            dataset.forEach(t => { stageCounts[t.etapa] = (stageCounts[t.etapa] || 0) + 1; });
+            const stageEntries = Object.entries(stageCounts).sort((a, b) => b[1] - a[1]);
+
+            if (chartStageInstance) chartStageInstance.destroy();
+            chartStageInstance = new Chart(document.getElementById('chartStage'), {
+                type: 'bar',
+                data: {
+                    labels: stageEntries.map(e => e[0]),
+                    datasets: [{
+                        label: 'Chamados',
+                        data: stageEntries.map(e => e[1]),
+                        backgroundColor: stageEntries.map(e => e[0] === 'Resolvido' ? '#10B981' : (e[0].includes('Triagem') ? '#FFD100' : '#E30613')),
+                        borderRadius: 6,
+                        barThickness: 20
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    onClick: (_, els) => {
+                        if (els.length > 0) {
+                            const st = stageEntries[els[0].index][0];
+                            if (st === 'Resolvido') document.getElementById('toggleOnlyOpen').checked = false;
+                            document.getElementById('filterStage').value = st;
+                            applyFilters();
+                        }
+                    },
+                    scales: {
+                        x: { grid: { color: '#F1F5F9' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+                    }
+                }
+            });
+
+            // 2. Prioridade
+            const prioOrder = ['Crítica', 'Alta', 'Média', 'Baixa'];
+            const prioColors = { 'Crítica': '#E30613', 'Alta': '#F97316', 'Média': '#FFD100', 'Baixa': '#38BDF8' };
+            const prioCounts = prioOrder.map(p => dataset.filter(t => t.prioridade === p).length);
+
+            if (chartPriorityInstance) chartPriorityInstance.destroy();
+            chartPriorityInstance = new Chart(document.getElementById('chartPriority'), {
+                type: 'doughnut',
+                data: {
+                    labels: prioOrder,
+                    datasets: [{
+                        data: prioCounts,
+                        backgroundColor: prioOrder.map(p => prioColors[p]),
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 } } } },
+                    onClick: (_, els) => {
+                        if (els.length > 0) {
+                            document.getElementById('filterPriority').value = prioOrder[els[0].index];
+                            applyFilters();
+                        }
+                    }
+                }
+            });
+
+            // 3. Top Subcategorias Zanthus
+            const subMap = {};
+            dataset.forEach(t => {
+                const s = t.subcategoria || 'Sem Subcategoria';
+                if (!subMap[s]) subMap[s] = { open: 0, resolved: 0, total: 0 };
+                if (t.etapa === 'Resolvido') subMap[s].resolved++;
+                else subMap[s].open++;
+                subMap[s].total++;
+            });
+            const topSub = Object.entries(subMap).sort((a, b) => b[1].total - a[1].total).slice(0, 8);
+
+            if (chartSubcategoriesInstance) chartSubcategoriesInstance.destroy();
+            chartSubcategoriesInstance = new Chart(document.getElementById('chartSubcategories'), {
+                type: 'bar',
+                data: {
+                    labels: topSub.map(s => s[0].length > 26 ? s[0].slice(0, 26) + '...' : s[0]),
+                    datasets: [
+                        { label: 'Em Aberto', data: topSub.map(s => s[1].open), backgroundColor: '#E30613', borderRadius: 4 },
+                        { label: 'Resolvido', data: topSub.map(s => s[1].resolved), backgroundColor: '#CBD5E1', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                    onClick: (_, els) => {
+                        if (els.length > 0) {
+                            document.getElementById('filterSubcategory').value = topSub[els[0].index][0];
+                            applyFilters();
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { color: '#F1F5F9' } },
+                        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+                    }
+                }
+            });
+
+            // 4. Evolução das Cargas Diárias (dbState.history)
+            const hist = dbState.history.slice(-15);
+            if (chartHistoryEvolutionInstance) chartHistoryEvolutionInstance.destroy();
+            chartHistoryEvolutionInstance = new Chart(document.getElementById('chartHistoryEvolution'), {
+                type: 'line',
+                data: {
+                    labels: hist.length > 0 ? hist.map(h => h.date) : ['Sem histórico'],
+                    datasets: [
+                        {
+                            label: 'Em Aberto',
+                            data: hist.length > 0 ? hist.map(h => h.open) : [0],
+                            borderColor: '#E30613',
+                            backgroundColor: 'rgba(227, 6, 19, 0.12)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4
+                        },
+                        {
+                            label: 'Resolvidos',
+                            data: hist.length > 0 ? hist.map(h => h.resolved) : [0],
+                            borderColor: '#10B981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { grid: { color: '#F1F5F9' }, beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+        }
+
+        // ==================== RENDERIZAÇÃO DA TABELA ====================
+        function renderTable() {
+            const tbody = document.getElementById('ticketsTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filteredTickets.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                updatePaginationControls(0, 0, 0);
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const total = filteredTickets.length;
+            const totalPages = Math.max(1, Math.ceil(total / pageSize));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIdx = (currentPage - 1) * pageSize;
+            const endIdx = Math.min(startIdx + pageSize, total);
+            const slice = filteredTickets.slice(startIdx, endIdx);
+
+            tbody.innerHTML = slice.map(t => {
+                const overdue = isTicketOverdue(t);
+                const hasNote = Boolean(dbState.notes[t.prefixo]);
+
+                return `
+                    <tr onclick="openTicketModal('${escapeHtml(t.prefixo)}')"
+                        class="hover:bg-slate-50 transition-colors cursor-pointer group ${overdue ? 'bg-rose-50/35' : ''}">
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-mono font-bold text-xs text-slate-900 group-hover:text-oxxo-red transition">
+                                    ${escapeHtml(t.prefixo)}
+                                </span>
+                                ${getChangeTagBadgeHtml(t.statusChange)}
+                                ${hasNote ? '<span title="Possui anotação" class="text-blue-600"><i data-lucide="sticky-note" class="w-3.5 h-3.5"></i></span>' : ''}
+                            </div>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">${escapeHtml(t.processo)} • ${escapeHtml(t.area)}</span>
+                        </td>
+
+                        <td class="py-3 px-3 whitespace-nowrap">${getPriorityBadgeHtml(t.prioridade)}</td>
+
+                        <td class="py-3 px-3 max-w-[200px]">
+                            <div class="text-xs font-bold text-slate-800 truncate" title="${escapeHtml(t.solicitante)}">
+                                ${escapeHtml(t.solicitante)}
+                            </div>
+                            <div class="text-[11px] text-slate-400 truncate">${escapeHtml(t.categoria)}</div>
+                        </td>
+
+                        <td class="py-3 px-3 max-w-[260px]">
+                            <div class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(t.subcategoria)}</div>
+                            <div class="text-[11px] text-slate-500 truncate" title="${escapeHtml(t.motivo)}">
+                                ${escapeHtml(t.motivo)}
+                            </div>
+                        </td>
+
+                        <td class="py-3 px-3 whitespace-nowrap">${getStageBadgeHtml(t.etapa)}</td>
+
+                        <td class="py-3 px-3 max-w-[180px]">
+                            <div class="text-xs font-semibold ${t.responsavel === 'Sem Responsável' ? 'text-amber-700' : 'text-slate-800'} truncate">
+                                ${escapeHtml(t.responsavel)}
+                            </div>
+                        </td>
+
+                        <td class="py-3 px-3 whitespace-nowrap">${getSlaProgressHtml(t.sla, t.etapa === 'Resolvido')}</td>
+
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <div class="font-mono text-xs ${overdue ? 'text-rose-600 font-bold' : 'text-slate-700'}">
+                                ${escapeHtml(t.previsaoStr)}
+                            </div>
+                            ${overdue ? '<span class="inline-block text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded mt-0.5">Vencido</span>' : ''}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            updatePaginationControls(startIdx + 1, endIdx, total);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updatePaginationControls(start, end, total) {
+            document.getElementById('paginationInfo').textContent = `${start} - ${end} de ${total}`;
+            const totalPages = Math.max(1, Math.ceil(total / pageSize));
+            document.getElementById('pageIndicator').textContent = `Página ${currentPage} de ${totalPages}`;
+            document.getElementById('btnPrevPage').disabled = currentPage <= 1;
+            document.getElementById('btnNextPage').disabled = currentPage >= totalPages;
+        }
+
+        function prevPage() { if (currentPage > 1) { currentPage--; renderTable(); } }
+        function nextPage() { if (currentPage < Math.ceil(filteredTickets.length / pageSize)) { currentPage++; renderTable(); } }
+        function changePageSize() { pageSize = parseInt(document.getElementById('pageSizeSelect').value, 10); currentPage = 1; renderTable(); }
+
+        // ==================== BADGES VISUAIS ====================
+        function getPriorityBadgeHtml(prio) {
+            const map = {
+                'Crítica': 'bg-red-100 text-red-800 border-red-200',
+                'Alta': 'bg-orange-100 text-orange-800 border-orange-200',
+                'Média': 'bg-amber-100 text-amber-800 border-amber-200',
+                'Baixa': 'bg-sky-100 text-sky-800 border-sky-200'
+            };
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${map[prio] || 'bg-slate-100 text-slate-700 border-slate-200'}">${escapeHtml(prio)}</span>`;
+        }
+
+        function getStageBadgeHtml(stage) {
+            let cls = 'bg-slate-100 text-slate-700';
+            if (stage === 'Resolvido') cls = 'bg-emerald-100 text-emerald-800';
+            else if (stage.includes('Triagem')) cls = 'bg-amber-100 text-amber-800';
+            else if (stage.includes('Fornecedor')) cls = 'bg-purple-100 text-purple-800';
+            else if (stage.toLowerCase().includes('atendimento')) cls = 'bg-blue-100 text-blue-800';
+            return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold ${cls}">${escapeHtml(stage)}</span>`;
+        }
+
+        function getChangeTagBadgeHtml(tag) {
+            if (tag === 'NOVO') return `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500 text-white uppercase">Novo</span>`;
+            if (tag === 'ALTERADO') return `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-oxxo-yellow text-slate-900 uppercase">Alterado</span>`;
+            if (tag === 'RESOLVIDO_HOJE') return `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-sky-500 text-white uppercase">Resolvido Hoje</span>`;
+            return '';
+        }
+
+        function getSlaProgressHtml(sla, isResolved) {
+            const pct = Math.min(Math.max(sla, 0), 100);
+            let bar = 'bg-emerald-500';
+            let txt = 'text-slate-700';
+            if (!isResolved) {
+                if (sla >= 100) { bar = 'bg-rose-600'; txt = 'text-rose-600 font-bold'; }
+                else if (sla >= 80) { bar = 'bg-amber-500'; txt = 'text-amber-700 font-bold'; }
+            } else {
+                bar = 'bg-slate-400';
+            }
+            return `
+                <div class="w-20">
+                    <div class="text-[11px] mb-1 ${txt}">${sla}%</div>
+                    <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full ${bar} rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== MODAL DE DETALHES & ANOTAÇÕES ====================
+        function openTicketModal(prefixo) {
+            const t = dbState.tickets.find(item => item.prefixo === prefixo);
+            if (!t) return;
+
+            currentModalPrefixo = prefixo;
+            document.getElementById('modalPrefixo').textContent = t.prefixo;
+            document.getElementById('modalPrioridadeBadge').innerHTML = getPriorityBadgeHtml(t.prioridade);
+            document.getElementById('modalDeltaBadge').innerHTML = getChangeTagBadgeHtml(t.statusChange);
+
+            document.getElementById('modalSolicitante').textContent = t.solicitante;
+            document.getElementById('modalAreaProcesso').textContent = `${t.area} • ${t.processo}`;
+            document.getElementById('modalEtapa').textContent = t.etapa;
+            document.getElementById('modalSlaBar').innerHTML = getSlaProgressHtml(t.sla, t.etapa === 'Resolvido');
+
+            document.getElementById('modalGrupo').textContent = t.grupo;
+            document.getElementById('modalResponsavel').textContent = t.responsavel;
+            document.getElementById('modalCategoria').textContent = t.categoria;
+            document.getElementById('modalSubcategoria').textContent = t.subcategoria;
+            document.getElementById('modalTipo').textContent = t.tipo;
+            document.getElementById('modalMotivo').textContent = t.motivo;
+            document.getElementById('modalCriadoEm').textContent = t.criadoEmStr;
+            document.getElementById('modalPrevisao').textContent = t.previsaoStr;
+            document.getElementById('modalAtualizadoEm').textContent = t.atualizadoEmStr;
+
+            const diffSec = document.getElementById('modalDiffSection');
+            const diffList = document.getElementById('modalDiffList');
+            if (t.changeDetails && t.changeDetails.length > 0) {
+                diffSec.classList.remove('hidden');
+                diffList.innerHTML = t.changeDetails.map(c => `
+                    <div class="flex flex-wrap items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-amber-200/70">
+                        <span class="font-bold text-slate-800">${escapeHtml(c.field)}:</span>
+                        <span class="line-through text-slate-400">${escapeHtml(c.before)}</span>
+                        <span class="text-amber-600 font-bold">→</span>
+                        <span class="font-semibold text-emerald-700">${escapeHtml(c.after)}</span>
+                    </div>
+                `).join('');
+            } else {
+                diffSec.classList.add('hidden');
+            }
+
+            document.getElementById('modalAnalystNote').value = dbState.notes[prefixo] || '';
+            document.getElementById('noteSavedStatus').classList.add('hidden');
+            document.getElementById('ticketModal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticketModal').classList.add('hidden');
+            currentModalPrefixo = null;
+        }
+
+        async function saveAnalystNote() {
+            if (!currentModalPrefixo) return;
+            const prefixo = currentModalPrefixo;
+            const text = document.getElementById('modalAnalystNote').value.trim();
+
+            if (text) dbState.notes[prefixo] = text;
+            else delete dbState.notes[prefixo];
+
+            saveDbToLocalStorage();
+            renderTable();
+
+            const status = document.getElementById('noteSavedStatus');
+            status.classList.remove('hidden');
+            setTimeout(() => status.classList.add('hidden'), 2500);
+
+            if (githubConfig && githubConfig.token) {
+                await pushToGithub(`Anotação atualizada no chamado ${prefixo}`);
+                showToast(`Anotação de ${prefixo} salva e sincronizada no GitHub!`, 'success');
+            } else {
+                showToast(`Anotação de ${prefixo} salva localmente.`, 'success');
+            }
+        }
+
+        // ==================== EXPORTAÇÃO EXCEL / JSON ====================
+        function exportFilteredExcel() {
+            if (filteredTickets.length === 0) {
+                showToast('Não há chamados filtrados para exportar.', 'error');
+                return;
+            }
+            const rows = filteredTickets.map(t => ({
+                'Tag Alteração': t.statusChange,
+                'Área': t.area,
+                'Prefixo': t.prefixo,
+                'Etapa do Processo': t.etapa,
+                'Processo': t.processo,
+                'Prioridade': t.prioridade,
+                'SLA Consumido (%)': t.sla,
+                'Grupo Atribuído': t.grupo,
+                'Usuário Responsável': t.responsavel,
+                'Solicitante': t.solicitante,
+                'Categoria': t.categoria,
+                'Subcategoria': t.subcategoria,
+                'Tipo da Solicitação': t.tipo,
+                'Motivo da Solicitação': t.motivo,
+                'Criado Em': t.criadoEmStr,
+                'Data de Previsão': t.previsaoStr,
+                'Atualizado Em': t.atualizadoEmStr,
+                'Anotação Analista': dbState.notes[t.prefixo] || ''
+            }));
+
+            if (typeof XLSX !== 'undefined') {
+                const ws = XLSX.utils.json_to_sheet(rows);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Zanthus_OXXO');
+                XLSX.writeFile(wb, `oxxo-zanthus-${new Date().toISOString().slice(0, 10)}.xlsx`);
+                showToast('Planilha exportada com sucesso!', 'success');
+            } else {
+                const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `oxxo-zanthus-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                showToast('Exportado em JSON.', 'success');
+            }
+        }
+
+        // ==================== LIMPEZA DE CACHE ====================
+        function requestClearStorage() { document.getElementById('confirmModal').classList.remove('hidden'); }
+        function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); }
+        function confirmClearStorage() {
+            localStorage.removeItem(STORAGE_KEY_DB);
+            dbState = { tickets: [], notes: {}, history: [], lastMeta: { fileName: '', loadedAt: '', importedCount: 0, ignoredCount: 0 } };
+            document.getElementById('headerFileName').innerHTML = `<i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-slate-400"></i> Nenhuma base carregada`;
+            document.getElementById('headerLastSync').textContent = 'Aguardando planilha diária';
+            document.getElementById('importFilterFeedback').classList.add('hidden');
+            refreshAllUI();
+            closeConfirmModal();
+            showToast('Cache local limpo com sucesso.', 'success');
+        }
+
+        // ==================== UTILITÁRIOS ====================
+        function escapeHtml(str) {
+            if (!str && str !== 0) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toastMessage');
+            const icon = document.getElementById('toastIcon');
+
+            msg.textContent = message;
+            icon.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle');
+            icon.className = type === 'error' ? 'w-4 h-4 text-rose-400 shrink-0' : 'w-4 h-4 text-emerald-400 shrink-0';
+
+            toast.classList.remove('hidden');
+            requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+            if (window.lucide) lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3800);
+        }
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeTicketModal();
+                closeGithubModal();
+                closeConfirmModal();
+            }
+        });
+    </script>
+</body>
+</html>
