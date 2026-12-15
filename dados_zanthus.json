@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-15T17:11:44.478Z",
+  "updatedAt": "2026-12-15T18:38:07.698Z",
   "scope": "FORNECEDOR ZANTHUS",
   "lastMeta": {
     "fileName": "oxxo-itsm_1--todos-os-registros_20261215171111.xlsx",
-    "loadedAt": "15/12/2026 14:11",
+    "loadedAt": "15/12/2026 15:38",
     "importedCount": 392,
     "ignoredCount": 1431
   },
@@ -21,14 +21,14 @@
     },
     {
       "date": "15/12/2026",
-      "timestamp": "2026-12-15T17:11:43.867Z",
+      "timestamp": "2026-12-15T18:38:06.803Z",
       "fileName": "oxxo-itsm_1--todos-os-registros_20261215171111.xlsx",
       "total": 392,
       "open": 61,
       "resolved": 331,
-      "novos": 24,
+      "novos": 0,
       "alterados": 0,
-      "resolvidosNoDia": 31
+      "resolvidosNoDia": 0
     }
   ],
   "notes": {},
@@ -54,7 +54,7 @@
       "previsaoStr": "18/12/2026 14:02",
       "atualizadoEm": 1797353971000,
       "atualizadoEmStr": "15/12/2026 13:59",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -78,7 +78,7 @@
       "previsaoStr": "15/12/2026 17:53",
       "atualizadoEm": 1797353602000,
       "atualizadoEmStr": "15/12/2026 13:53",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -102,7 +102,7 @@
       "previsaoStr": "18/12/2026 10:45",
       "atualizadoEm": 1797353103000,
       "atualizadoEmStr": "15/12/2026 13:45",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -126,7 +126,7 @@
       "previsaoStr": "15/12/2026 21:45",
       "atualizadoEm": 1797353103000,
       "atualizadoEmStr": "15/12/2026 13:45",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -150,7 +150,7 @@
       "previsaoStr": "15/12/2026 21:28",
       "atualizadoEm": 1797352121000,
       "atualizadoEmStr": "15/12/2026 13:28",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -174,7 +174,7 @@
       "previsaoStr": "18/12/2026 13:30",
       "atualizadoEm": 1797352057000,
       "atualizadoEmStr": "15/12/2026 13:27",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -198,7 +198,7 @@
       "previsaoStr": "18/12/2026 13:29",
       "atualizadoEm": 1797351970000,
       "atualizadoEmStr": "15/12/2026 13:26",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -222,7 +222,7 @@
       "previsaoStr": "18/12/2026 13:27",
       "atualizadoEm": 1797351857000,
       "atualizadoEmStr": "15/12/2026 13:24",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -246,7 +246,7 @@
       "previsaoStr": "18/12/2026 13:17",
       "atualizadoEm": 1797351629000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -270,7 +270,7 @@
       "previsaoStr": "15/12/2026 17:03",
       "atualizadoEm": 1797351626000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -294,7 +294,7 @@
       "previsaoStr": "15/12/2026 16:48",
       "atualizadoEm": 1797351624000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -318,7 +318,7 @@
       "previsaoStr": "18/12/2026 12:26",
       "atualizadoEm": 1797351586000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -342,7 +342,7 @@
       "previsaoStr": "15/12/2026 16:23",
       "atualizadoEm": 1797351586000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -366,7 +366,7 @@
       "previsaoStr": "15/12/2026 15:48",
       "atualizadoEm": 1797351583000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -390,7 +390,7 @@
       "previsaoStr": "15/12/2026 19:37",
       "atualizadoEm": 1797351586000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -414,7 +414,7 @@
       "previsaoStr": "15/12/2026 15:33",
       "atualizadoEm": 1797351586000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -438,7 +438,7 @@
       "previsaoStr": "15/12/2026 19:32",
       "atualizadoEm": 1797351585000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -462,7 +462,7 @@
       "previsaoStr": "16/12/2026 03:30",
       "atualizadoEm": 1797351585000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -486,7 +486,7 @@
       "previsaoStr": "15/12/2026 15:25",
       "atualizadoEm": 1797351581000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -510,7 +510,7 @@
       "previsaoStr": "15/12/2026 15:07",
       "atualizadoEm": 1797351623000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -534,7 +534,7 @@
       "previsaoStr": "15/12/2026 19:03",
       "atualizadoEm": 1797351622000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -558,7 +558,7 @@
       "previsaoStr": "18/12/2026 11:03",
       "atualizadoEm": 1797351621000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -582,7 +582,7 @@
       "previsaoStr": "15/12/2026 18:56",
       "atualizadoEm": 1797351621000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -654,7 +654,7 @@
       "previsaoStr": "18/12/2026 10:18",
       "atualizadoEm": 1797351611000,
       "atualizadoEmStr": "15/12/2026 13:20",
-      "statusChange": "NOVO",
+      "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
@@ -726,29 +726,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797354298000,
       "atualizadoEmStr": "15/12/2026 14:04",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Alta",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 09:29",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 118,
@@ -771,24 +750,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797353591000,
       "atualizadoEmStr": "15/12/2026 13:53",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 09:05",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 119,
@@ -811,29 +774,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797353438000,
       "atualizadoEmStr": "15/12/2026 13:50",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Alta",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 09:05",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 121,
@@ -856,24 +798,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797353159000,
       "atualizadoEmStr": "15/12/2026 13:45",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 08:56",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 128,
@@ -896,24 +822,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797352278000,
       "atualizadoEmStr": "15/12/2026 13:31",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 08:33",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 135,
@@ -936,24 +846,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797351810000,
       "atualizadoEmStr": "15/12/2026 13:23",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 08:02",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 136,
@@ -976,24 +870,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797351566000,
       "atualizadoEmStr": "15/12/2026 13:19",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 07:56",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 140,
@@ -1040,24 +918,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797352464000,
       "atualizadoEmStr": "15/12/2026 13:34",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 07:39",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 143,
@@ -1080,29 +942,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797351016000,
       "atualizadoEmStr": "15/12/2026 13:10",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Média"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 07:35",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 147,
@@ -1125,29 +966,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797349985000,
       "atualizadoEmStr": "15/12/2026 12:53",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Média"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 07:15",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 148,
@@ -1170,24 +990,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797349567000,
       "atualizadoEmStr": "15/12/2026 12:46",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 07:02",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 149,
@@ -1210,24 +1014,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797349435000,
       "atualizadoEmStr": "15/12/2026 12:43",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "18/12/2026 07:02",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 151,
@@ -1298,24 +1086,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797348826000,
       "atualizadoEmStr": "15/12/2026 12:33",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 21:25",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 185,
@@ -1338,29 +1110,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797348766000,
       "atualizadoEmStr": "15/12/2026 12:32",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Alta",
-          "after": "Média"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 21:23",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 186,
@@ -1383,24 +1134,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797348689000,
       "atualizadoEmStr": "15/12/2026 12:31",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 21:21",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 187,
@@ -1423,29 +1158,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797348543000,
       "atualizadoEmStr": "15/12/2026 12:29",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 21:20",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 189,
@@ -1468,24 +1182,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797348268000,
       "atualizadoEmStr": "15/12/2026 12:24",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 20:51",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 191,
@@ -1508,24 +1206,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797348178000,
       "atualizadoEmStr": "15/12/2026 12:22",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 20:40",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 192,
@@ -1548,24 +1230,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797348075000,
       "atualizadoEmStr": "15/12/2026 12:21",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 20:39",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 193,
@@ -1588,24 +1254,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797347967000,
       "atualizadoEmStr": "15/12/2026 12:19",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 20:29",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 194,
@@ -1628,24 +1278,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797347804000,
       "atualizadoEmStr": "15/12/2026 12:16",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 20:26",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 196,
@@ -1668,24 +1302,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797353817000,
       "atualizadoEmStr": "15/12/2026 13:56",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 20:18",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 198,
@@ -1708,24 +1326,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797347621000,
       "atualizadoEmStr": "15/12/2026 12:13",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 20:16",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 199,
@@ -1748,29 +1350,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797347331000,
       "atualizadoEmStr": "15/12/2026 12:08",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 15:00",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 203,
@@ -1793,24 +1374,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797347068000,
       "atualizadoEmStr": "15/12/2026 12:04",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 19:54",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 207,
@@ -1833,24 +1398,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797346757000,
       "atualizadoEmStr": "15/12/2026 11:59",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 19:22",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 214,
@@ -1897,29 +1446,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797344691000,
       "atualizadoEmStr": "15/12/2026 11:24",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 18:23",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 218,
@@ -1942,29 +1470,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797345020000,
       "atualizadoEmStr": "15/12/2026 11:30",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Média"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "17/12/2026 18:20",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 219,
@@ -1987,24 +1494,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797344591000,
       "atualizadoEmStr": "15/12/2026 11:23",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 18:18",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 220,
@@ -2027,29 +1518,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797344500000,
       "atualizadoEmStr": "15/12/2026 11:21",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 18:13",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 224,
@@ -2072,29 +1542,8 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797344204000,
       "atualizadoEmStr": "15/12/2026 11:16",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 18:04",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
       "id": 226,
