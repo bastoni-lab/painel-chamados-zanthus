@@ -172,6 +172,12 @@
                 <i data-lucide="clock-4" class="w-4 h-4"></i>
                 <span>Entradas & Resolvidos por Horário / Analista</span>
             </button>
+            <button id="tabBtnTriageSla" onclick="switchDashboardTab('triageSla')"
+                    class="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-oxxo-red"></i>
+                <span>Triagem Sem Responsável & Risco de SLA</span>
+                <span id="navTriageBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-red-100 text-oxxo-red">0</span>
+            </button>
         </div>
     </nav>
 
@@ -742,6 +748,247 @@
             </section>
 
         </div><!-- Fim tabViewHourly -->
+
+        <!-- ==================== ABA 3: TRIAGEM SEM RESPONSÁVEL & RISCO DE SLA ==================== -->
+        <div id="tabViewTriageSla" class="hidden space-y-6">
+
+            <!-- Cabeçalho & Filtros da Aba -->
+            <section class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-red-50 text-oxxo-red flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
+                                    Monitoramento Crítico: Triagem Sem Responsável & SLA Prestes a Vencer
+                                </h2>
+                                <span id="triageRefTimeBadge" class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">
+                                    Ref. SLA: Hoje
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Mensura chamados abertos sem analista atribuído (com foco em <strong>Triagem</strong>), ordenados pelos prazos mais críticos e SLA próximo do vencimento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="resetTriageSlaFilters()" class="text-xs font-bold text-oxxo-red hover:underline px-2.5 py-1.5 cursor-pointer">
+                            Restaurar Padrão
+                        </button>
+                        <button onclick="exportTriageSlaExcel()" class="inline-flex items-center gap-1.5 bg-oxxo-red hover:bg-oxxo-redDark text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Exportar Alerta Triagem (.xlsx)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtros Específicos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+                    <!-- Escopo de Etapa -->
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Etapa do Processo</label>
+                        <select id="trFilterStage" onchange="renderTriageSlaView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-semibold">
+                            <option value="TRIAGEM_ONLY" selected>Somente em Triagem</option>
+                            <option value="ALL_OPEN">Todas as Etapas em Aberto</option>
+                        </select>
+                    </div>
+
+                    <!-- Escopo de Responsável -->
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Responsável</label>
+                        <select id="trFilterAssigneeMode" onchange="renderTriageSlaView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-semibold">
+                            <option value="UNASSIGNED" selected>Somente Sem Responsável</option>
+                            <option value="ALL">Com ou Sem Responsável</option>
+                        </select>
+                    </div>
+
+                    <!-- Faixa de Criticidade / Risco de SLA -->
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Faixa de Risco / SLA</label>
+                        <select id="trFilterRiskLevel" onchange="renderTriageSlaView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-semibold">
+                            <option value="ALL">Todos (Vencidos + A Vencer + Saudáveis)</option>
+                            <option value="CRITICAL_ALERT">🚨 Crítico: Vencidos ou SLA ≥ 75%</option>
+                            <option value="EXPIRED">🔴 Somente Vencidos / SLA 100%</option>
+                            <option value="EXPIRING_SOON">🟠 Prestes a Vencer (SLA 75%–99% ou ≤ 4h)</option>
+                            <option value="WARNING_50">🟡 Atenção (SLA 50%–74% ou hoje)</option>
+                        </select>
+                    </div>
+
+                    <!-- Prioridade -->
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Prioridade</label>
+                        <select id="trFilterPriority" onchange="renderTriageSlaView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                            <option value="">Todas as Prioridades</option>
+                            <option value="Crítica">Crítica</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Média">Média</option>
+                            <option value="Baixa">Baixa</option>
+                        </select>
+                    </div>
+
+                    <!-- Busca rápida -->
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Busca Rápida</label>
+                        <input type="text" id="trFilterSearch" oninput="renderTriageSlaView()" placeholder="Prefixo, loja, subcategoria..."
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5 KPIs Clicáveis de Risco na Triagem -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- KPI 1: Total Sem Responsável (no escopo) -->
+                <div onclick="setTriageRiskPreset('ALL')"
+                     class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-slate-300 transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sem Responsável</span>
+                        <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition">
+                            <i data-lucide="user-x" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="trKpiTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+                    </div>
+                    <p id="trKpiTotalSub" class="text-[11px] text-slate-500 mt-1">Na fila sem dono</p>
+                </div>
+
+                <!-- KPI 2: Já Vencidos (Previsão passada ou SLA 100%) -->
+                <div onclick="setTriageRiskPreset('EXPIRED')"
+                     class="bg-white rounded-2xl p-4 border border-rose-200 shadow-xs hover:shadow-md hover:border-rose-400 transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Já Vencidos (100%)</span>
+                        <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
+                            <i data-lucide="alarm-clock-off" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="trKpiExpired" class="text-2xl sm:text-3xl font-extrabold text-rose-600">0</span>
+                        <span id="trKpiExpiredPct" class="text-xs font-bold text-rose-600">0%</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">Previsão estourada sem dono</p>
+                </div>
+
+                <!-- KPI 3: Prestes a Vencer (SLA >= 75% ou <= 4h) -->
+                <div onclick="setTriageRiskPreset('EXPIRING_SOON')"
+                     class="bg-white rounded-2xl p-4 border border-orange-200 shadow-xs hover:shadow-md hover:border-orange-400 transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-orange-700">Prestes a Vencer</span>
+                        <div class="w-8 h-8 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition">
+                            <i data-lucide="flame" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="trKpiExpiringSoon" class="text-2xl sm:text-3xl font-extrabold text-orange-600">0</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">SLA 75%–99% ou vence em ≤ 4h</p>
+                </div>
+
+                <!-- KPI 4: Atenção / Vence Hoje (SLA 50%-74%) -->
+                <div onclick="setTriageRiskPreset('WARNING_50')"
+                     class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs hover:shadow-md hover:border-amber-400 transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Atenção / Vence Hoje</span>
+                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="trKpiWarning" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">SLA 50%–74% ou vence no dia</p>
+                </div>
+
+                <!-- KPI 5: Tempo Médio Parado em Triagem -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Idade Média na Fila</span>
+                        <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                            <i data-lucide="hourglass" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="trKpiAvgAge" class="text-2xl sm:text-3xl font-extrabold text-sky-700">0h</span>
+                    </div>
+                    <p id="trKpiMaxAgeSub" class="text-[11px] text-slate-500 mt-1">Mais antigo: --</p>
+                </div>
+            </section>
+
+            <!-- 2 Gráficos de Diagnóstico da Triagem -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Gráfico 1: Distribuição por Termômetro de Risco SLA -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Termômetro de Risco de SLA (Sem Responsável)</h3>
+                            <p class="text-xs text-slate-500">Clique em uma faixa para filtrar a lista prioritária</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Saúde SLA</span>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartTriageRiskBuckets"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico 2: Subcategorias com Mais Chamados Parados Sem Responsável -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Top Subcategorias Paradas Sem Responsável</h3>
+                            <p class="text-xs text-slate-500">Onde estão concentrados os chamados sem atribuição</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Gargalos</span>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartTriageSubcategories"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabela Prioritária de Ação Imediata -->
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-base font-bold text-slate-900">Fila Prioritária para Atribuição Imediata</h3>
+                        <span id="triageTableCountBadge" class="text-xs font-bold bg-red-50 text-oxxo-red px-2.5 py-0.5 rounded-full border border-red-200">
+                            0 chamados
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Ordenado automaticamente do SLA mais crítico/vencido para o menor • Clique para abrir e anotar</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-4">Status SLA / Prazo</th>
+                                <th class="py-3.5 px-3">Prefixo</th>
+                                <th class="py-3.5 px-3">Prioridade</th>
+                                <th class="py-3.5 px-3">Solicitante / Loja</th>
+                                <th class="py-3.5 px-3">Subcategoria / Motivo</th>
+                                <th class="py-3.5 px-3">Etapa / Responsável</th>
+                                <th class="py-3.5 px-3">SLA %</th>
+                                <th class="py-3.5 px-3">Previsão</th>
+                                <th class="py-3.5 px-4 text-right">Parado há</th>
+                            </tr>
+                        </thead>
+                        <tbody id="triageSlaTableBody" class="divide-y divide-slate-100 text-sm">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="triageEmptyState" class="hidden py-14 px-4 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2.5">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-slate-800">Nenhum chamado em risco para este filtro</h4>
+                    <p class="text-xs text-slate-500 mt-1">Todos os chamados filtrados já possuem responsável ou estão dentro do prazo seguro.</p>
+                </div>
+            </section>
+
+        </div><!-- Fim tabViewTriageSla -->
     </main>
 
     <!-- ==================== MODAL DE CONFIGURAÇÃO DO GITHUB ==================== -->
@@ -2026,9 +2273,14 @@
 
             populateFilterDropdowns();
             applyFilters();
-            if (typeof activeDashboardTab !== "undefined" && activeDashboardTab === "hourly") {
-                populateHourlyFilters();
-                renderHourlyView();
+            updateNavTriageBadge();
+            if (typeof activeDashboardTab !== "undefined") {
+                if (activeDashboardTab === "hourly") {
+                    populateHourlyFilters();
+                    renderHourlyView();
+                } else if (activeDashboardTab === "triageSla") {
+                    renderTriageSlaView();
+                }
             }
             if (window.lucide) lucide.createIcons();
         }
@@ -2635,26 +2887,30 @@
 
         function switchDashboardTab(tab) {
             activeDashboardTab = tab;
-            const viewOverview = document.getElementById('tabViewOverview');
-            const viewHourly = document.getElementById('tabViewHourly');
-            const btnOverview = document.getElementById('tabBtnOverview');
-            const btnHourly = document.getElementById('tabBtnHourly');
+            const views = {
+                overview: document.getElementById('tabViewOverview'),
+                hourly: document.getElementById('tabViewHourly'),
+                triageSla: document.getElementById('tabViewTriageSla')
+            };
+            const btns = {
+                overview: document.getElementById('tabBtnOverview'),
+                hourly: document.getElementById('tabBtnHourly'),
+                triageSla: document.getElementById('tabBtnTriageSla')
+            };
+
+            const activeCls = 'inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-oxxo-red text-oxxo-red whitespace-nowrap transition cursor-pointer';
+            const inactiveCls = 'inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer';
+
+            Object.keys(views).forEach(k => {
+                if (views[k]) views[k].classList.toggle('hidden', k !== tab);
+                if (btns[k]) btns[k].className = (k === tab) ? activeCls : inactiveCls;
+            });
 
             if (tab === 'hourly') {
-                viewOverview.classList.add('hidden');
-                viewHourly.classList.remove('hidden');
-
-                btnHourly.className = 'inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-oxxo-red text-oxxo-red whitespace-nowrap transition cursor-pointer';
-                btnOverview.className = 'inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer';
-
                 populateHourlyFilters();
                 renderHourlyView();
-            } else {
-                viewHourly.classList.add('hidden');
-                viewOverview.classList.remove('hidden');
-
-                btnOverview.className = 'inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-oxxo-red text-oxxo-red whitespace-nowrap transition cursor-pointer';
-                btnHourly.className = 'inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer';
+            } else if (tab === 'triageSla') {
+                renderTriageSlaView();
             }
             if (window.lucide) lucide.createIcons();
         }
@@ -3061,6 +3317,345 @@
                 XLSX.utils.book_append_sheet(wb, ws, 'Horario_Analista');
                 XLSX.writeFile(wb, `oxxo-zanthus-horario-${new Date().toISOString().slice(0, 10)}.xlsx`);
                 showToast('Relatório horário exportado com sucesso!', 'success');
+            }
+        }
+
+
+        // ==================== ABA 3: TRIAGEM SEM RESPONSÁVEL & RISCO DE SLA ====================
+        let chartTriageRiskInstance = null;
+        let chartTriageSubcatInstance = null;
+        let lastTriageFilteredList = [];
+
+        function classifyTriageSlaRisk(t) {
+            const nowMs = referenceNow.getTime();
+            const isOverdueByDate = t.previsao > 0 && t.previsao < nowMs;
+            const diffHours = t.previsao > 0 ? (t.previsao - nowMs) / 3600000 : null;
+
+            // 1. Já vencido (Previsão passada ou SLA >= 100%)
+            if (isOverdueByDate || t.sla >= 100) {
+                return {
+                    code: 'EXPIRED',
+                    rank: 1,
+                    label: isOverdueByDate && diffHours !== null
+                        ? `Vencido há ${formatDurationCompact(Math.abs(diffHours))}`
+                        : 'SLA 100% Estourado',
+                    badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
+                    rowCls: 'bg-rose-50/45'
+                };
+            }
+
+            // 2. Prestes a vencer (SLA >= 75% ou faltam <= 4 horas para previsão)
+            if (t.sla >= 75 || (diffHours !== null && diffHours <= 4)) {
+                return {
+                    code: 'EXPIRING_SOON',
+                    rank: 2,
+                    label: diffHours !== null && diffHours > 0
+                        ? `Vence em ${formatDurationCompact(diffHours)}`
+                        : `SLA Crítico (${t.sla}%)`,
+                    badgeCls: 'bg-orange-100 text-orange-800 border-orange-300',
+                    rowCls: 'bg-orange-50/35'
+                };
+            }
+
+            // 3. Atenção / Vence hoje (SLA 50%-74% ou faltam <= 12 horas)
+            if (t.sla >= 50 || (diffHours !== null && diffHours <= 12)) {
+                return {
+                    code: 'WARNING_50',
+                    rank: 3,
+                    label: diffHours !== null && diffHours > 0
+                        ? `Vence em ${formatDurationCompact(diffHours)}`
+                        : `Atenção (${t.sla}%)`,
+                    badgeCls: 'bg-amber-100 text-amber-800 border-amber-300',
+                    rowCls: ''
+                };
+            }
+
+            // 4. Dentro do prazo (< 50% e > 12h)
+            return {
+                code: 'HEALTHY',
+                rank: 4,
+                label: diffHours !== null && diffHours > 0
+                    ? `Restam ${formatDurationCompact(diffHours)}`
+                    : `No Prazo (${t.sla}%)`,
+                badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                rowCls: ''
+            };
+        }
+
+        function formatDurationCompact(hoursFloat) {
+            if (hoursFloat < 1) {
+                const mins = Math.max(1, Math.round(hoursFloat * 60));
+                return `${mins}min`;
+            }
+            if (hoursFloat < 48) {
+                const h = Math.floor(hoursFloat);
+                const m = Math.round((hoursFloat - h) * 60);
+                return m > 0 ? `${h}h ${m}m` : `${h}h`;
+            }
+            const days = Math.floor(hoursFloat / 24);
+            const remH = Math.round(hoursFloat % 24);
+            return remH > 0 ? `${days}d ${remH}h` : `${days}d`;
+        }
+
+        function updateNavTriageBadge() {
+            const badge = document.getElementById('navTriageBadge');
+            if (!badge) return;
+            const criticalUnassigned = dbState.tickets.filter(t => {
+                if (t.etapa === 'Resolvido') return false;
+                const isTriagem = normalizeTextKey(t.etapa).includes('TRIAGEM');
+                const isUnassigned = !t.responsavel || t.responsavel === 'Sem Responsável';
+                if (!isTriagem || !isUnassigned) return false;
+                const risk = classifyTriageSlaRisk(t);
+                return risk.code === 'EXPIRED' || risk.code === 'EXPIRING_SOON';
+            }).length;
+            badge.textContent = criticalUnassigned;
+        }
+
+        function setTriageRiskPreset(riskCode) {
+            document.getElementById('trFilterRiskLevel').value = riskCode;
+            renderTriageSlaView();
+        }
+
+        function resetTriageSlaFilters() {
+            document.getElementById('trFilterStage').value = 'TRIAGEM_ONLY';
+            document.getElementById('trFilterAssigneeMode').value = 'UNASSIGNED';
+            document.getElementById('trFilterRiskLevel').value = 'ALL';
+            document.getElementById('trFilterPriority').value = '';
+            document.getElementById('trFilterSearch').value = '';
+            renderTriageSlaView();
+        }
+
+        function renderTriageSlaView() {
+            const stageMode = document.getElementById('trFilterStage').value;
+            const assigneeMode = document.getElementById('trFilterAssigneeMode').value;
+            const riskFilter = document.getElementById('trFilterRiskLevel').value;
+            const priorityFilter = document.getElementById('trFilterPriority').value;
+            const search = document.getElementById('trFilterSearch').value.trim().toLowerCase();
+
+            document.getElementById('triageRefTimeBadge').textContent = `Ref. SLA: ${formatDateTimeBR(referenceNow)}`;
+
+            // Base do escopo (Etapa + Responsável + Prioridade + Busca) antes do corte de faixa de risco
+            const baseScope = dbState.tickets.filter(t => {
+                if (t.etapa === 'Resolvido') return false;
+                if (stageMode === 'TRIAGEM_ONLY' && !normalizeTextKey(t.etapa).includes('TRIAGEM')) return false;
+                if (assigneeMode === 'UNASSIGNED' && t.responsavel !== 'Sem Responsável') return false;
+                if (priorityFilter && t.prioridade !== priorityFilter) return false;
+                if (search) {
+                    const hay = `${t.prefixo} ${t.solicitante} ${t.subcategoria} ${t.tipo} ${t.motivo} ${t.etapa}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            }).map(t => {
+                const risk = classifyTriageSlaRisk(t);
+                const ageHours = t.criadoEm > 0 ? Math.max(0, (referenceNow.getTime() - t.criadoEm) / 3600000) : 0;
+                return { ...t, risk, ageHours };
+            });
+
+            // KPIs calculados sobre baseScope
+            const totalBase = baseScope.length;
+            const expiredList = baseScope.filter(t => t.risk.code === 'EXPIRED');
+            const expiringSoonList = baseScope.filter(t => t.risk.code === 'EXPIRING_SOON');
+            const warningList = baseScope.filter(t => t.risk.code === 'WARNING_50');
+            const healthyList = baseScope.filter(t => t.risk.code === 'HEALTHY');
+
+            document.getElementById('trKpiTotal').textContent = totalBase.toLocaleString('pt-BR');
+            document.getElementById('trKpiTotalSub').textContent = stageMode === 'TRIAGEM_ONLY' ? 'Em Triagem no filtro' : 'Em aberto no filtro';
+
+            document.getElementById('trKpiExpired').textContent = expiredList.length.toLocaleString('pt-BR');
+            document.getElementById('trKpiExpiredPct').textContent = totalBase > 0 ? `${Math.round((expiredList.length / totalBase) * 100)}%` : '0%';
+
+            document.getElementById('trKpiExpiringSoon').textContent = expiringSoonList.length.toLocaleString('pt-BR');
+            document.getElementById('trKpiWarning').textContent = warningList.length.toLocaleString('pt-BR');
+
+            if (totalBase > 0) {
+                const sumAge = baseScope.reduce((acc, item) => acc + item.ageHours, 0);
+                const avgAge = sumAge / totalBase;
+                const maxAge = Math.max(...baseScope.map(i => i.ageHours));
+                document.getElementById('trKpiAvgAge').textContent = formatDurationCompact(avgAge);
+                document.getElementById('trKpiMaxAgeSub').textContent = `Mais antigo: ${formatDurationCompact(maxAge)}`;
+            } else {
+                document.getElementById('trKpiAvgAge').textContent = '0h';
+                document.getElementById('trKpiMaxAgeSub').textContent = 'Mais antigo: --';
+            }
+
+            // Aplica o filtro de Faixa de Risco para a tabela
+            let tableList = baseScope.filter(t => {
+                if (riskFilter === 'ALL') return true;
+                if (riskFilter === 'CRITICAL_ALERT') return t.risk.code === 'EXPIRED' || t.risk.code === 'EXPIRING_SOON';
+                return t.risk.code === riskFilter;
+            });
+
+            // Ordena: 1º mais crítico (rank), 2º maior SLA%, 3º previsão mais próxima/antiga
+            tableList.sort((a, b) => {
+                if (a.risk.rank !== b.risk.rank) return a.risk.rank - b.risk.rank;
+                if (b.sla !== a.sla) return b.sla - a.sla;
+                if (a.previsao > 0 && b.previsao > 0) return a.previsao - b.previsao;
+                return b.ageHours - a.ageHours;
+            });
+
+            lastTriageFilteredList = tableList;
+
+            // Gráficos da Aba 3
+            if (typeof Chart !== 'undefined') {
+                // Gráfico 1: Termômetro de Risco
+                const bucketLabels = ['Vencidos (100%)', 'Prestes a Vencer (75-99%)', 'Atenção (50-74%)', 'No Prazo (<50%)'];
+                const bucketCodes = ['EXPIRED', 'EXPIRING_SOON', 'WARNING_50', 'HEALTHY'];
+                const bucketData = [expiredList.length, expiringSoonList.length, warningList.length, healthyList.length];
+                const bucketColors = ['#E11D48', '#F97316', '#F59E0B', '#10B981'];
+
+                if (chartTriageRiskInstance) chartTriageRiskInstance.destroy();
+                chartTriageRiskInstance = new Chart(document.getElementById('chartTriageRiskBuckets'), {
+                    type: 'bar',
+                    data: {
+                        labels: bucketLabels,
+                        datasets: [{
+                            label: 'Chamados',
+                            data: bucketData,
+                            backgroundColor: bucketColors,
+                            borderRadius: 6,
+                            barThickness: 24
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        onClick: (_, els) => {
+                            if (els.length > 0) {
+                                const code = bucketCodes[els[0].index];
+                                const sel = document.getElementById('trFilterRiskLevel');
+                                sel.value = (sel.value === code) ? 'ALL' : code;
+                                renderTriageSlaView();
+                            }
+                        },
+                        scales: {
+                            x: { grid: { color: '#F1F5F9' }, beginAtZero: true, ticks: { precision: 0 } },
+                            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+                        }
+                    }
+                });
+
+                // Gráfico 2: Top Subcategorias sem responsável
+                const subCounts = {};
+                baseScope.forEach(t => {
+                    const s = t.subcategoria || 'Sem Subcategoria';
+                    if (!subCounts[s]) subCounts[s] = { critical: 0, normal: 0, total: 0 };
+                    if (t.risk.code === 'EXPIRED' || t.risk.code === 'EXPIRING_SOON') subCounts[s].critical++;
+                    else subCounts[s].normal++;
+                    subCounts[s].total++;
+                });
+                const topSubs = Object.entries(subCounts).sort((a, b) => b[1].total - a[1].total).slice(0, 7);
+
+                if (chartTriageSubcatInstance) chartTriageSubcatInstance.destroy();
+                chartTriageSubcatInstance = new Chart(document.getElementById('chartTriageSubcategories'), {
+                    type: 'bar',
+                    data: {
+                        labels: topSubs.map(s => s[0].length > 26 ? s[0].slice(0, 26) + '...' : s[0]),
+                        datasets: [
+                            { label: 'Vencido / Prestes a Vencer', data: topSubs.map(s => s[1].critical), backgroundColor: '#E30613', borderRadius: 4 },
+                            { label: 'Atenção / No Prazo', data: topSubs.map(s => s[1].normal), backgroundColor: '#94A3B8', borderRadius: 4 }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        scales: {
+                            x: { stacked: true, grid: { color: '#F1F5F9' }, beginAtZero: true, ticks: { precision: 0 } },
+                            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+                        }
+                    }
+                });
+            }
+
+            // Renderiza Tabela
+            document.getElementById('triageTableCountBadge').textContent = `${tableList.length} chamado(s)`;
+            const tbody = document.getElementById('triageSlaTableBody');
+            const emptyState = document.getElementById('triageEmptyState');
+
+            if (tableList.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                tbody.innerHTML = tableList.map(t => {
+                    const hasNote = Boolean(dbState.notes[t.prefixo]);
+                    return `
+                        <tr onclick="openTicketModal('${escapeHtml(t.prefixo)}')"
+                            class="hover:bg-slate-50 transition-colors cursor-pointer group ${t.risk.rowCls}">
+                            <td class="py-3 px-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${t.risk.badgeCls}">
+                                    ${escapeHtml(t.risk.label)}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 whitespace-nowrap">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-mono font-bold text-xs text-slate-900 group-hover:text-oxxo-red transition">
+                                        ${escapeHtml(t.prefixo)}
+                                    </span>
+                                    ${hasNote ? '<span title="Possui anotação" class="text-blue-600"><i data-lucide="sticky-note" class="w-3.5 h-3.5"></i></span>' : ''}
+                                </div>
+                                <span class="text-[11px] text-slate-400 block">${escapeHtml(t.area)}</span>
+                            </td>
+                            <td class="py-3 px-3 whitespace-nowrap">${getPriorityBadgeHtml(t.prioridade)}</td>
+                            <td class="py-3 px-3 max-w-[190px]">
+                                <div class="text-xs font-bold text-slate-800 truncate" title="${escapeHtml(t.solicitante)}">${escapeHtml(t.solicitante)}</div>
+                                <div class="text-[11px] text-slate-400 truncate">Criado: ${escapeHtml(t.criadoEmStr)}</div>
+                            </td>
+                            <td class="py-3 px-3 max-w-[240px]">
+                                <div class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(t.subcategoria)}</div>
+                                <div class="text-[11px] text-slate-500 truncate" title="${escapeHtml(t.motivo)}">${escapeHtml(t.motivo)}</div>
+                            </td>
+                            <td class="py-3 px-3 whitespace-nowrap">
+                                <div>${getStageBadgeHtml(t.etapa)}</div>
+                                <span class="text-[11px] font-bold ${t.responsavel === 'Sem Responsável' ? 'text-amber-700' : 'text-slate-600'} block mt-1">
+                                    ${escapeHtml(t.responsavel)}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 whitespace-nowrap">${getSlaProgressHtml(t.sla, false)}</td>
+                            <td class="py-3 px-3 whitespace-nowrap font-mono text-xs ${t.risk.code === 'EXPIRED' ? 'text-rose-600 font-bold' : 'text-slate-700'}">
+                                ${escapeHtml(t.previsaoStr)}
+                            </td>
+                            <td class="py-3 px-4 whitespace-nowrap text-right font-mono text-xs font-bold text-slate-700">
+                                ${formatDurationCompact(t.ageHours)}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function exportTriageSlaExcel() {
+            if (!lastTriageFilteredList || lastTriageFilteredList.length === 0) {
+                showToast('Não há chamados filtrados nesta aba para exportar.', 'error');
+                return;
+            }
+            const rows = lastTriageFilteredList.map(t => ({
+                'Status Risco SLA': t.risk.label,
+                'Prefixo': t.prefixo,
+                'Etapa do Processo': t.etapa,
+                'Responsável': t.responsavel,
+                'Prioridade': t.prioridade,
+                'SLA Consumido (%)': t.sla,
+                'Data de Previsão': t.previsaoStr,
+                'Tempo Parado': formatDurationCompact(t.ageHours),
+                'Solicitante / Loja': t.solicitante,
+                'Subcategoria': t.subcategoria,
+                'Motivo': t.motivo,
+                'Criado Em': t.criadoEmStr,
+                'Anotação Analista': dbState.notes[t.prefixo] || ''
+            }));
+
+            if (typeof XLSX !== 'undefined') {
+                const ws = XLSX.utils.json_to_sheet(rows);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Triagem_Risco_SLA');
+                XLSX.writeFile(wb, `oxxo-zanthus-triagem-sla-${new Date().toISOString().slice(0, 10)}.xlsx`);
+                showToast('Relatório de Triagem & SLA exportado com sucesso!', 'success');
             }
         }
 
