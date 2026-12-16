@@ -553,7 +553,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1">
                     <!-- Filtro Data -->
                     <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Data de Referência</label>
@@ -567,6 +567,14 @@
                         <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Analista (Responsável)</label>
                         <select id="hourlyFilterAnalyst" onchange="renderHourlyView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-medium">
                             <option value="">Todos os analistas</option>
+                        </select>
+                    </div>
+
+                    <!-- Filtro Subcategoria -->
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Subcategoria</label>
+                        <select id="hourlyFilterSubcategory" onchange="renderHourlyView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-medium">
+                            <option value="">Todas as subcategorias</option>
                         </select>
                     </div>
 
@@ -786,7 +794,7 @@
                 </div>
 
                 <!-- Filtros Específicos -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1">
                     <!-- Escopo de Etapa -->
                     <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Etapa do Processo</label>
@@ -817,6 +825,14 @@
                         </select>
                     </div>
 
+                    <!-- Subcategoria -->
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Subcategoria</label>
+                        <select id="trFilterSubcategory" onchange="renderTriageSlaView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-semibold">
+                            <option value="">Todas as Subcategorias</option>
+                        </select>
+                    </div>
+
                     <!-- Prioridade -->
                     <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Prioridade</label>
@@ -832,7 +848,7 @@
                     <!-- Busca rápida -->
                     <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Busca Rápida</label>
-                        <input type="text" id="trFilterSearch" oninput="renderTriageSlaView()" placeholder="Prefixo, loja, subcategoria..."
+                        <input type="text" id="trFilterSearch" oninput="renderTriageSlaView()" placeholder="Prefixo, loja, motivo..."
                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
                     </div>
                 </div>
@@ -2279,6 +2295,7 @@
                     populateHourlyFilters();
                     renderHourlyView();
                 } else if (activeDashboardTab === "triageSla") {
+                    populateTriageSubcategoryDropdown();
                     renderTriageSlaView();
                 }
             }
@@ -2910,6 +2927,7 @@
                 populateHourlyFilters();
                 renderHourlyView();
             } else if (tab === 'triageSla') {
+                populateTriageSubcategoryDropdown();
                 renderTriageSlaView();
             }
             if (window.lucide) lucide.createIcons();
@@ -2976,6 +2994,17 @@
                 analysts.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
             if (analysts.includes(prevAnalyst)) analystSel.value = prevAnalyst;
 
+            // Subcategorias (Aba 2)
+            const subSel = document.getElementById('hourlyFilterSubcategory');
+            if (subSel) {
+                const prevSub = subSel.value;
+                const subs = [...new Set(dbState.tickets.map(t => t.subcategoria || 'Sem Subcategoria'))]
+                    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+                subSel.innerHTML = `<option value="">Todas as subcategorias (${subs.length})</option>` +
+                    subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+                if (subs.includes(prevSub)) subSel.value = prevSub;
+            }
+
             // Faixas horárias (00h a 23h)
             const hourSel = document.getElementById('hourlyFilterHour');
             const prevHour = hourSel.value;
@@ -2992,6 +3021,7 @@
             if (dateSel.options.length > 1) dateSel.selectedIndex = 1;
             else dateSel.value = 'ALL';
             document.getElementById('hourlyFilterAnalyst').value = '';
+            if (document.getElementById('hourlyFilterSubcategory')) document.getElementById('hourlyFilterSubcategory').value = '';
             document.getElementById('hourlyFilterHour').value = '';
             document.getElementById('hourlyFilterMovement').value = 'BOTH';
             document.getElementById('hourlyFilterSearch').value = '';
@@ -3007,6 +3037,7 @@
         function renderHourlyView() {
             const selectedDate = document.getElementById('hourlyFilterDate').value;
             const selectedAnalyst = document.getElementById('hourlyFilterAnalyst').value;
+            const selectedSubcat = document.getElementById('hourlyFilterSubcategory') ? document.getElementById('hourlyFilterSubcategory').value : '';
             const selectedHourStr = document.getElementById('hourlyFilterHour').value;
             const selectedHour = selectedHourStr !== '' ? parseInt(selectedHourStr, 10) : null;
             const movement = document.getElementById('hourlyFilterMovement').value;
@@ -3018,6 +3049,7 @@
             dbState.tickets.forEach(t => {
                 const analyst = t.responsavel || 'Sem Responsável';
                 if (selectedAnalyst && analyst !== selectedAnalyst) return;
+                if (selectedSubcat && (t.subcategoria || 'Sem Subcategoria') !== selectedSubcat) return;
 
                 if (search) {
                     const hay = `${t.prefixo} ${t.solicitante} ${analyst} ${t.subcategoria} ${t.motivo}`.toLowerCase();
@@ -3416,10 +3448,22 @@
             renderTriageSlaView();
         }
 
+        function populateTriageSubcategoryDropdown() {
+            const sel = document.getElementById('trFilterSubcategory');
+            if (!sel) return;
+            const prev = sel.value;
+            const subs = [...new Set(dbState.tickets.map(t => t.subcategoria || 'Sem Subcategoria'))]
+                .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+            sel.innerHTML = `<option value="">Todas as Subcategorias (${subs.length})</option>` +
+                subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            if (subs.includes(prev)) sel.value = prev;
+        }
+
         function resetTriageSlaFilters() {
             document.getElementById('trFilterStage').value = 'TRIAGEM_ONLY';
             document.getElementById('trFilterAssigneeMode').value = 'UNASSIGNED';
             document.getElementById('trFilterRiskLevel').value = 'ALL';
+            if (document.getElementById('trFilterSubcategory')) document.getElementById('trFilterSubcategory').value = '';
             document.getElementById('trFilterPriority').value = '';
             document.getElementById('trFilterSearch').value = '';
             renderTriageSlaView();
@@ -3429,16 +3473,18 @@
             const stageMode = document.getElementById('trFilterStage').value;
             const assigneeMode = document.getElementById('trFilterAssigneeMode').value;
             const riskFilter = document.getElementById('trFilterRiskLevel').value;
+            const subcatFilter = document.getElementById('trFilterSubcategory') ? document.getElementById('trFilterSubcategory').value : '';
             const priorityFilter = document.getElementById('trFilterPriority').value;
             const search = document.getElementById('trFilterSearch').value.trim().toLowerCase();
 
             document.getElementById('triageRefTimeBadge').textContent = `Ref. SLA: ${formatDateTimeBR(referenceNow)}`;
 
-            // Base do escopo (Etapa + Responsável + Prioridade + Busca) antes do corte de faixa de risco
+            // Base do escopo (Etapa + Responsável + Subcategoria + Prioridade + Busca) antes do corte de faixa de risco
             const baseScope = dbState.tickets.filter(t => {
                 if (t.etapa === 'Resolvido') return false;
                 if (stageMode === 'TRIAGEM_ONLY' && !normalizeTextKey(t.etapa).includes('TRIAGEM')) return false;
                 if (assigneeMode === 'UNASSIGNED' && t.responsavel !== 'Sem Responsável') return false;
+                if (subcatFilter && (t.subcategoria || 'Sem Subcategoria') !== subcatFilter) return false;
                 if (priorityFilter && t.prioridade !== priorityFilter) return false;
                 if (search) {
                     const hay = `${t.prefixo} ${t.solicitante} ${t.subcategoria} ${t.tipo} ${t.motivo} ${t.etapa}`.toLowerCase();
@@ -3562,6 +3608,16 @@
                         responsive: true,
                         maintainAspectRatio: false,
                         plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        onClick: (_, els) => {
+                            if (els.length > 0) {
+                                const clickedSub = topSubs[els[0].index][0];
+                                const sel = document.getElementById('trFilterSubcategory');
+                                if (sel) {
+                                    sel.value = (sel.value === clickedSub) ? '' : clickedSub;
+                                    renderTriageSlaView();
+                                }
+                            }
+                        },
                         scales: {
                             x: { stacked: true, grid: { color: '#F1F5F9' }, beginAtZero: true, ticks: { precision: 0 } },
                             y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
