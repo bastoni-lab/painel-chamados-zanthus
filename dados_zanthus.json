@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-16T22:19:44.492Z",
+  "updatedAt": "2026-12-17T09:47:51.732Z",
   "scope": "FORNECEDOR ZANTHUS",
   "lastMeta": {
-    "fileName": "oxxo-itsm_1--todos-os-registros_20261216221925.xlsx",
-    "loadedAt": "16/12/2026 19:19",
-    "importedCount": 407,
-    "ignoredCount": 1422
+    "fileName": "oxxo-itsm_1--todos-os-registros_20261217094641.xlsx",
+    "loadedAt": "17/12/2026 06:47",
+    "importedCount": 418,
+    "ignoredCount": 1448
   },
   "history": [
     {
@@ -40,20 +40,343 @@
       "novos": 9,
       "alterados": 1,
       "resolvidosNoDia": 11
+    },
+    {
+      "date": "17/12/2026",
+      "timestamp": "2026-12-17T09:47:50.455Z",
+      "fileName": "oxxo-itsm_1--todos-os-registros_20261217094641.xlsx",
+      "total": 418,
+      "open": 45,
+      "resolved": 373,
+      "novos": 15,
+      "alterados": 1,
+      "resolvidosNoDia": 14
     }
   ],
   "notes": {},
   "tickets": [
     {
+      "id": 2,
+      "area": "LOJA",
+      "prefixo": "ITSM-43968",
+      "etapa": "Triagem",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Sem Responsável",
+      "solicitante": "LOJA BELERVAL",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus Manager",
+      "tipo": "PDV1",
+      "motivo": "Sangrias não Atualizam",
+      "criadoEm": 1797500334000,
+      "criadoEmStr": "17/12/2026 06:38",
+      "previsao": 1797759714000,
+      "previsaoStr": "20/12/2026 06:41",
+      "atualizadoEm": 1797500334000,
+      "atualizadoEmStr": "17/12/2026 06:38",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
       "id": 4,
       "area": "LOJA",
-      "prefixo": "ITSM-43909",
+      "prefixo": "ITSM-43966",
       "etapa": "Triagem",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Sem Responsável",
+      "solicitante": "LOJA Helo Salgado",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV2",
+      "motivo": "Lentidão",
+      "criadoEm": 1797499840000,
+      "criadoEmStr": "17/12/2026 06:30",
+      "previsao": 1797528698000,
+      "previsaoStr": "17/12/2026 14:31",
+      "atualizadoEm": 1797500258000,
+      "atualizadoEmStr": "17/12/2026 06:37",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 5,
+      "area": "LOJA",
+      "prefixo": "ITSM-43965",
+      "etapa": "Triagem",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Crítica",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Sem Responsável",
+      "solicitante": "LOJA Helo Salgado",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV1",
+      "motivo": "Lentidão",
+      "criadoEm": 1797499596000,
+      "criadoEmStr": "17/12/2026 06:26",
+      "previsao": 1797758976000,
+      "previsaoStr": "20/12/2026 06:29",
+      "atualizadoEm": 1797499597000,
+      "atualizadoEmStr": "17/12/2026 06:26",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 17,
+      "area": "LOJA",
+      "prefixo": "ITSM-43947",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Baixa",
       "sla": 0,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA GUIDO",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV1",
+      "motivo": "Não Abre",
+      "criadoEm": 1797475354000,
+      "criadoEmStr": "16/12/2026 23:42",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797476732000,
+      "atualizadoEmStr": "17/12/2026 00:05",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 22,
+      "area": "LOJA",
+      "prefixo": "ITSM-43941",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA MARTIM DE SÁ",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV2",
+      "motivo": "Erro no Fechamento",
+      "criadoEm": 1797472109000,
+      "criadoEmStr": "16/12/2026 22:48",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797477405000,
+      "atualizadoEmStr": "17/12/2026 00:16",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 25,
+      "area": "LOJA",
+      "prefixo": "ITSM-43938",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA Gustavo",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV2",
+      "motivo": "Não Abre",
+      "criadoEm": 1797470479000,
+      "criadoEmStr": "16/12/2026 22:21",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797471989000,
+      "atualizadoEmStr": "16/12/2026 22:46",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 26,
+      "area": "LOJA",
+      "prefixo": "ITSM-43937",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA Aquatica",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV2",
+      "motivo": "Erro 30/31",
+      "criadoEm": 1797470114000,
+      "criadoEmStr": "16/12/2026 22:15",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797481211000,
+      "atualizadoEmStr": "17/12/2026 01:20",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 35,
+      "area": "LOJA",
+      "prefixo": "ITSM-43928",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA Independência Tec",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus Manager",
+      "tipo": "PDV2",
+      "motivo": "Não Abre",
+      "criadoEm": 1797465782000,
+      "criadoEmStr": "16/12/2026 21:03",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797466909000,
+      "atualizadoEmStr": "16/12/2026 21:21",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 38,
+      "area": "LOJA",
+      "prefixo": "ITSM-43925",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA MARLO",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV3",
+      "motivo": "Lentidão",
+      "criadoEm": 1797464424000,
+      "criadoEmStr": "16/12/2026 20:40",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797484531000,
+      "atualizadoEmStr": "17/12/2026 02:15",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 40,
+      "area": "LOJA",
+      "prefixo": "ITSM-43923",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA Paiva",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV1",
+      "motivo": "Divergência de Mercadorias",
+      "criadoEm": 1797462581000,
+      "criadoEmStr": "16/12/2026 20:09",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797466102000,
+      "atualizadoEmStr": "16/12/2026 21:08",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 44,
+      "area": "LOJA",
+      "prefixo": "ITSM-43919",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Carlos Santos",
+      "solicitante": "LOJA Pedro Americo",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV2",
+      "motivo": "Não Abre",
+      "criadoEm": 1797460548000,
+      "criadoEmStr": "16/12/2026 19:35",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797461974000,
+      "atualizadoEmStr": "16/12/2026 19:59",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 47,
+      "area": "LOJA",
+      "prefixo": "ITSM-43914",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Carlos Santos",
+      "solicitante": "LOJA Leomil",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV1",
+      "motivo": "Erro Cancelamento NFC-e",
+      "criadoEm": 1797459637000,
+      "criadoEmStr": "16/12/2026 19:20",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797462295000,
+      "atualizadoEmStr": "16/12/2026 20:04",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 48,
+      "area": "LOJA",
+      "prefixo": "ITSM-43913",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "OXXO THOMAS FERRAZ",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV1",
+      "motivo": "Erro 30/31",
+      "criadoEm": 1797459405000,
+      "criadoEmStr": "16/12/2026 19:16",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797473104000,
+      "atualizadoEmStr": "16/12/2026 23:05",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 52,
+      "area": "LOJA",
+      "prefixo": "ITSM-43909",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 0,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Carlos Santos",
       "solicitante": "LOJA Pedro Americo",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -61,23 +384,39 @@
       "motivo": "Não Abre",
       "criadoEm": 1797458037000,
       "criadoEmStr": "16/12/2026 18:53",
-      "previsao": 1797717418000,
-      "previsaoStr": "19/12/2026 18:56",
-      "atualizadoEm": 1797458883000,
-      "atualizadoEmStr": "16/12/2026 19:08",
-      "statusChange": "NOVO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797462083000,
+      "atualizadoEmStr": "16/12/2026 20:01",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 18:56",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 7,
+      "id": 55,
       "area": "LOJA",
       "prefixo": "ITSM-43906",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
-      "prioridade": "Média",
+      "prioridade": "Baixa",
       "sla": 0,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Carlos Santos",
       "solicitante": "LOJA LIPPI",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -85,23 +424,44 @@
       "motivo": "Não Abre",
       "criadoEm": 1797457105000,
       "criadoEmStr": "16/12/2026 18:38",
-      "previsao": 1797716486000,
-      "previsaoStr": "19/12/2026 18:41",
-      "atualizadoEm": 1797458883000,
-      "atualizadoEmStr": "16/12/2026 19:08",
-      "statusChange": "NOVO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797462687000,
+      "atualizadoEmStr": "16/12/2026 20:11",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Prioridade",
+          "before": "Média",
+          "after": "Baixa"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 18:41",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 10,
+      "id": 58,
       "area": "LOJA",
       "prefixo": "ITSM-43903",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
-      "prioridade": "Crítica",
+      "prioridade": "Baixa",
       "sla": 0,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Carlos Santos",
       "solicitante": "LOJA BRAGA TOLEDO",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -109,47 +469,44 @@
       "motivo": "Não Abre",
       "criadoEm": 1797456875000,
       "criadoEmStr": "16/12/2026 18:34",
-      "previsao": 1797716256000,
-      "previsaoStr": "19/12/2026 18:37",
-      "atualizadoEm": 1797458882000,
-      "atualizadoEmStr": "16/12/2026 19:08",
-      "statusChange": "NOVO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797464093000,
+      "atualizadoEmStr": "16/12/2026 20:34",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Prioridade",
+          "before": "Crítica",
+          "after": "Baixa"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 18:37",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 11,
-      "area": "LOJA",
-      "prefixo": "ITSM-43902",
-      "etapa": "Triagem",
-      "processo": "ITSM - Incidente",
-      "prioridade": "Crítica",
-      "sla": 0,
-      "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
-      "solicitante": "LOJA PANETTO",
-      "categoria": "Sistemas",
-      "subcategoria": "Zanthus PDV",
-      "tipo": "PDV2",
-      "motivo": "451 - Caixa Fechado",
-      "criadoEm": 1797456771000,
-      "criadoEmStr": "16/12/2026 18:32",
-      "previsao": 1797471172000,
-      "previsaoStr": "16/12/2026 22:32",
-      "atualizadoEm": 1797458882000,
-      "atualizadoEmStr": "16/12/2026 19:08",
-      "statusChange": "NOVO",
-      "changeDetails": []
-    },
-    {
-      "id": 14,
+      "id": 62,
       "area": "LOJA",
       "prefixo": "ITSM-43899",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Baixa",
       "sla": 0,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Wesley Santos",
       "solicitante": "Loja BÃO",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -157,23 +514,39 @@
       "motivo": "Não Abre",
       "criadoEm": 1797455987000,
       "criadoEmStr": "16/12/2026 18:19",
-      "previsao": 1797715368000,
-      "previsaoStr": "19/12/2026 18:22",
-      "atualizadoEm": 1797458882000,
-      "atualizadoEmStr": "16/12/2026 19:08",
-      "statusChange": "NOVO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797470450000,
+      "atualizadoEmStr": "16/12/2026 22:20",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Wesley Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 18:22",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 17,
+      "id": 65,
       "area": "LOJA",
       "prefixo": "ITSM-43896",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Média",
       "sla": 0,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Wesley Santos",
       "solicitante": "OXXO MESQ",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -181,18 +554,34 @@
       "motivo": "Erro no Fechamento",
       "criadoEm": 1797454893000,
       "criadoEmStr": "16/12/2026 18:01",
-      "previsao": 1797714273000,
-      "previsaoStr": "19/12/2026 18:04",
-      "atualizadoEm": 1797458882000,
-      "atualizadoEmStr": "16/12/2026 19:08",
-      "statusChange": "NOVO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797475542000,
+      "atualizadoEmStr": "16/12/2026 23:45",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Wesley Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 18:04",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 18,
+      "id": 66,
       "area": "LOJA",
       "prefixo": "ITSM-43894",
-      "etapa": "Resolvido",
+      "etapa": "Em atendimento",
       "processo": "ITSM - Incidente",
       "prioridade": "Baixa",
       "sla": 0,
@@ -205,23 +594,34 @@
       "motivo": "Não Abre",
       "criadoEm": 1797454527000,
       "criadoEmStr": "16/12/2026 17:55",
-      "previsao": 0,
-      "previsaoStr": "-",
-      "atualizadoEm": 1797455491000,
-      "atualizadoEmStr": "16/12/2026 18:11",
-      "statusChange": "NOVO",
-      "changeDetails": []
+      "previsao": 1797729157000,
+      "previsaoStr": "19/12/2026 22:12",
+      "atualizadoEm": 1797499088000,
+      "atualizadoEmStr": "17/12/2026 06:18",
+      "statusChange": "ALTERADO",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Resolvido",
+          "after": "Em atendimento"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "-",
+          "after": "19/12/2026 22:12"
+        }
+      ]
     },
     {
-      "id": 19,
+      "id": 67,
       "area": "LOJA",
       "prefixo": "ITSM-43892",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Baixa",
       "sla": 5,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Carlos Santos",
       "solicitante": "LOJA LOEF",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -229,15 +629,31 @@
       "motivo": "Erro 30/31",
       "criadoEm": 1797454076000,
       "criadoEmStr": "16/12/2026 17:47",
-      "previsao": 1797468476000,
-      "previsaoStr": "16/12/2026 21:47",
-      "atualizadoEm": 1797458882000,
-      "atualizadoEmStr": "16/12/2026 19:08",
-      "statusChange": "NOVO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797460589000,
+      "atualizadoEmStr": "16/12/2026 19:36",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "16/12/2026 21:47",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 24,
+      "id": 72,
       "area": "LOJA",
       "prefixo": "ITSM-43886",
       "etapa": "Triagem",
@@ -255,13 +671,37 @@
       "criadoEmStr": "16/12/2026 17:34",
       "previsao": 1797712628000,
       "previsaoStr": "19/12/2026 17:37",
-      "atualizadoEm": 1797458881000,
-      "atualizadoEmStr": "16/12/2026 19:08",
+      "atualizadoEm": 1797499087000,
+      "atualizadoEmStr": "17/12/2026 06:18",
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
+    },
+    {
+      "id": 78,
+      "area": "LOJA",
+      "prefixo": "ITSM-43880",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Baixa",
+      "sla": 16,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Wesley Santos",
+      "solicitante": "LOJA SARMIENTO",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV1",
+      "motivo": "Erro 30/31",
+      "criadoEm": 1797452533000,
+      "criadoEmStr": "16/12/2026 17:22",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797474049000,
+      "atualizadoEmStr": "16/12/2026 23:20",
       "statusChange": "NOVO",
       "changeDetails": []
     },
     {
-      "id": 36,
+      "id": 81,
       "area": "LOJA",
       "prefixo": "ITSM-43873",
       "etapa": "Em atendimento",
@@ -279,21 +719,21 @@
       "criadoEmStr": "16/12/2026 17:06",
       "previsao": 1797711003000,
       "previsaoStr": "19/12/2026 17:10",
-      "atualizadoEm": 1797458878000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499087000,
+      "atualizadoEmStr": "17/12/2026 06:18",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 37,
+      "id": 82,
       "area": "LOJA",
       "prefixo": "ITSM-43872",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Baixa",
       "sla": 23,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Carlos Santos",
       "solicitante": "LOJA GUIMARÃES ALMEIDA",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -301,15 +741,31 @@
       "motivo": "Erro Meio de Pagamento",
       "criadoEm": 1797451504000,
       "criadoEmStr": "16/12/2026 17:05",
-      "previsao": 1797465904000,
-      "previsaoStr": "16/12/2026 21:05",
-      "atualizadoEm": 1797458878000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797461585000,
+      "atualizadoEmStr": "16/12/2026 19:53",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "16/12/2026 21:05",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 46,
+      "id": 91,
       "area": "LOJA",
       "prefixo": "ITSM-43863",
       "etapa": "Resolvido",
@@ -333,7 +789,7 @@
       "changeDetails": []
     },
     {
-      "id": 47,
+      "id": 92,
       "area": "LOJA",
       "prefixo": "ITSM-43862",
       "etapa": "Resolvido",
@@ -357,15 +813,15 @@
       "changeDetails": []
     },
     {
-      "id": 56,
+      "id": 100,
       "area": "LOJA",
       "prefixo": "ITSM-43853",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Média",
       "sla": 2,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Carlos Santos",
       "solicitante": "LOJA Lisbeth",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -373,15 +829,31 @@
       "motivo": "Erro no Fechamento",
       "criadoEm": 1797449581000,
       "criadoEmStr": "16/12/2026 16:33",
-      "previsao": 1797708963000,
-      "previsaoStr": "19/12/2026 16:36",
-      "atualizadoEm": 1797458877000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797463800000,
+      "atualizadoEmStr": "16/12/2026 20:30",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 16:36",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 65,
+      "id": 109,
       "area": "LOJA",
       "prefixo": "ITSM-43844",
       "etapa": "Resolvido",
@@ -405,7 +877,7 @@
       "changeDetails": []
     },
     {
-      "id": 66,
+      "id": 110,
       "area": "LOJA",
       "prefixo": "ITSM-43843",
       "etapa": "Em atendimento",
@@ -423,13 +895,13 @@
       "criadoEmStr": "16/12/2026 16:05",
       "previsao": 1797462304000,
       "previsaoStr": "16/12/2026 20:05",
-      "atualizadoEm": 1797458879000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499085000,
+      "atualizadoEmStr": "17/12/2026 06:18",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 69,
+      "id": 113,
       "area": "LOJA",
       "prefixo": "ITSM-43840",
       "etapa": "Resolvido",
@@ -453,7 +925,31 @@
       "changeDetails": []
     },
     {
-      "id": 79,
+      "id": 117,
+      "area": "LOJA",
+      "prefixo": "ITSM-43836",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 13,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Carlos Santos",
+      "solicitante": "LOJA Lores",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus PDV",
+      "tipo": "PDV1",
+      "motivo": "Erro 404 - TimeOut",
+      "criadoEm": 1797447288000,
+      "criadoEmStr": "16/12/2026 15:54",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797460959000,
+      "atualizadoEmStr": "16/12/2026 19:42",
+      "statusChange": "NOVO",
+      "changeDetails": []
+    },
+    {
+      "id": 123,
       "area": "LOJA",
       "prefixo": "ITSM-43830",
       "etapa": "Resolvido",
@@ -477,15 +973,15 @@
       "changeDetails": []
     },
     {
-      "id": 84,
+      "id": 128,
       "area": "LOJA",
       "prefixo": "ITSM-43825",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Média",
       "sla": 3,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Carlos Santos",
       "solicitante": "LOJA Lisbeth",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus Manager",
@@ -493,15 +989,31 @@
       "motivo": "Sangrias não Atualizam",
       "criadoEm": 1797446027000,
       "criadoEmStr": "16/12/2026 15:33",
-      "previsao": 1797705414000,
-      "previsaoStr": "19/12/2026 15:36",
-      "atualizadoEm": 1797458877000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797463725000,
+      "atualizadoEmStr": "16/12/2026 20:28",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 15:36",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 86,
+      "id": 130,
       "area": "LOJA",
       "prefixo": "ITSM-43823",
       "etapa": "Resolvido",
@@ -525,7 +1037,7 @@
       "changeDetails": []
     },
     {
-      "id": 91,
+      "id": 135,
       "area": "LOJA",
       "prefixo": "ITSM-43818",
       "etapa": "Resolvido",
@@ -549,7 +1061,7 @@
       "changeDetails": []
     },
     {
-      "id": 100,
+      "id": 144,
       "area": "LOJA",
       "prefixo": "ITSM-43809",
       "etapa": "Resolvido",
@@ -573,7 +1085,7 @@
       "changeDetails": []
     },
     {
-      "id": 101,
+      "id": 145,
       "area": "LOJA",
       "prefixo": "ITSM-43808",
       "etapa": "Resolvido",
@@ -593,6 +1105,30 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797453963000,
       "atualizadoEmStr": "16/12/2026 17:46",
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
+    },
+    {
+      "id": 147,
+      "area": "LOJA",
+      "prefixo": "ITSM-43806",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 4,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Carlos Santos",
+      "solicitante": "LOJA Bosmed",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus Manager",
+      "tipo": "PDV2",
+      "motivo": "Sangrias não Atualizam",
+      "criadoEm": 1797444684000,
+      "criadoEmStr": "16/12/2026 15:11",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797463514000,
+      "atualizadoEmStr": "16/12/2026 20:25",
       "statusChange": "RESOLVIDO_HOJE",
       "changeDetails": [
         {
@@ -603,46 +1139,17 @@
         {
           "field": "Responsável",
           "before": "Sem Responsável",
-          "after": "Wesley Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Média",
-          "after": "Baixa"
+          "after": "Carlos Santos"
         },
         {
           "field": "Data de Previsão",
-          "before": "19/12/2026 15:15",
+          "before": "19/12/2026 15:14",
           "after": "-"
         }
       ]
     },
     {
-      "id": 103,
-      "area": "LOJA",
-      "prefixo": "ITSM-43806",
-      "etapa": "Triagem",
-      "processo": "ITSM - Incidente",
-      "prioridade": "Média",
-      "sla": 4,
-      "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
-      "solicitante": "LOJA Bosmed",
-      "categoria": "Sistemas",
-      "subcategoria": "Zanthus Manager",
-      "tipo": "PDV2",
-      "motivo": "Sangrias não Atualizam",
-      "criadoEm": 1797444684000,
-      "criadoEmStr": "16/12/2026 15:11",
-      "previsao": 1797704065000,
-      "previsaoStr": "19/12/2026 15:14",
-      "atualizadoEm": 1797458874000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
-    },
-    {
-      "id": 105,
+      "id": 149,
       "area": "LOJA",
       "prefixo": "ITSM-43804",
       "etapa": "Resolvido",
@@ -662,6 +1169,30 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797454779000,
       "atualizadoEmStr": "16/12/2026 17:59",
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
+    },
+    {
+      "id": 151,
+      "area": "LOJA",
+      "prefixo": "ITSM-43801",
+      "etapa": "Resolvido",
+      "processo": "ITSM - Incidente",
+      "prioridade": "Média",
+      "sla": 4,
+      "grupo": "FORNECEDOR ZANTHUS",
+      "responsavel": "Carlos Santos",
+      "solicitante": "LOJA Bosmed",
+      "categoria": "Sistemas",
+      "subcategoria": "Zanthus Manager",
+      "tipo": "PDV2",
+      "motivo": "Sangrias não Atualizam",
+      "criadoEm": 1797444129000,
+      "criadoEmStr": "16/12/2026 15:02",
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797463175000,
+      "atualizadoEmStr": "16/12/2026 20:19",
       "statusChange": "RESOLVIDO_HOJE",
       "changeDetails": [
         {
@@ -672,41 +1203,22 @@
         {
           "field": "Responsável",
           "before": "Sem Responsável",
-          "after": "Wesley Santos"
+          "after": "Carlos Santos"
+        },
+        {
+          "field": "Prioridade",
+          "before": "Crítica",
+          "after": "Média"
         },
         {
           "field": "Data de Previsão",
-          "before": "19/12/2026 15:09",
+          "before": "19/12/2026 15:05",
           "after": "-"
         }
       ]
     },
     {
-      "id": 107,
-      "area": "LOJA",
-      "prefixo": "ITSM-43801",
-      "etapa": "Triagem",
-      "processo": "ITSM - Incidente",
-      "prioridade": "Crítica",
-      "sla": 4,
-      "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
-      "solicitante": "LOJA Bosmed",
-      "categoria": "Sistemas",
-      "subcategoria": "Zanthus Manager",
-      "tipo": "PDV2",
-      "motivo": "Sangrias não Atualizam",
-      "criadoEm": 1797444129000,
-      "criadoEmStr": "16/12/2026 15:02",
-      "previsao": 1797703509000,
-      "previsaoStr": "19/12/2026 15:05",
-      "atualizadoEm": 1797458874000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
-    },
-    {
-      "id": 119,
+      "id": 163,
       "area": "LOJA",
       "prefixo": "ITSM-43787",
       "etapa": "Resolvido",
@@ -730,7 +1242,7 @@
       "changeDetails": []
     },
     {
-      "id": 120,
+      "id": 164,
       "area": "LOJA",
       "prefixo": "ITSM-43784",
       "etapa": "Triagem",
@@ -748,45 +1260,21 @@
       "criadoEmStr": "16/12/2026 14:22",
       "previsao": 1797701123000,
       "previsaoStr": "19/12/2026 14:25",
-      "atualizadoEm": 1797458874000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499080000,
+      "atualizadoEmStr": "17/12/2026 06:18",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 123,
-      "area": "LOJA",
-      "prefixo": "ITSM-43781",
-      "etapa": "Triagem",
-      "processo": "ITSM - Incidente",
-      "prioridade": "Crítica",
-      "sla": 95,
-      "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
-      "solicitante": "LOJA GUIDO",
-      "categoria": "Sistemas",
-      "subcategoria": "Zanthus PDV",
-      "tipo": "PDV2",
-      "motivo": "Erro Venda Débito",
-      "criadoEm": 1797441120000,
-      "criadoEmStr": "16/12/2026 14:12",
-      "previsao": 1797455521000,
-      "previsaoStr": "16/12/2026 18:12",
-      "atualizadoEm": 1797458874000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
-    },
-    {
-      "id": 126,
+      "id": 170,
       "area": "LOJA",
       "prefixo": "ITSM-43778",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Média",
       "sla": 6,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Wesley Santos",
       "solicitante": "LOJA MARTIM DE SÁ",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -794,15 +1282,31 @@
       "motivo": "Erro no Fechamento",
       "criadoEm": 1797440459000,
       "criadoEmStr": "16/12/2026 14:00",
-      "previsao": 1797699839000,
-      "previsaoStr": "19/12/2026 14:03",
-      "atualizadoEm": 1797458849000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797477344000,
+      "atualizadoEmStr": "17/12/2026 00:15",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Wesley Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 14:03",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 133,
+      "id": 177,
       "area": "LOJA",
       "prefixo": "ITSM-43771",
       "etapa": "Resolvido",
@@ -826,7 +1330,7 @@
       "changeDetails": []
     },
     {
-      "id": 146,
+      "id": 190,
       "area": "LOJA",
       "prefixo": "ITSM-43757",
       "etapa": "Triagem",
@@ -844,13 +1348,13 @@
       "criadoEmStr": "16/12/2026 13:21",
       "previsao": 1797697496000,
       "previsaoStr": "19/12/2026 13:24",
-      "atualizadoEm": 1797458845000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499079000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 156,
+      "id": 200,
       "area": "LOJA",
       "prefixo": "ITSM-43742",
       "etapa": "Resolvido",
@@ -874,7 +1378,7 @@
       "changeDetails": []
     },
     {
-      "id": 157,
+      "id": 201,
       "area": "LOJA",
       "prefixo": "ITSM-43741",
       "etapa": "Resolvido",
@@ -898,7 +1402,7 @@
       "changeDetails": []
     },
     {
-      "id": 160,
+      "id": 204,
       "area": "LOJA",
       "prefixo": "ITSM-43738",
       "etapa": "Triagem",
@@ -916,13 +1420,13 @@
       "criadoEmStr": "16/12/2026 12:43",
       "previsao": 1797608718000,
       "previsaoStr": "18/12/2026 12:45",
-      "atualizadoEm": 1797458845000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499078000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 162,
+      "id": 206,
       "area": "LOJA",
       "prefixo": "ITSM-43736",
       "etapa": "Resolvido",
@@ -942,27 +1446,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797458581000,
       "atualizadoEmStr": "16/12/2026 19:03",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 16:41",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 167,
+      "id": 211,
       "area": "LOJA",
       "prefixo": "ITSM-43729",
       "etapa": "Resolvido",
@@ -986,7 +1474,7 @@
       "changeDetails": []
     },
     {
-      "id": 168,
+      "id": 212,
       "area": "LOJA",
       "prefixo": "ITSM-43728",
       "etapa": "Resolvido",
@@ -1010,7 +1498,7 @@
       "changeDetails": []
     },
     {
-      "id": 169,
+      "id": 213,
       "area": "LOJA",
       "prefixo": "ITSM-43726",
       "etapa": "Resolvido",
@@ -1030,32 +1518,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797457839000,
       "atualizadoEmStr": "16/12/2026 18:50",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Média",
-          "after": "Baixa"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "19/12/2026 12:07",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 175,
+      "id": 218,
       "area": "LOJA",
       "prefixo": "ITSM-43720",
       "etapa": "Resolvido",
@@ -1079,7 +1546,7 @@
       "changeDetails": []
     },
     {
-      "id": 176,
+      "id": 219,
       "area": "LOJA",
       "prefixo": "ITSM-43719",
       "etapa": "Resolvido",
@@ -1103,7 +1570,7 @@
       "changeDetails": []
     },
     {
-      "id": 185,
+      "id": 228,
       "area": "LOJA",
       "prefixo": "ITSM-43710",
       "etapa": "Resolvido",
@@ -1123,27 +1590,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797454656000,
       "atualizadoEmStr": "16/12/2026 17:57",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Wesley Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 15:20",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 187,
+      "id": 230,
       "area": "LOJA",
       "prefixo": "ITSM-43708",
       "etapa": "Resolvido",
@@ -1167,7 +1618,7 @@
       "changeDetails": []
     },
     {
-      "id": 193,
+      "id": 236,
       "area": "LOJA",
       "prefixo": "ITSM-43702",
       "etapa": "Resolvido",
@@ -1187,32 +1638,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797455137000,
       "atualizadoEmStr": "16/12/2026 18:05",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Prioridade",
-          "before": "Crítica",
-          "after": "Média"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "19/12/2026 11:08",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 194,
+      "id": 237,
       "area": "LOJA",
       "prefixo": "ITSM-43701",
       "etapa": "Resolvido",
@@ -1232,27 +1662,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797454392000,
       "atualizadoEmStr": "16/12/2026 17:53",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "19/12/2026 11:02",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 195,
+      "id": 238,
       "area": "LOJA",
       "prefixo": "ITSM-43700",
       "etapa": "Resolvido",
@@ -1276,7 +1690,7 @@
       "changeDetails": []
     },
     {
-      "id": 197,
+      "id": 240,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-43698",
       "etapa": "Triagem",
@@ -1294,21 +1708,21 @@
       "criadoEmStr": "16/12/2026 10:51",
       "previsao": 1797623496000,
       "previsaoStr": "18/12/2026 16:51",
-      "atualizadoEm": 1797458833000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499077000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 203,
+      "id": 246,
       "area": "LOJA",
       "prefixo": "ITSM-43692",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Baixa",
       "sla": 10,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Wesley Santos",
       "solicitante": "LOJA SÃO JUDAS",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -1316,15 +1730,31 @@
       "motivo": "Não Abre",
       "criadoEm": 1797428338000,
       "criadoEmStr": "16/12/2026 10:38",
-      "previsao": 1797687719000,
-      "previsaoStr": "19/12/2026 10:41",
-      "atualizadoEm": 1797458834000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797463824000,
+      "atualizadoEmStr": "16/12/2026 20:30",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Wesley Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 10:41",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 207,
+      "id": 250,
       "area": "LOJA",
       "prefixo": "ITSM-43688",
       "etapa": "Resolvido",
@@ -1344,27 +1774,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797453218000,
       "atualizadoEmStr": "16/12/2026 17:33",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Triagem",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Responsável",
-          "before": "Sem Responsável",
-          "after": "Carlos Santos"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "19/12/2026 10:35",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 211,
+      "id": 254,
       "area": "LOJA",
       "prefixo": "ITSM-43683",
       "etapa": "Resolvido",
@@ -1384,22 +1798,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797458725000,
       "atualizadoEmStr": "16/12/2026 19:05",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Em atendimento",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "16/12/2026 14:26",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 213,
+      "id": 256,
       "area": "LOJA",
       "prefixo": "ITSM-43681",
       "etapa": "Resolvido",
@@ -1419,22 +1822,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797453096000,
       "atualizadoEmStr": "16/12/2026 17:31",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Em atendimento",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "19/12/2026 10:20",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 217,
+      "id": 260,
       "area": "LOJA",
       "prefixo": "ITSM-43677",
       "etapa": "Resolvido",
@@ -1458,7 +1850,7 @@
       "changeDetails": []
     },
     {
-      "id": 219,
+      "id": 262,
       "area": "LOJA",
       "prefixo": "ITSM-43675",
       "etapa": "Resolvido",
@@ -1482,7 +1874,7 @@
       "changeDetails": []
     },
     {
-      "id": 220,
+      "id": 263,
       "area": "LOJA",
       "prefixo": "ITSM-43674",
       "etapa": "Resolvido",
@@ -1506,7 +1898,7 @@
       "changeDetails": []
     },
     {
-      "id": 227,
+      "id": 270,
       "area": "LOJA",
       "prefixo": "ITSM-43666",
       "etapa": "Resolvido",
@@ -1530,7 +1922,7 @@
       "changeDetails": []
     },
     {
-      "id": 230,
+      "id": 273,
       "area": "LOJA",
       "prefixo": "ITSM-43663",
       "etapa": "Resolvido",
@@ -1554,7 +1946,7 @@
       "changeDetails": []
     },
     {
-      "id": 231,
+      "id": 274,
       "area": "LOJA",
       "prefixo": "ITSM-43662",
       "etapa": "Resolvido",
@@ -1578,7 +1970,7 @@
       "changeDetails": []
     },
     {
-      "id": 232,
+      "id": 275,
       "area": "LOJA",
       "prefixo": "ITSM-43661",
       "etapa": "Resolvido",
@@ -1602,7 +1994,7 @@
       "changeDetails": []
     },
     {
-      "id": 235,
+      "id": 278,
       "area": "LOJA",
       "prefixo": "ITSM-43657",
       "etapa": "Resolvido",
@@ -1626,7 +2018,7 @@
       "changeDetails": []
     },
     {
-      "id": 239,
+      "id": 282,
       "area": "LOJA",
       "prefixo": "ITSM-43653",
       "etapa": "Resolvido",
@@ -1650,7 +2042,7 @@
       "changeDetails": []
     },
     {
-      "id": 243,
+      "id": 286,
       "area": "LOJA",
       "prefixo": "ITSM-43649",
       "etapa": "Resolvido",
@@ -1674,7 +2066,7 @@
       "changeDetails": []
     },
     {
-      "id": 246,
+      "id": 289,
       "area": "LOJA",
       "prefixo": "ITSM-43646",
       "etapa": "Resolvido",
@@ -1698,7 +2090,7 @@
       "changeDetails": []
     },
     {
-      "id": 248,
+      "id": 291,
       "area": "LOJA",
       "prefixo": "ITSM-43644",
       "etapa": "Resolvido",
@@ -1722,7 +2114,7 @@
       "changeDetails": []
     },
     {
-      "id": 249,
+      "id": 292,
       "area": "LOJA",
       "prefixo": "ITSM-43643",
       "etapa": "Resolvido",
@@ -1746,7 +2138,7 @@
       "changeDetails": []
     },
     {
-      "id": 250,
+      "id": 293,
       "area": "LOJA",
       "prefixo": "ITSM-43642",
       "etapa": "Resolvido",
@@ -1770,7 +2162,7 @@
       "changeDetails": []
     },
     {
-      "id": 251,
+      "id": 294,
       "area": "LOJA",
       "prefixo": "ITSM-43641",
       "etapa": "Resolvido",
@@ -1794,7 +2186,7 @@
       "changeDetails": []
     },
     {
-      "id": 252,
+      "id": 295,
       "area": "LOJA",
       "prefixo": "ITSM-43640",
       "etapa": "Resolvido",
@@ -1818,7 +2210,7 @@
       "changeDetails": []
     },
     {
-      "id": 254,
+      "id": 297,
       "area": "LOJA",
       "prefixo": "ITSM-43638",
       "etapa": "Resolvido",
@@ -1842,15 +2234,15 @@
       "changeDetails": []
     },
     {
-      "id": 257,
+      "id": 300,
       "area": "LOJA",
       "prefixo": "ITSM-43635",
-      "etapa": "Triagem",
+      "etapa": "Resolvido",
       "processo": "ITSM - Incidente",
       "prioridade": "Média",
       "sla": 13,
       "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Sem Responsável",
+      "responsavel": "Wesley Santos",
       "solicitante": "LOJA GUALHOS",
       "categoria": "Sistemas",
       "subcategoria": "Zanthus PDV",
@@ -1858,15 +2250,31 @@
       "motivo": "Lentidão",
       "criadoEm": 1797418624000,
       "criadoEmStr": "16/12/2026 07:57",
-      "previsao": 1797678004000,
-      "previsaoStr": "19/12/2026 08:00",
-      "atualizadoEm": 1797458872000,
-      "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
+      "previsao": 0,
+      "previsaoStr": "-",
+      "atualizadoEm": 1797480059000,
+      "atualizadoEmStr": "17/12/2026 01:00",
+      "statusChange": "RESOLVIDO_HOJE",
+      "changeDetails": [
+        {
+          "field": "Etapa do Processo",
+          "before": "Triagem",
+          "after": "Resolvido"
+        },
+        {
+          "field": "Responsável",
+          "before": "Sem Responsável",
+          "after": "Wesley Santos"
+        },
+        {
+          "field": "Data de Previsão",
+          "before": "19/12/2026 08:00",
+          "after": "-"
+        }
+      ]
     },
     {
-      "id": 260,
+      "id": 303,
       "area": "LOJA",
       "prefixo": "ITSM-43632",
       "etapa": "Resolvido",
@@ -1890,7 +2298,7 @@
       "changeDetails": []
     },
     {
-      "id": 262,
+      "id": 305,
       "area": "LOJA",
       "prefixo": "ITSM-43630",
       "etapa": "Resolvido",
@@ -1914,7 +2322,7 @@
       "changeDetails": []
     },
     {
-      "id": 265,
+      "id": 308,
       "area": "LOJA",
       "prefixo": "ITSM-43627",
       "etapa": "Resolvido",
@@ -1938,7 +2346,7 @@
       "changeDetails": []
     },
     {
-      "id": 266,
+      "id": 309,
       "area": "LOJA",
       "prefixo": "ITSM-43626",
       "etapa": "Resolvido",
@@ -1962,7 +2370,7 @@
       "changeDetails": []
     },
     {
-      "id": 268,
+      "id": 311,
       "area": "LOJA",
       "prefixo": "ITSM-43623",
       "etapa": "Resolvido",
@@ -1986,7 +2394,7 @@
       "changeDetails": []
     },
     {
-      "id": 270,
+      "id": 313,
       "area": "LOJA",
       "prefixo": "ITSM-43621",
       "etapa": "Resolvido",
@@ -2010,7 +2418,7 @@
       "changeDetails": []
     },
     {
-      "id": 273,
+      "id": 316,
       "area": "LOJA",
       "prefixo": "ITSM-43618",
       "etapa": "Resolvido",
@@ -2034,7 +2442,7 @@
       "changeDetails": []
     },
     {
-      "id": 275,
+      "id": 318,
       "area": "LOJA",
       "prefixo": "ITSM-43615",
       "etapa": "Resolvido",
@@ -2058,7 +2466,7 @@
       "changeDetails": []
     },
     {
-      "id": 276,
+      "id": 319,
       "area": "LOJA",
       "prefixo": "ITSM-43614",
       "etapa": "Resolvido",
@@ -2082,7 +2490,7 @@
       "changeDetails": []
     },
     {
-      "id": 277,
+      "id": 320,
       "area": "LOJA",
       "prefixo": "ITSM-43613",
       "etapa": "Resolvido",
@@ -2106,7 +2514,7 @@
       "changeDetails": []
     },
     {
-      "id": 280,
+      "id": 323,
       "area": "LOJA",
       "prefixo": "ITSM-43610",
       "etapa": "Resolvido",
@@ -2130,7 +2538,7 @@
       "changeDetails": []
     },
     {
-      "id": 281,
+      "id": 324,
       "area": "LOJA",
       "prefixo": "ITSM-43609",
       "etapa": "Em atendimento",
@@ -2154,7 +2562,7 @@
       "changeDetails": []
     },
     {
-      "id": 286,
+      "id": 329,
       "area": "LOJA",
       "prefixo": "ITSM-43604",
       "etapa": "Resolvido",
@@ -2178,7 +2586,7 @@
       "changeDetails": []
     },
     {
-      "id": 287,
+      "id": 330,
       "area": "LOJA",
       "prefixo": "ITSM-43603",
       "etapa": "Em atendimento",
@@ -2202,7 +2610,7 @@
       "changeDetails": []
     },
     {
-      "id": 289,
+      "id": 332,
       "area": "LOJA",
       "prefixo": "ITSM-43600",
       "etapa": "Resolvido",
@@ -2226,7 +2634,7 @@
       "changeDetails": []
     },
     {
-      "id": 290,
+      "id": 333,
       "area": "LOJA",
       "prefixo": "ITSM-43596",
       "etapa": "Resolvido",
@@ -2250,7 +2658,7 @@
       "changeDetails": []
     },
     {
-      "id": 295,
+      "id": 338,
       "area": "LOJA",
       "prefixo": "ITSM-43590",
       "etapa": "Resolvido",
@@ -2274,7 +2682,7 @@
       "changeDetails": []
     },
     {
-      "id": 296,
+      "id": 339,
       "area": "LOJA",
       "prefixo": "ITSM-43588",
       "etapa": "Resolvido",
@@ -2298,7 +2706,7 @@
       "changeDetails": []
     },
     {
-      "id": 297,
+      "id": 340,
       "area": "LOJA",
       "prefixo": "ITSM-43587",
       "etapa": "Resolvido",
@@ -2322,7 +2730,7 @@
       "changeDetails": []
     },
     {
-      "id": 299,
+      "id": 342,
       "area": "LOJA",
       "prefixo": "ITSM-43581",
       "etapa": "Resolvido",
@@ -2346,7 +2754,7 @@
       "changeDetails": []
     },
     {
-      "id": 300,
+      "id": 343,
       "area": "LOJA",
       "prefixo": "ITSM-43580",
       "etapa": "Resolvido",
@@ -2370,7 +2778,7 @@
       "changeDetails": []
     },
     {
-      "id": 301,
+      "id": 344,
       "area": "LOJA",
       "prefixo": "ITSM-43579",
       "etapa": "Resolvido",
@@ -2394,7 +2802,7 @@
       "changeDetails": []
     },
     {
-      "id": 303,
+      "id": 346,
       "area": "LOJA",
       "prefixo": "ITSM-43570",
       "etapa": "Resolvido",
@@ -2418,7 +2826,7 @@
       "changeDetails": []
     },
     {
-      "id": 304,
+      "id": 347,
       "area": "LOJA",
       "prefixo": "ITSM-43569",
       "etapa": "Resolvido",
@@ -2442,7 +2850,7 @@
       "changeDetails": []
     },
     {
-      "id": 307,
+      "id": 350,
       "area": "LOJA",
       "prefixo": "ITSM-43564",
       "etapa": "Resolvido",
@@ -2466,7 +2874,7 @@
       "changeDetails": []
     },
     {
-      "id": 314,
+      "id": 356,
       "area": "LOJA",
       "prefixo": "ITSM-43557",
       "etapa": "Resolvido",
@@ -2490,7 +2898,7 @@
       "changeDetails": []
     },
     {
-      "id": 315,
+      "id": 357,
       "area": "LOJA",
       "prefixo": "ITSM-43556",
       "etapa": "Resolvido",
@@ -2514,7 +2922,7 @@
       "changeDetails": []
     },
     {
-      "id": 319,
+      "id": 361,
       "area": "LOJA",
       "prefixo": "ITSM-43552",
       "etapa": "Resolvido",
@@ -2538,7 +2946,7 @@
       "changeDetails": []
     },
     {
-      "id": 324,
+      "id": 366,
       "area": "LOJA",
       "prefixo": "ITSM-43547",
       "etapa": "Resolvido",
@@ -2562,7 +2970,7 @@
       "changeDetails": []
     },
     {
-      "id": 327,
+      "id": 369,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-43543",
       "etapa": "Resolvido",
@@ -2586,7 +2994,7 @@
       "changeDetails": []
     },
     {
-      "id": 331,
+      "id": 373,
       "area": "LOJA",
       "prefixo": "ITSM-43539",
       "etapa": "Resolvido",
@@ -2610,7 +3018,7 @@
       "changeDetails": []
     },
     {
-      "id": 336,
+      "id": 378,
       "area": "LOJA",
       "prefixo": "ITSM-43532",
       "etapa": "Resolvido",
@@ -2634,7 +3042,7 @@
       "changeDetails": []
     },
     {
-      "id": 341,
+      "id": 383,
       "area": "LOJA",
       "prefixo": "ITSM-43527",
       "etapa": "Resolvido",
@@ -2658,7 +3066,7 @@
       "changeDetails": []
     },
     {
-      "id": 346,
+      "id": 388,
       "area": "LOJA",
       "prefixo": "ITSM-43522",
       "etapa": "Resolvido",
@@ -2682,7 +3090,7 @@
       "changeDetails": []
     },
     {
-      "id": 348,
+      "id": 390,
       "area": "LOJA",
       "prefixo": "ITSM-43520",
       "etapa": "Resolvido",
@@ -2706,7 +3114,7 @@
       "changeDetails": []
     },
     {
-      "id": 351,
+      "id": 393,
       "area": "LOJA",
       "prefixo": "ITSM-43517",
       "etapa": "Resolvido",
@@ -2730,7 +3138,7 @@
       "changeDetails": []
     },
     {
-      "id": 352,
+      "id": 394,
       "area": "LOJA",
       "prefixo": "ITSM-43516",
       "etapa": "Resolvido",
@@ -2754,7 +3162,7 @@
       "changeDetails": []
     },
     {
-      "id": 354,
+      "id": 396,
       "area": "LOJA",
       "prefixo": "ITSM-43514",
       "etapa": "Resolvido",
@@ -2778,7 +3186,7 @@
       "changeDetails": []
     },
     {
-      "id": 356,
+      "id": 398,
       "area": "LOJA",
       "prefixo": "ITSM-43512",
       "etapa": "Resolvido",
@@ -2802,7 +3210,7 @@
       "changeDetails": []
     },
     {
-      "id": 361,
+      "id": 403,
       "area": "LOJA",
       "prefixo": "ITSM-43505",
       "etapa": "Resolvido",
@@ -2826,7 +3234,7 @@
       "changeDetails": []
     },
     {
-      "id": 365,
+      "id": 407,
       "area": "LOJA",
       "prefixo": "ITSM-43499",
       "etapa": "Resolvido",
@@ -2850,7 +3258,7 @@
       "changeDetails": []
     },
     {
-      "id": 375,
+      "id": 417,
       "area": "LOJA",
       "prefixo": "ITSM-43487",
       "etapa": "Resolvido",
@@ -2874,7 +3282,7 @@
       "changeDetails": []
     },
     {
-      "id": 376,
+      "id": 418,
       "area": "LOJA",
       "prefixo": "ITSM-43486",
       "etapa": "Resolvido",
@@ -2898,7 +3306,7 @@
       "changeDetails": []
     },
     {
-      "id": 379,
+      "id": 421,
       "area": "LOJA",
       "prefixo": "ITSM-43483",
       "etapa": "Resolvido",
@@ -2922,7 +3330,7 @@
       "changeDetails": []
     },
     {
-      "id": 380,
+      "id": 422,
       "area": "LOJA",
       "prefixo": "ITSM-43481",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -2946,7 +3354,7 @@
       "changeDetails": []
     },
     {
-      "id": 390,
+      "id": 431,
       "area": "LOJA",
       "prefixo": "ITSM-43470",
       "etapa": "Resolvido",
@@ -2970,7 +3378,7 @@
       "changeDetails": []
     },
     {
-      "id": 394,
+      "id": 435,
       "area": "LOJA",
       "prefixo": "ITSM-43465",
       "etapa": "Resolvido",
@@ -2994,7 +3402,7 @@
       "changeDetails": []
     },
     {
-      "id": 396,
+      "id": 437,
       "area": "LOJA",
       "prefixo": "ITSM-43463",
       "etapa": "Resolvido",
@@ -3018,7 +3426,7 @@
       "changeDetails": []
     },
     {
-      "id": 397,
+      "id": 438,
       "area": "LOJA",
       "prefixo": "ITSM-43462",
       "etapa": "Resolvido",
@@ -3042,7 +3450,7 @@
       "changeDetails": []
     },
     {
-      "id": 403,
+      "id": 444,
       "area": "LOJA",
       "prefixo": "ITSM-43456",
       "etapa": "Resolvido",
@@ -3066,7 +3474,7 @@
       "changeDetails": []
     },
     {
-      "id": 407,
+      "id": 448,
       "area": "LOJA",
       "prefixo": "ITSM-43451",
       "etapa": "Resolvido",
@@ -3090,7 +3498,7 @@
       "changeDetails": []
     },
     {
-      "id": 421,
+      "id": 462,
       "area": "LOJA",
       "prefixo": "ITSM-43436",
       "etapa": "Resolvido",
@@ -3114,7 +3522,7 @@
       "changeDetails": []
     },
     {
-      "id": 431,
+      "id": 472,
       "area": "LOJA",
       "prefixo": "ITSM-43422",
       "etapa": "Em atendimento",
@@ -3138,7 +3546,7 @@
       "changeDetails": []
     },
     {
-      "id": 439,
+      "id": 480,
       "area": "LOJA",
       "prefixo": "ITSM-43414",
       "etapa": "Resolvido",
@@ -3162,7 +3570,7 @@
       "changeDetails": []
     },
     {
-      "id": 440,
+      "id": 481,
       "area": "LOJA",
       "prefixo": "ITSM-43413",
       "etapa": "Resolvido",
@@ -3186,7 +3594,7 @@
       "changeDetails": []
     },
     {
-      "id": 441,
+      "id": 482,
       "area": "LOJA",
       "prefixo": "ITSM-43412",
       "etapa": "Resolvido",
@@ -3210,13 +3618,13 @@
       "changeDetails": []
     },
     {
-      "id": 444,
+      "id": 485,
       "area": "LOJA",
       "prefixo": "ITSM-43406",
       "etapa": "Em atendimento",
       "processo": "ITSM - Incidente",
       "prioridade": "Baixa",
-      "sla": 10,
+      "sla": 7,
       "grupo": "FORNECEDOR ZANTHUS",
       "responsavel": "RAPHAEL COSTA LEME",
       "solicitante": "LOJA PROLOGIS II - CAJAMAR [NICHO]",
@@ -3228,24 +3636,13 @@
       "criadoEmStr": "15/12/2026 13:59",
       "previsao": 1797699527000,
       "previsaoStr": "19/12/2026 13:58",
-      "atualizadoEm": 1797459228000,
-      "atualizadoEmStr": "16/12/2026 19:13",
-      "statusChange": "ALTERADO",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Resolvido",
-          "after": "Em atendimento"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "-",
-          "after": "19/12/2026 13:58"
-        }
-      ]
+      "atualizadoEm": 1797499067000,
+      "atualizadoEmStr": "17/12/2026 06:17",
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 447,
+      "id": 488,
       "area": "LOJA",
       "prefixo": "ITSM-43403",
       "etapa": "Resolvido",
@@ -3269,7 +3666,7 @@
       "changeDetails": []
     },
     {
-      "id": 458,
+      "id": 499,
       "area": "LOJA",
       "prefixo": "ITSM-43388",
       "etapa": "Resolvido",
@@ -3293,7 +3690,7 @@
       "changeDetails": []
     },
     {
-      "id": 459,
+      "id": 500,
       "area": "LOJA",
       "prefixo": "ITSM-43387",
       "etapa": "Resolvido",
@@ -3317,7 +3714,7 @@
       "changeDetails": []
     },
     {
-      "id": 469,
+      "id": 510,
       "area": "LOJA",
       "prefixo": "ITSM-43375",
       "etapa": "Resolvido",
@@ -3341,7 +3738,7 @@
       "changeDetails": []
     },
     {
-      "id": 473,
+      "id": 514,
       "area": "LOJA",
       "prefixo": "ITSM-43370",
       "etapa": "Resolvido",
@@ -3365,7 +3762,7 @@
       "changeDetails": []
     },
     {
-      "id": 483,
+      "id": 524,
       "area": "LOJA",
       "prefixo": "ITSM-43357",
       "etapa": "Resolvido",
@@ -3389,7 +3786,7 @@
       "changeDetails": []
     },
     {
-      "id": 484,
+      "id": 525,
       "area": "LOJA",
       "prefixo": "ITSM-43356",
       "etapa": "Resolvido",
@@ -3413,7 +3810,7 @@
       "changeDetails": []
     },
     {
-      "id": 493,
+      "id": 534,
       "area": "LOJA",
       "prefixo": "ITSM-43347",
       "etapa": "Resolvido",
@@ -3437,7 +3834,7 @@
       "changeDetails": []
     },
     {
-      "id": 498,
+      "id": 539,
       "area": "LOJA",
       "prefixo": "ITSM-43341",
       "etapa": "Resolvido",
@@ -3461,7 +3858,7 @@
       "changeDetails": []
     },
     {
-      "id": 501,
+      "id": 542,
       "area": "LOJA",
       "prefixo": "ITSM-43338",
       "etapa": "Resolvido",
@@ -3485,7 +3882,7 @@
       "changeDetails": []
     },
     {
-      "id": 507,
+      "id": 548,
       "area": "LOJA",
       "prefixo": "ITSM-43331",
       "etapa": "Resolvido",
@@ -3509,7 +3906,7 @@
       "changeDetails": []
     },
     {
-      "id": 508,
+      "id": 549,
       "area": "LOJA",
       "prefixo": "ITSM-43330",
       "etapa": "Resolvido",
@@ -3533,7 +3930,7 @@
       "changeDetails": []
     },
     {
-      "id": 514,
+      "id": 555,
       "area": "LOJA",
       "prefixo": "ITSM-43323",
       "etapa": "Resolvido",
@@ -3557,7 +3954,7 @@
       "changeDetails": []
     },
     {
-      "id": 517,
+      "id": 558,
       "area": "LOJA",
       "prefixo": "ITSM-43320",
       "etapa": "Resolvido",
@@ -3581,7 +3978,7 @@
       "changeDetails": []
     },
     {
-      "id": 518,
+      "id": 559,
       "area": "LOJA",
       "prefixo": "ITSM-43319",
       "etapa": "Resolvido",
@@ -3605,7 +4002,7 @@
       "changeDetails": []
     },
     {
-      "id": 519,
+      "id": 560,
       "area": "LOJA",
       "prefixo": "ITSM-43318",
       "etapa": "Resolvido",
@@ -3629,7 +4026,7 @@
       "changeDetails": []
     },
     {
-      "id": 526,
+      "id": 567,
       "area": "LOJA",
       "prefixo": "ITSM-43308",
       "etapa": "Resolvido",
@@ -3653,7 +4050,7 @@
       "changeDetails": []
     },
     {
-      "id": 530,
+      "id": 571,
       "area": "LOJA",
       "prefixo": "ITSM-43302",
       "etapa": "Resolvido",
@@ -3677,7 +4074,7 @@
       "changeDetails": []
     },
     {
-      "id": 533,
+      "id": 574,
       "area": "LOJA",
       "prefixo": "ITSM-43298",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -3701,7 +4098,7 @@
       "changeDetails": []
     },
     {
-      "id": 538,
+      "id": 579,
       "area": "LOJA",
       "prefixo": "ITSM-43291",
       "etapa": "Resolvido",
@@ -3725,7 +4122,7 @@
       "changeDetails": []
     },
     {
-      "id": 539,
+      "id": 580,
       "area": "LOJA",
       "prefixo": "ITSM-43290",
       "etapa": "Resolvido",
@@ -3749,7 +4146,7 @@
       "changeDetails": []
     },
     {
-      "id": 544,
+      "id": 585,
       "area": "LOJA",
       "prefixo": "ITSM-43284",
       "etapa": "Resolvido",
@@ -3773,7 +4170,7 @@
       "changeDetails": []
     },
     {
-      "id": 546,
+      "id": 587,
       "area": "LOJA",
       "prefixo": "ITSM-43280",
       "etapa": "Resolvido",
@@ -3797,7 +4194,7 @@
       "changeDetails": []
     },
     {
-      "id": 547,
+      "id": 588,
       "area": "LOJA",
       "prefixo": "ITSM-43279",
       "etapa": "Resolvido",
@@ -3821,7 +4218,7 @@
       "changeDetails": []
     },
     {
-      "id": 549,
+      "id": 590,
       "area": "LOJA",
       "prefixo": "ITSM-43277",
       "etapa": "Resolvido",
@@ -3845,7 +4242,7 @@
       "changeDetails": []
     },
     {
-      "id": 556,
+      "id": 597,
       "area": "LOJA",
       "prefixo": "ITSM-43268",
       "etapa": "Resolvido",
@@ -3869,7 +4266,7 @@
       "changeDetails": []
     },
     {
-      "id": 563,
+      "id": 604,
       "area": "LOJA",
       "prefixo": "ITSM-43260",
       "etapa": "Resolvido",
@@ -3893,7 +4290,7 @@
       "changeDetails": []
     },
     {
-      "id": 566,
+      "id": 607,
       "area": "LOJA",
       "prefixo": "ITSM-43253",
       "etapa": "Resolvido",
@@ -3917,7 +4314,7 @@
       "changeDetails": []
     },
     {
-      "id": 568,
+      "id": 609,
       "area": "LOJA",
       "prefixo": "ITSM-43251",
       "etapa": "Resolvido",
@@ -3941,7 +4338,7 @@
       "changeDetails": []
     },
     {
-      "id": 572,
+      "id": 613,
       "area": "LOJA",
       "prefixo": "ITSM-43247",
       "etapa": "Resolvido",
@@ -3965,7 +4362,7 @@
       "changeDetails": []
     },
     {
-      "id": 573,
+      "id": 614,
       "area": "LOJA",
       "prefixo": "ITSM-43246",
       "etapa": "Resolvido",
@@ -3989,7 +4386,7 @@
       "changeDetails": []
     },
     {
-      "id": 574,
+      "id": 615,
       "area": "LOJA",
       "prefixo": "ITSM-43245",
       "etapa": "Resolvido",
@@ -4013,7 +4410,7 @@
       "changeDetails": []
     },
     {
-      "id": 576,
+      "id": 617,
       "area": "LOJA",
       "prefixo": "ITSM-43243",
       "etapa": "Resolvido",
@@ -4037,7 +4434,7 @@
       "changeDetails": []
     },
     {
-      "id": 584,
+      "id": 625,
       "area": "LOJA",
       "prefixo": "ITSM-43203",
       "etapa": "Resolvido",
@@ -4061,7 +4458,7 @@
       "changeDetails": []
     },
     {
-      "id": 604,
+      "id": 645,
       "area": "LOJA",
       "prefixo": "ITSM-43164",
       "etapa": "Resolvido",
@@ -4085,7 +4482,7 @@
       "changeDetails": []
     },
     {
-      "id": 605,
+      "id": 646,
       "area": "LOJA",
       "prefixo": "ITSM-43163",
       "etapa": "Resolvido",
@@ -4109,7 +4506,7 @@
       "changeDetails": []
     },
     {
-      "id": 606,
+      "id": 647,
       "area": "LOJA",
       "prefixo": "ITSM-43162",
       "etapa": "Resolvido",
@@ -4133,7 +4530,7 @@
       "changeDetails": []
     },
     {
-      "id": 607,
+      "id": 648,
       "area": "LOJA",
       "prefixo": "ITSM-43161",
       "etapa": "Resolvido",
@@ -4157,7 +4554,7 @@
       "changeDetails": []
     },
     {
-      "id": 609,
+      "id": 650,
       "area": "LOJA",
       "prefixo": "ITSM-43159",
       "etapa": "Resolvido",
@@ -4181,7 +4578,7 @@
       "changeDetails": []
     },
     {
-      "id": 611,
+      "id": 652,
       "area": "LOJA",
       "prefixo": "ITSM-43157",
       "etapa": "Resolvido",
@@ -4205,31 +4602,7 @@
       "changeDetails": []
     },
     {
-      "id": 612,
-      "area": "LOJA",
-      "prefixo": "ITSM-43156",
-      "etapa": "Resolvido",
-      "processo": "ITSM - Incidente",
-      "prioridade": "Média",
-      "sla": 5,
-      "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Carlos Santos",
-      "solicitante": "LOJA Leomil",
-      "categoria": "Sistemas",
-      "subcategoria": "Zanthus PDV",
-      "tipo": "PDV1",
-      "motivo": "Erro Cancelamento NFC-e",
-      "criadoEm": 1797291407000,
-      "criadoEmStr": "14/12/2026 20:36",
-      "previsao": 0,
-      "previsaoStr": "-",
-      "atualizadoEm": 1797348075000,
-      "atualizadoEmStr": "15/12/2026 12:21",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
-    },
-    {
-      "id": 613,
+      "id": 653,
       "area": "LOJA",
       "prefixo": "ITSM-43155",
       "etapa": "Resolvido",
@@ -4253,7 +4626,7 @@
       "changeDetails": []
     },
     {
-      "id": 614,
+      "id": 654,
       "area": "LOJA",
       "prefixo": "ITSM-43154",
       "etapa": "Resolvido",
@@ -4277,7 +4650,7 @@
       "changeDetails": []
     },
     {
-      "id": 616,
+      "id": 656,
       "area": "LOJA",
       "prefixo": "ITSM-43152",
       "etapa": "Resolvido",
@@ -4301,7 +4674,7 @@
       "changeDetails": []
     },
     {
-      "id": 618,
+      "id": 658,
       "area": "LOJA",
       "prefixo": "ITSM-43150",
       "etapa": "Resolvido",
@@ -4325,7 +4698,7 @@
       "changeDetails": []
     },
     {
-      "id": 619,
+      "id": 659,
       "area": "LOJA",
       "prefixo": "ITSM-43149",
       "etapa": "Resolvido",
@@ -4349,7 +4722,7 @@
       "changeDetails": []
     },
     {
-      "id": 622,
+      "id": 662,
       "area": "LOJA",
       "prefixo": "ITSM-43145",
       "etapa": "Resolvido",
@@ -4373,7 +4746,7 @@
       "changeDetails": []
     },
     {
-      "id": 626,
+      "id": 666,
       "area": "LOJA",
       "prefixo": "ITSM-43141",
       "etapa": "Resolvido",
@@ -4397,7 +4770,7 @@
       "changeDetails": []
     },
     {
-      "id": 633,
+      "id": 673,
       "area": "LOJA",
       "prefixo": "ITSM-43132",
       "etapa": "Resolvido",
@@ -4421,7 +4794,7 @@
       "changeDetails": []
     },
     {
-      "id": 634,
+      "id": 674,
       "area": "LOJA",
       "prefixo": "ITSM-43131",
       "etapa": "Resolvido",
@@ -4445,7 +4818,7 @@
       "changeDetails": []
     },
     {
-      "id": 636,
+      "id": 676,
       "area": "LOJA",
       "prefixo": "ITSM-43127",
       "etapa": "Resolvido",
@@ -4469,7 +4842,7 @@
       "changeDetails": []
     },
     {
-      "id": 637,
+      "id": 677,
       "area": "LOJA",
       "prefixo": "ITSM-43126",
       "etapa": "Resolvido",
@@ -4493,7 +4866,7 @@
       "changeDetails": []
     },
     {
-      "id": 641,
+      "id": 681,
       "area": "LOJA",
       "prefixo": "ITSM-43122",
       "etapa": "Resolvido",
@@ -4517,7 +4890,7 @@
       "changeDetails": []
     },
     {
-      "id": 643,
+      "id": 683,
       "area": "LOJA",
       "prefixo": "ITSM-43117",
       "etapa": "Resolvido",
@@ -4541,7 +4914,7 @@
       "changeDetails": []
     },
     {
-      "id": 646,
+      "id": 686,
       "area": "LOJA",
       "prefixo": "ITSM-43113",
       "etapa": "Resolvido",
@@ -4565,7 +4938,7 @@
       "changeDetails": []
     },
     {
-      "id": 655,
+      "id": 695,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-43099",
       "etapa": "Resolvido",
@@ -4589,7 +4962,7 @@
       "changeDetails": []
     },
     {
-      "id": 661,
+      "id": 701,
       "area": "LOJA",
       "prefixo": "ITSM-43092",
       "etapa": "Resolvido",
@@ -4613,7 +4986,7 @@
       "changeDetails": []
     },
     {
-      "id": 663,
+      "id": 703,
       "area": "LOJA",
       "prefixo": "ITSM-43089",
       "etapa": "Resolvido",
@@ -4637,7 +5010,7 @@
       "changeDetails": []
     },
     {
-      "id": 666,
+      "id": 706,
       "area": "LOJA",
       "prefixo": "ITSM-43085",
       "etapa": "Resolvido",
@@ -4661,31 +5034,7 @@
       "changeDetails": []
     },
     {
-      "id": 667,
-      "area": "LOJA",
-      "prefixo": "ITSM-43084",
-      "etapa": "Resolvido",
-      "processo": "ITSM - Incidente",
-      "prioridade": "Média",
-      "sla": 5,
-      "grupo": "FORNECEDOR ZANTHUS",
-      "responsavel": "Carlos Santos",
-      "solicitante": "LOJA Leomil",
-      "categoria": "Sistemas",
-      "subcategoria": "Zanthus PDV",
-      "tipo": "PDV1",
-      "motivo": "Erro Cancelamento NFC-e",
-      "criadoEm": 1797274229000,
-      "criadoEmStr": "14/12/2026 15:50",
-      "previsao": 0,
-      "previsaoStr": "-",
-      "atualizadoEm": 1797341383000,
-      "atualizadoEmStr": "15/12/2026 10:29",
-      "statusChange": "SEM_ALTERACAO",
-      "changeDetails": []
-    },
-    {
-      "id": 669,
+      "id": 708,
       "area": "LOJA",
       "prefixo": "ITSM-43081",
       "etapa": "Resolvido",
@@ -4709,7 +5058,7 @@
       "changeDetails": []
     },
     {
-      "id": 687,
+      "id": 726,
       "area": "LOJA",
       "prefixo": "ITSM-43057",
       "etapa": "Resolvido",
@@ -4733,7 +5082,7 @@
       "changeDetails": []
     },
     {
-      "id": 689,
+      "id": 728,
       "area": "LOJA",
       "prefixo": "ITSM-43053",
       "etapa": "Resolvido",
@@ -4757,7 +5106,7 @@
       "changeDetails": []
     },
     {
-      "id": 701,
+      "id": 740,
       "area": "LOJA",
       "prefixo": "ITSM-43038",
       "etapa": "Resolvido",
@@ -4781,7 +5130,7 @@
       "changeDetails": []
     },
     {
-      "id": 702,
+      "id": 741,
       "area": "LOJA",
       "prefixo": "ITSM-43037",
       "etapa": "Resolvido",
@@ -4805,7 +5154,7 @@
       "changeDetails": []
     },
     {
-      "id": 705,
+      "id": 744,
       "area": "LOJA",
       "prefixo": "ITSM-43034",
       "etapa": "Resolvido",
@@ -4829,7 +5178,7 @@
       "changeDetails": []
     },
     {
-      "id": 706,
+      "id": 745,
       "area": "LOJA",
       "prefixo": "ITSM-43032",
       "etapa": "Resolvido",
@@ -4853,7 +5202,7 @@
       "changeDetails": []
     },
     {
-      "id": 709,
+      "id": 748,
       "area": "LOJA",
       "prefixo": "ITSM-43026",
       "etapa": "Resolvido",
@@ -4877,7 +5226,7 @@
       "changeDetails": []
     },
     {
-      "id": 710,
+      "id": 749,
       "area": "LOJA",
       "prefixo": "ITSM-43025",
       "etapa": "Resolvido",
@@ -4901,7 +5250,7 @@
       "changeDetails": []
     },
     {
-      "id": 714,
+      "id": 753,
       "area": "LOJA",
       "prefixo": "ITSM-43020",
       "etapa": "Resolvido",
@@ -4925,7 +5274,7 @@
       "changeDetails": []
     },
     {
-      "id": 717,
+      "id": 756,
       "area": "LOJA",
       "prefixo": "ITSM-43017",
       "etapa": "Resolvido",
@@ -4949,7 +5298,7 @@
       "changeDetails": []
     },
     {
-      "id": 721,
+      "id": 760,
       "area": "LOJA",
       "prefixo": "ITSM-43013",
       "etapa": "Resolvido",
@@ -4973,7 +5322,7 @@
       "changeDetails": []
     },
     {
-      "id": 723,
+      "id": 762,
       "area": "LOJA",
       "prefixo": "ITSM-43010",
       "etapa": "Resolvido",
@@ -4997,7 +5346,7 @@
       "changeDetails": []
     },
     {
-      "id": 725,
+      "id": 764,
       "area": "LOJA",
       "prefixo": "ITSM-43008",
       "etapa": "Resolvido",
@@ -5021,7 +5370,7 @@
       "changeDetails": []
     },
     {
-      "id": 726,
+      "id": 765,
       "area": "LOJA",
       "prefixo": "ITSM-43007",
       "etapa": "Resolvido",
@@ -5045,7 +5394,7 @@
       "changeDetails": []
     },
     {
-      "id": 729,
+      "id": 768,
       "area": "LOJA",
       "prefixo": "ITSM-43004",
       "etapa": "Resolvido",
@@ -5069,7 +5418,7 @@
       "changeDetails": []
     },
     {
-      "id": 750,
+      "id": 789,
       "area": "LOJA",
       "prefixo": "ITSM-42972",
       "etapa": "Resolvido",
@@ -5093,7 +5442,7 @@
       "changeDetails": []
     },
     {
-      "id": 751,
+      "id": 790,
       "area": "LOJA",
       "prefixo": "ITSM-42970",
       "etapa": "Em atendimento",
@@ -5111,13 +5460,13 @@
       "criadoEmStr": "14/12/2026 11:46",
       "previsao": 0,
       "previsaoStr": "-",
-      "atualizadoEm": 1797458867000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499062000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 756,
+      "id": 795,
       "area": "LOJA",
       "prefixo": "ITSM-42965",
       "etapa": "Resolvido",
@@ -5141,7 +5490,7 @@
       "changeDetails": []
     },
     {
-      "id": 763,
+      "id": 802,
       "area": "LOJA",
       "prefixo": "ITSM-42955",
       "etapa": "Resolvido",
@@ -5165,7 +5514,7 @@
       "changeDetails": []
     },
     {
-      "id": 765,
+      "id": 804,
       "area": "LOJA",
       "prefixo": "ITSM-42953",
       "etapa": "Resolvido",
@@ -5189,7 +5538,7 @@
       "changeDetails": []
     },
     {
-      "id": 767,
+      "id": 806,
       "area": "LOJA",
       "prefixo": "ITSM-42950",
       "etapa": "Resolvido",
@@ -5213,7 +5562,7 @@
       "changeDetails": []
     },
     {
-      "id": 768,
+      "id": 807,
       "area": "LOJA",
       "prefixo": "ITSM-42948",
       "etapa": "Resolvido",
@@ -5237,7 +5586,7 @@
       "changeDetails": []
     },
     {
-      "id": 774,
+      "id": 813,
       "area": "LOJA",
       "prefixo": "ITSM-42941",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -5261,7 +5610,7 @@
       "changeDetails": []
     },
     {
-      "id": 779,
+      "id": 818,
       "area": "LOJA",
       "prefixo": "ITSM-42936",
       "etapa": "Resolvido",
@@ -5285,7 +5634,7 @@
       "changeDetails": []
     },
     {
-      "id": 781,
+      "id": 820,
       "area": "LOJA",
       "prefixo": "ITSM-42934",
       "etapa": "Resolvido",
@@ -5309,7 +5658,7 @@
       "changeDetails": []
     },
     {
-      "id": 785,
+      "id": 824,
       "area": "LOJA",
       "prefixo": "ITSM-42929",
       "etapa": "Resolvido",
@@ -5333,7 +5682,7 @@
       "changeDetails": []
     },
     {
-      "id": 786,
+      "id": 825,
       "area": "LOJA",
       "prefixo": "ITSM-42926",
       "etapa": "Resolvido",
@@ -5357,7 +5706,7 @@
       "changeDetails": []
     },
     {
-      "id": 788,
+      "id": 827,
       "area": "LOJA",
       "prefixo": "ITSM-42924",
       "etapa": "Resolvido",
@@ -5381,7 +5730,7 @@
       "changeDetails": []
     },
     {
-      "id": 793,
+      "id": 831,
       "area": "LOJA",
       "prefixo": "ITSM-42916",
       "etapa": "Resolvido",
@@ -5405,7 +5754,7 @@
       "changeDetails": []
     },
     {
-      "id": 795,
+      "id": 833,
       "area": "LOJA",
       "prefixo": "ITSM-42914",
       "etapa": "Resolvido",
@@ -5429,7 +5778,7 @@
       "changeDetails": []
     },
     {
-      "id": 798,
+      "id": 836,
       "area": "LOJA",
       "prefixo": "ITSM-42911",
       "etapa": "Resolvido",
@@ -5453,7 +5802,7 @@
       "changeDetails": []
     },
     {
-      "id": 803,
+      "id": 841,
       "area": "LOJA",
       "prefixo": "ITSM-42905",
       "etapa": "Resolvido",
@@ -5477,7 +5826,7 @@
       "changeDetails": []
     },
     {
-      "id": 806,
+      "id": 844,
       "area": "LOJA",
       "prefixo": "ITSM-42902",
       "etapa": "Resolvido",
@@ -5501,7 +5850,7 @@
       "changeDetails": []
     },
     {
-      "id": 808,
+      "id": 846,
       "area": "LOJA",
       "prefixo": "ITSM-42900",
       "etapa": "Resolvido",
@@ -5525,7 +5874,7 @@
       "changeDetails": []
     },
     {
-      "id": 811,
+      "id": 849,
       "area": "LOJA",
       "prefixo": "ITSM-42896",
       "etapa": "Resolvido",
@@ -5549,7 +5898,7 @@
       "changeDetails": []
     },
     {
-      "id": 814,
+      "id": 852,
       "area": "LOJA",
       "prefixo": "ITSM-42893",
       "etapa": "Resolvido",
@@ -5573,7 +5922,7 @@
       "changeDetails": []
     },
     {
-      "id": 815,
+      "id": 853,
       "area": "LOJA",
       "prefixo": "ITSM-42891",
       "etapa": "Resolvido",
@@ -5597,7 +5946,7 @@
       "changeDetails": []
     },
     {
-      "id": 819,
+      "id": 857,
       "area": "LOJA",
       "prefixo": "ITSM-42887",
       "etapa": "Resolvido",
@@ -5621,7 +5970,7 @@
       "changeDetails": []
     },
     {
-      "id": 820,
+      "id": 858,
       "area": "LOJA",
       "prefixo": "ITSM-42885",
       "etapa": "Resolvido",
@@ -5645,7 +5994,7 @@
       "changeDetails": []
     },
     {
-      "id": 822,
+      "id": 860,
       "area": "LOJA",
       "prefixo": "ITSM-42881",
       "etapa": "Resolvido",
@@ -5669,7 +6018,7 @@
       "changeDetails": []
     },
     {
-      "id": 824,
+      "id": 862,
       "area": "LOJA",
       "prefixo": "ITSM-42879",
       "etapa": "Resolvido",
@@ -5693,7 +6042,7 @@
       "changeDetails": []
     },
     {
-      "id": 826,
+      "id": 864,
       "area": "LOJA",
       "prefixo": "ITSM-42877",
       "etapa": "Resolvido",
@@ -5717,7 +6066,7 @@
       "changeDetails": []
     },
     {
-      "id": 827,
+      "id": 865,
       "area": "LOJA",
       "prefixo": "ITSM-42875",
       "etapa": "Resolvido",
@@ -5741,7 +6090,7 @@
       "changeDetails": []
     },
     {
-      "id": 833,
+      "id": 870,
       "area": "LOJA",
       "prefixo": "ITSM-42865",
       "etapa": "Resolvido",
@@ -5765,7 +6114,7 @@
       "changeDetails": []
     },
     {
-      "id": 836,
+      "id": 873,
       "area": "LOJA",
       "prefixo": "ITSM-42859",
       "etapa": "Resolvido",
@@ -5789,7 +6138,7 @@
       "changeDetails": []
     },
     {
-      "id": 843,
+      "id": 880,
       "area": "LOJA",
       "prefixo": "ITSM-42846",
       "etapa": "Resolvido",
@@ -5813,7 +6162,7 @@
       "changeDetails": []
     },
     {
-      "id": 845,
+      "id": 882,
       "area": "LOJA",
       "prefixo": "ITSM-42844",
       "etapa": "Em atendimento",
@@ -5831,13 +6180,13 @@
       "criadoEmStr": "13/12/2026 20:27",
       "previsao": 1797463890000,
       "previsaoStr": "16/12/2026 20:31",
-      "atualizadoEm": 1797458854000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499061000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 846,
+      "id": 883,
       "area": "LOJA",
       "prefixo": "ITSM-42839",
       "etapa": "Resolvido",
@@ -5861,7 +6210,7 @@
       "changeDetails": []
     },
     {
-      "id": 847,
+      "id": 884,
       "area": "LOJA",
       "prefixo": "ITSM-42837",
       "etapa": "Resolvido",
@@ -5885,7 +6234,7 @@
       "changeDetails": []
     },
     {
-      "id": 849,
+      "id": 886,
       "area": "LOJA",
       "prefixo": "ITSM-42834",
       "etapa": "Resolvido",
@@ -5909,7 +6258,7 @@
       "changeDetails": []
     },
     {
-      "id": 851,
+      "id": 888,
       "area": "LOJA",
       "prefixo": "ITSM-42831",
       "etapa": "Resolvido",
@@ -5933,7 +6282,7 @@
       "changeDetails": []
     },
     {
-      "id": 853,
+      "id": 890,
       "area": "LOJA",
       "prefixo": "ITSM-42829",
       "etapa": "Resolvido",
@@ -5957,7 +6306,7 @@
       "changeDetails": []
     },
     {
-      "id": 857,
+      "id": 894,
       "area": "LOJA",
       "prefixo": "ITSM-42825",
       "etapa": "Resolvido",
@@ -5981,7 +6330,7 @@
       "changeDetails": []
     },
     {
-      "id": 858,
+      "id": 895,
       "area": "LOJA",
       "prefixo": "ITSM-42824",
       "etapa": "Em atendimento",
@@ -5999,13 +6348,13 @@
       "criadoEmStr": "13/12/2026 16:58",
       "previsao": 1797525484000,
       "previsaoStr": "17/12/2026 13:38",
-      "atualizadoEm": 1797458854000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499061000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 863,
+      "id": 900,
       "area": "LOJA",
       "prefixo": "ITSM-42816",
       "etapa": "Resolvido",
@@ -6029,7 +6378,7 @@
       "changeDetails": []
     },
     {
-      "id": 865,
+      "id": 902,
       "area": "LOJA",
       "prefixo": "ITSM-42813",
       "etapa": "Resolvido",
@@ -6053,7 +6402,7 @@
       "changeDetails": []
     },
     {
-      "id": 866,
+      "id": 903,
       "area": "LOJA",
       "prefixo": "ITSM-42812",
       "etapa": "Resolvido",
@@ -6077,7 +6426,7 @@
       "changeDetails": []
     },
     {
-      "id": 868,
+      "id": 905,
       "area": "LOJA",
       "prefixo": "ITSM-42810",
       "etapa": "Resolvido",
@@ -6101,7 +6450,7 @@
       "changeDetails": []
     },
     {
-      "id": 869,
+      "id": 906,
       "area": "LOJA",
       "prefixo": "ITSM-42808",
       "etapa": "Resolvido",
@@ -6125,7 +6474,7 @@
       "changeDetails": []
     },
     {
-      "id": 870,
+      "id": 907,
       "area": "LOJA",
       "prefixo": "ITSM-42806",
       "etapa": "Resolvido",
@@ -6149,7 +6498,7 @@
       "changeDetails": []
     },
     {
-      "id": 871,
+      "id": 908,
       "area": "LOJA",
       "prefixo": "ITSM-42805",
       "etapa": "Resolvido",
@@ -6173,7 +6522,7 @@
       "changeDetails": []
     },
     {
-      "id": 874,
+      "id": 911,
       "area": "LOJA",
       "prefixo": "ITSM-42797",
       "etapa": "Resolvido",
@@ -6197,7 +6546,7 @@
       "changeDetails": []
     },
     {
-      "id": 876,
+      "id": 913,
       "area": "LOJA",
       "prefixo": "ITSM-42794",
       "etapa": "Resolvido",
@@ -6221,7 +6570,7 @@
       "changeDetails": []
     },
     {
-      "id": 877,
+      "id": 914,
       "area": "LOJA",
       "prefixo": "ITSM-42793",
       "etapa": "Resolvido",
@@ -6245,7 +6594,7 @@
       "changeDetails": []
     },
     {
-      "id": 881,
+      "id": 918,
       "area": "LOJA",
       "prefixo": "ITSM-42780",
       "etapa": "Resolvido",
@@ -6269,7 +6618,7 @@
       "changeDetails": []
     },
     {
-      "id": 883,
+      "id": 920,
       "area": "LOJA",
       "prefixo": "ITSM-42778",
       "etapa": "Resolvido",
@@ -6293,7 +6642,7 @@
       "changeDetails": []
     },
     {
-      "id": 886,
+      "id": 923,
       "area": "LOJA",
       "prefixo": "ITSM-42771",
       "etapa": "Resolvido",
@@ -6317,7 +6666,7 @@
       "changeDetails": []
     },
     {
-      "id": 887,
+      "id": 924,
       "area": "LOJA",
       "prefixo": "ITSM-42770",
       "etapa": "Resolvido",
@@ -6341,7 +6690,7 @@
       "changeDetails": []
     },
     {
-      "id": 888,
+      "id": 925,
       "area": "LOJA",
       "prefixo": "ITSM-42769",
       "etapa": "Resolvido",
@@ -6365,7 +6714,7 @@
       "changeDetails": []
     },
     {
-      "id": 889,
+      "id": 926,
       "area": "LOJA",
       "prefixo": "ITSM-42767",
       "etapa": "Resolvido",
@@ -6389,7 +6738,7 @@
       "changeDetails": []
     },
     {
-      "id": 890,
+      "id": 927,
       "area": "LOJA",
       "prefixo": "ITSM-42766",
       "etapa": "Resolvido",
@@ -6413,7 +6762,7 @@
       "changeDetails": []
     },
     {
-      "id": 895,
+      "id": 932,
       "area": "LOJA",
       "prefixo": "ITSM-42760",
       "etapa": "Resolvido",
@@ -6437,7 +6786,7 @@
       "changeDetails": []
     },
     {
-      "id": 896,
+      "id": 933,
       "area": "LOJA",
       "prefixo": "ITSM-42759",
       "etapa": "Resolvido",
@@ -6461,7 +6810,7 @@
       "changeDetails": []
     },
     {
-      "id": 905,
+      "id": 942,
       "area": "LOJA",
       "prefixo": "ITSM-42747",
       "etapa": "Resolvido",
@@ -6485,7 +6834,7 @@
       "changeDetails": []
     },
     {
-      "id": 906,
+      "id": 943,
       "area": "LOJA",
       "prefixo": "ITSM-42745",
       "etapa": "Resolvido",
@@ -6509,7 +6858,7 @@
       "changeDetails": []
     },
     {
-      "id": 912,
+      "id": 949,
       "area": "LOJA",
       "prefixo": "ITSM-42735",
       "etapa": "Resolvido",
@@ -6533,7 +6882,7 @@
       "changeDetails": []
     },
     {
-      "id": 913,
+      "id": 950,
       "area": "LOJA",
       "prefixo": "ITSM-42734",
       "etapa": "Resolvido",
@@ -6557,7 +6906,7 @@
       "changeDetails": []
     },
     {
-      "id": 916,
+      "id": 953,
       "area": "LOJA",
       "prefixo": "ITSM-42727",
       "etapa": "Resolvido",
@@ -6581,7 +6930,7 @@
       "changeDetails": []
     },
     {
-      "id": 920,
+      "id": 957,
       "area": "LOJA",
       "prefixo": "ITSM-42722",
       "etapa": "Resolvido",
@@ -6605,7 +6954,7 @@
       "changeDetails": []
     },
     {
-      "id": 921,
+      "id": 958,
       "area": "LOJA",
       "prefixo": "ITSM-42721",
       "etapa": "Resolvido",
@@ -6629,7 +6978,7 @@
       "changeDetails": []
     },
     {
-      "id": 923,
+      "id": 960,
       "area": "LOJA",
       "prefixo": "ITSM-42718",
       "etapa": "Resolvido",
@@ -6653,7 +7002,7 @@
       "changeDetails": []
     },
     {
-      "id": 925,
+      "id": 962,
       "area": "LOJA",
       "prefixo": "ITSM-42715",
       "etapa": "Resolvido",
@@ -6677,7 +7026,7 @@
       "changeDetails": []
     },
     {
-      "id": 929,
+      "id": 966,
       "area": "LOJA",
       "prefixo": "ITSM-42702",
       "etapa": "Resolvido",
@@ -6701,7 +7050,7 @@
       "changeDetails": []
     },
     {
-      "id": 932,
+      "id": 969,
       "area": "LOJA",
       "prefixo": "ITSM-42697",
       "etapa": "Resolvido",
@@ -6725,7 +7074,7 @@
       "changeDetails": []
     },
     {
-      "id": 933,
+      "id": 970,
       "area": "LOJA",
       "prefixo": "ITSM-42696",
       "etapa": "Resolvido",
@@ -6749,7 +7098,7 @@
       "changeDetails": []
     },
     {
-      "id": 934,
+      "id": 971,
       "area": "LOJA",
       "prefixo": "ITSM-42690",
       "etapa": "Resolvido",
@@ -6773,7 +7122,7 @@
       "changeDetails": []
     },
     {
-      "id": 937,
+      "id": 974,
       "area": "LOJA",
       "prefixo": "ITSM-42685",
       "etapa": "Resolvido",
@@ -6797,7 +7146,7 @@
       "changeDetails": []
     },
     {
-      "id": 938,
+      "id": 975,
       "area": "LOJA",
       "prefixo": "ITSM-42682",
       "etapa": "Em atendimento",
@@ -6815,13 +7164,13 @@
       "criadoEmStr": "12/12/2026 16:34",
       "previsao": 1797438287000,
       "previsaoStr": "16/12/2026 13:24",
-      "atualizadoEm": 1797458853000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499060000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 939,
+      "id": 976,
       "area": "LOJA",
       "prefixo": "ITSM-42680",
       "etapa": "Resolvido",
@@ -6845,7 +7194,7 @@
       "changeDetails": []
     },
     {
-      "id": 946,
+      "id": 983,
       "area": "LOJA",
       "prefixo": "ITSM-42663",
       "etapa": "Resolvido",
@@ -6869,7 +7218,7 @@
       "changeDetails": []
     },
     {
-      "id": 947,
+      "id": 984,
       "area": "LOJA",
       "prefixo": "ITSM-42662",
       "etapa": "Resolvido",
@@ -6893,7 +7242,7 @@
       "changeDetails": []
     },
     {
-      "id": 952,
+      "id": 989,
       "area": "LOJA",
       "prefixo": "ITSM-42654",
       "etapa": "Resolvido",
@@ -6917,7 +7266,7 @@
       "changeDetails": []
     },
     {
-      "id": 953,
+      "id": 990,
       "area": "LOJA",
       "prefixo": "ITSM-42651",
       "etapa": "Resolvido",
@@ -6941,7 +7290,7 @@
       "changeDetails": []
     },
     {
-      "id": 958,
+      "id": 995,
       "area": "LOJA",
       "prefixo": "ITSM-42639",
       "etapa": "Resolvido",
@@ -6965,7 +7314,7 @@
       "changeDetails": []
     },
     {
-      "id": 959,
+      "id": 996,
       "area": "LOJA",
       "prefixo": "ITSM-42638",
       "etapa": "Resolvido",
@@ -6989,7 +7338,7 @@
       "changeDetails": []
     },
     {
-      "id": 960,
+      "id": 997,
       "area": "LOJA",
       "prefixo": "ITSM-42637",
       "etapa": "Resolvido",
@@ -7013,7 +7362,7 @@
       "changeDetails": []
     },
     {
-      "id": 961,
+      "id": 998,
       "area": "LOJA",
       "prefixo": "ITSM-42636",
       "etapa": "Resolvido",
@@ -7037,7 +7386,7 @@
       "changeDetails": []
     },
     {
-      "id": 962,
+      "id": 999,
       "area": "LOJA",
       "prefixo": "ITSM-42635",
       "etapa": "Resolvido",
@@ -7061,7 +7410,7 @@
       "changeDetails": []
     },
     {
-      "id": 965,
+      "id": 1002,
       "area": "LOJA",
       "prefixo": "ITSM-42623",
       "etapa": "Resolvido",
@@ -7085,7 +7434,7 @@
       "changeDetails": []
     },
     {
-      "id": 968,
+      "id": 1005,
       "area": "LOJA",
       "prefixo": "ITSM-42617",
       "etapa": "Resolvido",
@@ -7109,7 +7458,7 @@
       "changeDetails": []
     },
     {
-      "id": 971,
+      "id": 1008,
       "area": "LOJA",
       "prefixo": "ITSM-42613",
       "etapa": "Resolvido",
@@ -7133,7 +7482,7 @@
       "changeDetails": []
     },
     {
-      "id": 972,
+      "id": 1009,
       "area": "LOJA",
       "prefixo": "ITSM-42612",
       "etapa": "Resolvido",
@@ -7157,7 +7506,7 @@
       "changeDetails": []
     },
     {
-      "id": 977,
+      "id": 1014,
       "area": "LOJA",
       "prefixo": "ITSM-42603",
       "etapa": "Resolvido",
@@ -7181,7 +7530,7 @@
       "changeDetails": []
     },
     {
-      "id": 979,
+      "id": 1016,
       "area": "LOJA",
       "prefixo": "ITSM-42601",
       "etapa": "Resolvido",
@@ -7205,7 +7554,7 @@
       "changeDetails": []
     },
     {
-      "id": 981,
+      "id": 1018,
       "area": "LOJA",
       "prefixo": "ITSM-42596",
       "etapa": "Resolvido",
@@ -7229,7 +7578,7 @@
       "changeDetails": []
     },
     {
-      "id": 985,
+      "id": 1022,
       "area": "LOJA",
       "prefixo": "ITSM-42591",
       "etapa": "Em atendimento",
@@ -7247,13 +7596,13 @@
       "criadoEmStr": "12/12/2026 10:14",
       "previsao": 1797517930000,
       "previsaoStr": "17/12/2026 11:32",
-      "atualizadoEm": 1797458861000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499060000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 999,
+      "id": 1036,
       "area": "LOJA",
       "prefixo": "ITSM-42572",
       "etapa": "Resolvido",
@@ -7277,7 +7626,7 @@
       "changeDetails": []
     },
     {
-      "id": 1006,
+      "id": 1043,
       "area": "LOJA",
       "prefixo": "ITSM-42564",
       "etapa": "Resolvido",
@@ -7301,7 +7650,7 @@
       "changeDetails": []
     },
     {
-      "id": 1007,
+      "id": 1044,
       "area": "LOJA",
       "prefixo": "ITSM-42563",
       "etapa": "Resolvido",
@@ -7325,7 +7674,7 @@
       "changeDetails": []
     },
     {
-      "id": 1011,
+      "id": 1048,
       "area": "LOJA",
       "prefixo": "ITSM-42555",
       "etapa": "Resolvido",
@@ -7349,7 +7698,7 @@
       "changeDetails": []
     },
     {
-      "id": 1018,
+      "id": 1055,
       "area": "LOJA",
       "prefixo": "ITSM-42545",
       "etapa": "Em atendimento",
@@ -7367,13 +7716,13 @@
       "criadoEmStr": "12/12/2026 06:43",
       "previsao": 1797510672000,
       "previsaoStr": "17/12/2026 09:31",
-      "atualizadoEm": 1797458852000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499060000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 1020,
+      "id": 1057,
       "area": "LOJA",
       "prefixo": "ITSM-42543",
       "etapa": "Resolvido",
@@ -7397,7 +7746,7 @@
       "changeDetails": []
     },
     {
-      "id": 1026,
+      "id": 1063,
       "area": "LOJA",
       "prefixo": "ITSM-42529",
       "etapa": "Resolvido",
@@ -7421,7 +7770,7 @@
       "changeDetails": []
     },
     {
-      "id": 1029,
+      "id": 1066,
       "area": "LOJA",
       "prefixo": "ITSM-42525",
       "etapa": "Resolvido",
@@ -7445,7 +7794,7 @@
       "changeDetails": []
     },
     {
-      "id": 1034,
+      "id": 1071,
       "area": "LOJA",
       "prefixo": "ITSM-42520",
       "etapa": "Resolvido",
@@ -7469,7 +7818,7 @@
       "changeDetails": []
     },
     {
-      "id": 1038,
+      "id": 1075,
       "area": "LOJA",
       "prefixo": "ITSM-42516",
       "etapa": "Resolvido",
@@ -7493,7 +7842,7 @@
       "changeDetails": []
     },
     {
-      "id": 1040,
+      "id": 1077,
       "area": "LOJA",
       "prefixo": "ITSM-42514",
       "etapa": "Resolvido",
@@ -7517,7 +7866,7 @@
       "changeDetails": []
     },
     {
-      "id": 1043,
+      "id": 1080,
       "area": "LOJA",
       "prefixo": "ITSM-42511",
       "etapa": "Resolvido",
@@ -7541,7 +7890,7 @@
       "changeDetails": []
     },
     {
-      "id": 1044,
+      "id": 1081,
       "area": "LOJA",
       "prefixo": "ITSM-42510",
       "etapa": "Resolvido",
@@ -7565,7 +7914,7 @@
       "changeDetails": []
     },
     {
-      "id": 1050,
+      "id": 1087,
       "area": "LOJA",
       "prefixo": "ITSM-42504",
       "etapa": "Resolvido",
@@ -7589,7 +7938,7 @@
       "changeDetails": []
     },
     {
-      "id": 1052,
+      "id": 1089,
       "area": "LOJA",
       "prefixo": "ITSM-42502",
       "etapa": "Resolvido",
@@ -7613,7 +7962,7 @@
       "changeDetails": []
     },
     {
-      "id": 1056,
+      "id": 1093,
       "area": "LOJA",
       "prefixo": "ITSM-42497",
       "etapa": "Resolvido",
@@ -7637,7 +7986,7 @@
       "changeDetails": []
     },
     {
-      "id": 1059,
+      "id": 1096,
       "area": "LOJA",
       "prefixo": "ITSM-42494",
       "etapa": "Resolvido",
@@ -7661,7 +8010,7 @@
       "changeDetails": []
     },
     {
-      "id": 1061,
+      "id": 1098,
       "area": "LOJA",
       "prefixo": "ITSM-42490",
       "etapa": "Resolvido",
@@ -7685,7 +8034,7 @@
       "changeDetails": []
     },
     {
-      "id": 1067,
+      "id": 1104,
       "area": "LOJA",
       "prefixo": "ITSM-42483",
       "etapa": "Em atendimento",
@@ -7703,13 +8052,13 @@
       "criadoEmStr": "11/12/2026 18:19",
       "previsao": 1797331630000,
       "previsaoStr": "15/12/2026 07:47",
-      "atualizadoEm": 1797458852000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499059000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 1068,
+      "id": 1105,
       "area": "LOJA",
       "prefixo": "ITSM-42482",
       "etapa": "Resolvido",
@@ -7733,7 +8082,7 @@
       "changeDetails": []
     },
     {
-      "id": 1075,
+      "id": 1112,
       "area": "LOJA",
       "prefixo": "ITSM-42474",
       "etapa": "Resolvido",
@@ -7757,7 +8106,7 @@
       "changeDetails": []
     },
     {
-      "id": 1086,
+      "id": 1123,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-42458",
       "etapa": "Em atendimento",
@@ -7781,7 +8130,7 @@
       "changeDetails": []
     },
     {
-      "id": 1089,
+      "id": 1126,
       "area": "LOJA",
       "prefixo": "ITSM-42454",
       "etapa": "Resolvido",
@@ -7805,7 +8154,7 @@
       "changeDetails": []
     },
     {
-      "id": 1092,
+      "id": 1129,
       "area": "LOJA",
       "prefixo": "ITSM-42449",
       "etapa": "Resolvido",
@@ -7829,7 +8178,7 @@
       "changeDetails": []
     },
     {
-      "id": 1093,
+      "id": 1130,
       "area": "LOJA",
       "prefixo": "ITSM-42448",
       "etapa": "Resolvido",
@@ -7853,7 +8202,7 @@
       "changeDetails": []
     },
     {
-      "id": 1115,
+      "id": 1152,
       "area": "LOJA",
       "prefixo": "ITSM-42404",
       "etapa": "Resolvido",
@@ -7877,7 +8226,7 @@
       "changeDetails": []
     },
     {
-      "id": 1122,
+      "id": 1159,
       "area": "LOJA",
       "prefixo": "ITSM-42396",
       "etapa": "Resolvido",
@@ -7901,7 +8250,7 @@
       "changeDetails": []
     },
     {
-      "id": 1133,
+      "id": 1170,
       "area": "LOJA",
       "prefixo": "ITSM-42383",
       "etapa": "Resolvido",
@@ -7925,7 +8274,7 @@
       "changeDetails": []
     },
     {
-      "id": 1150,
+      "id": 1187,
       "area": "LOJA",
       "prefixo": "ITSM-42356",
       "etapa": "Resolvido",
@@ -7949,7 +8298,7 @@
       "changeDetails": []
     },
     {
-      "id": 1158,
+      "id": 1195,
       "area": "LOJA",
       "prefixo": "ITSM-42344",
       "etapa": "Resolvido",
@@ -7973,7 +8322,7 @@
       "changeDetails": []
     },
     {
-      "id": 1169,
+      "id": 1206,
       "area": "LOJA",
       "prefixo": "ITSM-42332",
       "etapa": "Resolvido",
@@ -7997,7 +8346,7 @@
       "changeDetails": []
     },
     {
-      "id": 1178,
+      "id": 1215,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-42316",
       "etapa": "Resolvido",
@@ -8021,7 +8370,7 @@
       "changeDetails": []
     },
     {
-      "id": 1180,
+      "id": 1217,
       "area": "LOJA",
       "prefixo": "ITSM-42314",
       "etapa": "Resolvido",
@@ -8045,7 +8394,7 @@
       "changeDetails": []
     },
     {
-      "id": 1182,
+      "id": 1219,
       "area": "LOJA",
       "prefixo": "ITSM-42307",
       "etapa": "Resolvido",
@@ -8069,7 +8418,7 @@
       "changeDetails": []
     },
     {
-      "id": 1197,
+      "id": 1234,
       "area": "LOJA",
       "prefixo": "ITSM-42278",
       "etapa": "Resolvido",
@@ -8093,7 +8442,7 @@
       "changeDetails": []
     },
     {
-      "id": 1200,
+      "id": 1237,
       "area": "LOJA",
       "prefixo": "ITSM-42273",
       "etapa": "Resolvido",
@@ -8117,7 +8466,7 @@
       "changeDetails": []
     },
     {
-      "id": 1202,
+      "id": 1239,
       "area": "LOJA",
       "prefixo": "ITSM-42270",
       "etapa": "Resolvido",
@@ -8141,7 +8490,7 @@
       "changeDetails": []
     },
     {
-      "id": 1204,
+      "id": 1241,
       "area": "LOJA",
       "prefixo": "ITSM-42267",
       "etapa": "Resolvido",
@@ -8165,7 +8514,7 @@
       "changeDetails": []
     },
     {
-      "id": 1206,
+      "id": 1243,
       "area": "LOJA",
       "prefixo": "ITSM-42265",
       "etapa": "Resolvido",
@@ -8189,7 +8538,7 @@
       "changeDetails": []
     },
     {
-      "id": 1207,
+      "id": 1244,
       "area": "LOJA",
       "prefixo": "ITSM-42264",
       "etapa": "Resolvido",
@@ -8213,7 +8562,7 @@
       "changeDetails": []
     },
     {
-      "id": 1208,
+      "id": 1245,
       "area": "LOJA",
       "prefixo": "ITSM-42263",
       "etapa": "Resolvido",
@@ -8237,7 +8586,7 @@
       "changeDetails": []
     },
     {
-      "id": 1210,
+      "id": 1247,
       "area": "LOJA",
       "prefixo": "ITSM-42255",
       "etapa": "Resolvido",
@@ -8261,7 +8610,7 @@
       "changeDetails": []
     },
     {
-      "id": 1213,
+      "id": 1250,
       "area": "LOJA",
       "prefixo": "ITSM-42252",
       "etapa": "Resolvido",
@@ -8285,7 +8634,7 @@
       "changeDetails": []
     },
     {
-      "id": 1215,
+      "id": 1252,
       "area": "LOJA",
       "prefixo": "ITSM-42248",
       "etapa": "Resolvido",
@@ -8309,7 +8658,7 @@
       "changeDetails": []
     },
     {
-      "id": 1216,
+      "id": 1253,
       "area": "LOJA",
       "prefixo": "ITSM-42246",
       "etapa": "Resolvido",
@@ -8333,7 +8682,7 @@
       "changeDetails": []
     },
     {
-      "id": 1218,
+      "id": 1255,
       "area": "LOJA",
       "prefixo": "ITSM-42243",
       "etapa": "Resolvido",
@@ -8357,7 +8706,7 @@
       "changeDetails": []
     },
     {
-      "id": 1219,
+      "id": 1256,
       "area": "LOJA",
       "prefixo": "ITSM-42242",
       "etapa": "Resolvido",
@@ -8381,7 +8730,7 @@
       "changeDetails": []
     },
     {
-      "id": 1220,
+      "id": 1257,
       "area": "LOJA",
       "prefixo": "ITSM-42240",
       "etapa": "Resolvido",
@@ -8405,7 +8754,7 @@
       "changeDetails": []
     },
     {
-      "id": 1222,
+      "id": 1259,
       "area": "LOJA",
       "prefixo": "ITSM-42235",
       "etapa": "Resolvido",
@@ -8429,7 +8778,7 @@
       "changeDetails": []
     },
     {
-      "id": 1223,
+      "id": 1260,
       "area": "LOJA",
       "prefixo": "ITSM-42232",
       "etapa": "Resolvido",
@@ -8453,7 +8802,7 @@
       "changeDetails": []
     },
     {
-      "id": 1224,
+      "id": 1261,
       "area": "LOJA",
       "prefixo": "ITSM-42233",
       "etapa": "Resolvido",
@@ -8477,7 +8826,7 @@
       "changeDetails": []
     },
     {
-      "id": 1227,
+      "id": 1264,
       "area": "LOJA",
       "prefixo": "ITSM-42225",
       "etapa": "Resolvido",
@@ -8501,7 +8850,7 @@
       "changeDetails": []
     },
     {
-      "id": 1230,
+      "id": 1267,
       "area": "LOJA",
       "prefixo": "ITSM-42220",
       "etapa": "Resolvido",
@@ -8525,7 +8874,7 @@
       "changeDetails": []
     },
     {
-      "id": 1232,
+      "id": 1269,
       "area": "LOJA",
       "prefixo": "ITSM-42216",
       "etapa": "Resolvido",
@@ -8549,7 +8898,7 @@
       "changeDetails": []
     },
     {
-      "id": 1236,
+      "id": 1273,
       "area": "LOJA",
       "prefixo": "ITSM-42202",
       "etapa": "Resolvido",
@@ -8573,7 +8922,7 @@
       "changeDetails": []
     },
     {
-      "id": 1237,
+      "id": 1274,
       "area": "LOJA",
       "prefixo": "ITSM-42200",
       "etapa": "Resolvido",
@@ -8597,7 +8946,7 @@
       "changeDetails": []
     },
     {
-      "id": 1240,
+      "id": 1277,
       "area": "LOJA",
       "prefixo": "ITSM-42191",
       "etapa": "Resolvido",
@@ -8621,7 +8970,7 @@
       "changeDetails": []
     },
     {
-      "id": 1242,
+      "id": 1279,
       "area": "LOJA",
       "prefixo": "ITSM-42189",
       "etapa": "Resolvido",
@@ -8645,7 +8994,7 @@
       "changeDetails": []
     },
     {
-      "id": 1243,
+      "id": 1280,
       "area": "LOJA",
       "prefixo": "ITSM-42188",
       "etapa": "Resolvido",
@@ -8669,7 +9018,7 @@
       "changeDetails": []
     },
     {
-      "id": 1244,
+      "id": 1281,
       "area": "LOJA",
       "prefixo": "ITSM-42187",
       "etapa": "Resolvido",
@@ -8693,7 +9042,7 @@
       "changeDetails": []
     },
     {
-      "id": 1246,
+      "id": 1283,
       "area": "LOJA",
       "prefixo": "ITSM-42185",
       "etapa": "Resolvido",
@@ -8717,7 +9066,7 @@
       "changeDetails": []
     },
     {
-      "id": 1249,
+      "id": 1286,
       "area": "LOJA",
       "prefixo": "ITSM-42180",
       "etapa": "Resolvido",
@@ -8741,7 +9090,7 @@
       "changeDetails": []
     },
     {
-      "id": 1250,
+      "id": 1287,
       "area": "LOJA",
       "prefixo": "ITSM-42177",
       "etapa": "Resolvido",
@@ -8765,7 +9114,7 @@
       "changeDetails": []
     },
     {
-      "id": 1251,
+      "id": 1288,
       "area": "LOJA",
       "prefixo": "ITSM-42175",
       "etapa": "Resolvido",
@@ -8789,7 +9138,7 @@
       "changeDetails": []
     },
     {
-      "id": 1253,
+      "id": 1290,
       "area": "LOJA",
       "prefixo": "ITSM-42173",
       "etapa": "Resolvido",
@@ -8813,7 +9162,7 @@
       "changeDetails": []
     },
     {
-      "id": 1254,
+      "id": 1291,
       "area": "LOJA",
       "prefixo": "ITSM-42172",
       "etapa": "Resolvido",
@@ -8837,7 +9186,7 @@
       "changeDetails": []
     },
     {
-      "id": 1255,
+      "id": 1292,
       "area": "LOJA",
       "prefixo": "ITSM-42171",
       "etapa": "Resolvido",
@@ -8861,7 +9210,7 @@
       "changeDetails": []
     },
     {
-      "id": 1257,
+      "id": 1294,
       "area": "LOJA",
       "prefixo": "ITSM-42166",
       "etapa": "Resolvido",
@@ -8885,7 +9234,7 @@
       "changeDetails": []
     },
     {
-      "id": 1258,
+      "id": 1295,
       "area": "LOJA",
       "prefixo": "ITSM-42165",
       "etapa": "Resolvido",
@@ -8909,7 +9258,7 @@
       "changeDetails": []
     },
     {
-      "id": 1269,
+      "id": 1306,
       "area": "LOJA",
       "prefixo": "ITSM-42119",
       "etapa": "Resolvido",
@@ -8933,7 +9282,7 @@
       "changeDetails": []
     },
     {
-      "id": 1270,
+      "id": 1307,
       "area": "LOJA",
       "prefixo": "ITSM-42118",
       "etapa": "Resolvido",
@@ -8957,7 +9306,7 @@
       "changeDetails": []
     },
     {
-      "id": 1272,
+      "id": 1309,
       "area": "LOJA",
       "prefixo": "ITSM-42111",
       "etapa": "Resolvido",
@@ -8981,7 +9330,7 @@
       "changeDetails": []
     },
     {
-      "id": 1273,
+      "id": 1310,
       "area": "LOJA",
       "prefixo": "ITSM-42106",
       "etapa": "Resolvido",
@@ -9005,7 +9354,7 @@
       "changeDetails": []
     },
     {
-      "id": 1276,
+      "id": 1313,
       "area": "LOJA",
       "prefixo": "ITSM-42100",
       "etapa": "Resolvido",
@@ -9029,7 +9378,7 @@
       "changeDetails": []
     },
     {
-      "id": 1280,
+      "id": 1317,
       "area": "LOJA",
       "prefixo": "ITSM-42089",
       "etapa": "Resolvido",
@@ -9053,7 +9402,7 @@
       "changeDetails": []
     },
     {
-      "id": 1293,
+      "id": 1330,
       "area": "LOJA",
       "prefixo": "ITSM-42030",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9077,7 +9426,7 @@
       "changeDetails": []
     },
     {
-      "id": 1306,
+      "id": 1343,
       "area": "LOJA",
       "prefixo": "ITSM-42005",
       "etapa": "Resolvido",
@@ -9097,22 +9446,11 @@
       "previsaoStr": "-",
       "atualizadoEm": 1797458823000,
       "atualizadoEmStr": "16/12/2026 19:07",
-      "statusChange": "RESOLVIDO_HOJE",
-      "changeDetails": [
-        {
-          "field": "Etapa do Processo",
-          "before": "Em atendimento",
-          "after": "Resolvido"
-        },
-        {
-          "field": "Data de Previsão",
-          "before": "15/12/2026 06:10",
-          "after": "-"
-        }
-      ]
+      "statusChange": "SEM_ALTERACAO",
+      "changeDetails": []
     },
     {
-      "id": 1327,
+      "id": 1364,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-41915",
       "etapa": "Resolvido",
@@ -9136,7 +9474,7 @@
       "changeDetails": []
     },
     {
-      "id": 1330,
+      "id": 1367,
       "area": "LOJA",
       "prefixo": "ITSM-41905",
       "etapa": "Resolvido",
@@ -9160,7 +9498,7 @@
       "changeDetails": []
     },
     {
-      "id": 1335,
+      "id": 1372,
       "area": "LOJA",
       "prefixo": "ITSM-41899",
       "etapa": "Resolvido",
@@ -9184,7 +9522,7 @@
       "changeDetails": []
     },
     {
-      "id": 1347,
+      "id": 1384,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-41861",
       "etapa": "Resolvido",
@@ -9208,7 +9546,7 @@
       "changeDetails": []
     },
     {
-      "id": 1361,
+      "id": 1398,
       "area": "LOJA",
       "prefixo": "ITSM-41806",
       "etapa": "Resolvido",
@@ -9232,7 +9570,7 @@
       "changeDetails": []
     },
     {
-      "id": 1362,
+      "id": 1399,
       "area": "LOJA",
       "prefixo": "ITSM-41797",
       "etapa": "Resolvido",
@@ -9256,7 +9594,7 @@
       "changeDetails": []
     },
     {
-      "id": 1386,
+      "id": 1423,
       "area": "LOJA",
       "prefixo": "ITSM-41654",
       "etapa": "Em atendimento",
@@ -9274,13 +9612,13 @@
       "criadoEmStr": "09/12/2026 17:00",
       "previsao": 1797274504000,
       "previsaoStr": "14/12/2026 15:55",
-      "atualizadoEm": 1797458843000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499056000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 1394,
+      "id": 1431,
       "area": "LOJA",
       "prefixo": "ITSM-41603",
       "etapa": "Em atendimento",
@@ -9298,13 +9636,13 @@
       "criadoEmStr": "09/12/2026 15:12",
       "previsao": 1797259786000,
       "previsaoStr": "14/12/2026 11:49",
-      "atualizadoEm": 1797458843000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499056000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 1397,
+      "id": 1434,
       "area": "LOJA",
       "prefixo": "ITSM-41583",
       "etapa": "Resolvido",
@@ -9328,7 +9666,7 @@
       "changeDetails": []
     },
     {
-      "id": 1414,
+      "id": 1451,
       "area": "LOJA",
       "prefixo": "ITSM-41432",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9352,7 +9690,7 @@
       "changeDetails": []
     },
     {
-      "id": 1420,
+      "id": 1457,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-41420",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9376,7 +9714,7 @@
       "changeDetails": []
     },
     {
-      "id": 1426,
+      "id": 1463,
       "area": "LOJA",
       "prefixo": "ITSM-41333",
       "etapa": "Resolvido",
@@ -9400,7 +9738,7 @@
       "changeDetails": []
     },
     {
-      "id": 1445,
+      "id": 1482,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-41236",
       "etapa": "Em atendimento",
@@ -9424,7 +9762,7 @@
       "changeDetails": []
     },
     {
-      "id": 1461,
+      "id": 1498,
       "area": "LOJA",
       "prefixo": "ITSM-41116",
       "etapa": "Em atendimento",
@@ -9448,7 +9786,7 @@
       "changeDetails": []
     },
     {
-      "id": 1471,
+      "id": 1508,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-40919",
       "etapa": "Resolvido",
@@ -9472,7 +9810,7 @@
       "changeDetails": []
     },
     {
-      "id": 1479,
+      "id": 1516,
       "area": "LOJA",
       "prefixo": "ITSM-40823",
       "etapa": "Resolvido",
@@ -9496,7 +9834,7 @@
       "changeDetails": []
     },
     {
-      "id": 1499,
+      "id": 1536,
       "area": "LOJA",
       "prefixo": "ITSM-40245",
       "etapa": "Em atendimento",
@@ -9514,13 +9852,13 @@
       "criadoEmStr": "06/12/2026 22:40",
       "previsao": 1796917768000,
       "previsaoStr": "10/12/2026 12:49",
-      "atualizadoEm": 1797458838000,
-      "atualizadoEmStr": "16/12/2026 19:07",
+      "atualizadoEm": 1797499053000,
+      "atualizadoEmStr": "17/12/2026 06:17",
       "statusChange": "SEM_ALTERACAO",
       "changeDetails": []
     },
     {
-      "id": 1503,
+      "id": 1540,
       "area": "LOJA",
       "prefixo": "ITSM-40210",
       "etapa": "Resolvido",
@@ -9544,7 +9882,7 @@
       "changeDetails": []
     },
     {
-      "id": 1505,
+      "id": 1542,
       "area": "LOJA",
       "prefixo": "ITSM-40176",
       "etapa": "Resolvido",
@@ -9568,7 +9906,7 @@
       "changeDetails": []
     },
     {
-      "id": 1507,
+      "id": 1544,
       "area": "LOJA",
       "prefixo": "ITSM-40132",
       "etapa": "Resolvido",
@@ -9592,7 +9930,7 @@
       "changeDetails": []
     },
     {
-      "id": 1513,
+      "id": 1550,
       "area": "LOJA",
       "prefixo": "ITSM-40034",
       "etapa": "Resolvido",
@@ -9616,7 +9954,7 @@
       "changeDetails": []
     },
     {
-      "id": 1526,
+      "id": 1563,
       "area": "LOJA",
       "prefixo": "ITSM-39903",
       "etapa": "Resolvido",
@@ -9640,7 +9978,7 @@
       "changeDetails": []
     },
     {
-      "id": 1535,
+      "id": 1572,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-39763",
       "etapa": "Em atendimento",
@@ -9664,7 +10002,7 @@
       "changeDetails": []
     },
     {
-      "id": 1568,
+      "id": 1605,
       "area": "LOJA",
       "prefixo": "ITSM-39324",
       "etapa": "Resolvido",
@@ -9688,7 +10026,7 @@
       "changeDetails": []
     },
     {
-      "id": 1572,
+      "id": 1609,
       "area": "LOJA",
       "prefixo": "ITSM-39314",
       "etapa": "Resolvido",
@@ -9712,7 +10050,7 @@
       "changeDetails": []
     },
     {
-      "id": 1575,
+      "id": 1612,
       "area": "LOJA",
       "prefixo": "ITSM-39273",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9736,7 +10074,7 @@
       "changeDetails": []
     },
     {
-      "id": 1580,
+      "id": 1617,
       "area": "LOJA",
       "prefixo": "ITSM-39164",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9760,7 +10098,7 @@
       "changeDetails": []
     },
     {
-      "id": 1583,
+      "id": 1620,
       "area": "LOJA",
       "prefixo": "ITSM-39046",
       "etapa": "Resolvido",
@@ -9784,7 +10122,7 @@
       "changeDetails": []
     },
     {
-      "id": 1607,
+      "id": 1644,
       "area": "LOJA",
       "prefixo": "ITSM-38476",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9808,7 +10146,7 @@
       "changeDetails": []
     },
     {
-      "id": 1608,
+      "id": 1645,
       "area": "LOJA",
       "prefixo": "ITSM-38469",
       "etapa": "Resolvido",
@@ -9832,7 +10170,7 @@
       "changeDetails": []
     },
     {
-      "id": 1650,
+      "id": 1687,
       "area": "LOJA",
       "prefixo": "ITSM-37695",
       "etapa": "Em atendimento",
@@ -9856,7 +10194,7 @@
       "changeDetails": []
     },
     {
-      "id": 1655,
+      "id": 1692,
       "area": "LOJA",
       "prefixo": "ITSM-37537",
       "etapa": "Em atendimento",
@@ -9880,7 +10218,7 @@
       "changeDetails": []
     },
     {
-      "id": 1659,
+      "id": 1696,
       "area": "LOJA",
       "prefixo": "ITSM-37496",
       "etapa": "Em atendimento",
@@ -9904,7 +10242,7 @@
       "changeDetails": []
     },
     {
-      "id": 1682,
+      "id": 1719,
       "area": "LOJA",
       "prefixo": "ITSM-36723",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9928,7 +10266,7 @@
       "changeDetails": []
     },
     {
-      "id": 1757,
+      "id": 1794,
       "area": "LOJA",
       "prefixo": "ITSM-32528",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9952,7 +10290,7 @@
       "changeDetails": []
     },
     {
-      "id": 1764,
+      "id": 1801,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-31392",
       "etapa": "Aguardando Pedido com o Fornecedor",
@@ -9976,7 +10314,7 @@
       "changeDetails": []
     },
     {
-      "id": 1774,
+      "id": 1811,
       "area": "CORPORATIVO",
       "prefixo": "ITSM-29851",
       "etapa": "Aguardando Pedido com o Fornecedor",
