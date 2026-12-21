@@ -586,13 +586,15 @@
                         </select>
                     </div>
 
-                    <!-- Filtro Tipo de Movimento -->
+                    <!-- Filtro Tipo de Movimento / Origem -->
                     <div>
-                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Movimentação</label>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Movimentação / Origem</label>
                         <select id="hourlyFilterMovement" onchange="renderHourlyView()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-medium">
-                            <option value="BOTH">Novos + Resolvidos</option>
+                            <option value="BOTH">Novos + Resolvidos (Todos)</option>
                             <option value="NOVO">Somente Novos (Entradas)</option>
-                            <option value="RESOLVIDO">Somente Resolvidos (Saídas)</option>
+                            <option value="RESOLVIDO">Todos os Resolvidos</option>
+                            <option value="RES_NOVO">↳ Resolvidos: Do Dia (Novos)</option>
+                            <option value="RES_BACKLOG">↳ Resolvidos: Anteriores (Backlog)</option>
                         </select>
                     </div>
 
@@ -677,7 +679,46 @@
                 </div>
             </section>
 
-            <!-- Painel de Performance por Analista (Scorecard Completo) -->
+            <!-- Quebra dos Resolvidos: Do Dia (Novos) vs. Anteriores (Backlog) -->
+            <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="split" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Origem dos Chamados Resolvidos no Período</h3>
+                        <p class="text-xs text-slate-500">Separa automaticamente o que foi aberto e resolvido na <strong>mesma data</strong> vs. o que veio de <strong>dias anteriores (backlog)</strong></p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="document.getElementById('hourlyFilterMovement').value='RES_NOVO'; renderHourlyView();"
+                            class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+                        <div class="text-left">
+                            <span class="block text-[10px] font-bold uppercase text-emerald-700">Resolvidos do Dia (Novos)</span>
+                            <div class="flex items-baseline gap-1.5">
+                                <span id="hrBreakdownResNew" class="text-lg font-extrabold text-emerald-800">0</span>
+                                <span id="hrBreakdownResNewPct" class="text-xs font-semibold text-emerald-600">0%</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="document.getElementById('hourlyFilterMovement').value='RES_BACKLOG'; renderHourlyView();"
+                            class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">
+                        <div class="text-left">
+                            <span class="block text-[10px] font-bold uppercase text-indigo-700">Resolvidos Anteriores (Backlog)</span>
+                            <div class="flex items-baseline gap-1.5">
+                                <span id="hrBreakdownResBacklog" class="text-lg font-extrabold text-indigo-800">0</span>
+                                <span id="hrBreakdownResBacklogPct" class="text-xs font-semibold text-indigo-600">0%</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="document.getElementById('hourlyFilterMovement').value='BOTH'; renderHourlyView();"
+                            class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline px-2 cursor-pointer">
+                        Ver todos
+                    </button>
+                </div>
+            </section>
+
+                        <!-- Painel de Performance por Analista (Scorecard Completo) -->
             <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                 <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -2959,11 +3000,12 @@
         function getDurationBadgeHtml(hoursFloat, isResolved) {
             if (hoursFloat === null || hoursFloat === undefined) return '<span class="text-slate-400 text-xs">-</span>';
             const label = formatDurationCompact(hoursFloat);
+            const exactLabel = formatDurationExact(hoursFloat);
             if (isResolved) {
                 let cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
                 if (hoursFloat > 24) cls = 'bg-amber-50 text-amber-800 border-amber-200';
                 if (hoursFloat > 72) cls = 'bg-rose-50 text-rose-700 border-rose-200';
-                return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${cls}" title="Tempo total até resolução">✓ ${label}</span>`;
+                return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${cls}" title="Tempo exato de resolução (hh:mm:ss)">✓ ${exactLabel}</span>`;
             } else {
                 let cls = 'bg-sky-50 text-sky-700 border-sky-200';
                 if (hoursFloat > 8) cls = 'bg-amber-50 text-amber-800 border-amber-200';
@@ -3145,14 +3187,22 @@
                     }
                 }
 
-                // Evento 2: Saída (Chamado Resolvido)
-                if ((movement === 'BOTH' || movement === 'RESOLVIDO') && t.etapa === 'Resolvido') {
+                // Evento 2: Saída (Chamado Resolvido — identifica se é do Dia/Novo ou Anterior/Backlog)
+                if ((movement === 'BOTH' || movement === 'RESOLVIDO' || movement === 'RES_NOVO' || movement === 'RES_BACKLOG') && t.etapa === 'Resolvido') {
+                    const cDate = extractDatePartBR(t.criadoEmStr);
                     const rDate = extractDatePartBR(t.atualizadoEmStr);
                     const rHour = extractHourNumber(t.atualizadoEm, t.atualizadoEmStr);
+                    const isSameDay = (cDate && rDate && cDate === rDate);
+                    const originTag = isSameDay ? 'DO_DIA' : 'ANTERIOR';
+
+                    if (movement === 'RES_NOVO' && !isSameDay) return;
+                    if (movement === 'RES_BACKLOG' && isSameDay) return;
+
                     if (rHour !== null && (selectedDate === 'ALL' || rDate === selectedDate)) {
                         if (selectedHour === null || rHour === selectedHour) {
                             events.push({
                                 type: 'RESOLVIDO',
+                                originTag,
                                 date: rDate,
                                 hour: rHour,
                                 timestamp: t.atualizadoEm,
@@ -3180,6 +3230,20 @@
             const balInline = document.getElementById('hrKpiBalanceInline');
             balInline.textContent = `(Saldo: ${balance > 0 ? '+' + balance : balance})`;
             balInline.className = balance <= 0 ? 'text-xs font-bold text-emerald-600' : 'text-xs font-bold text-amber-600';
+
+            // Atualiza quebra de Resolvidos: Do Dia (Novos) vs Anteriores (Backlog)
+            const resDoDiaCount = resEvents.filter(e => e.originTag === 'DO_DIA').length;
+            const resBacklogCount = resEvents.filter(e => e.originTag === 'ANTERIOR').length;
+            const elResNew = document.getElementById('hrBreakdownResNew');
+            const elResNewPct = document.getElementById('hrBreakdownResNewPct');
+            const elResBack = document.getElementById('hrBreakdownResBacklog');
+            const elResBackPct = document.getElementById('hrBreakdownResBacklogPct');
+            if (elResNew && elResBack) {
+                elResNew.textContent = resDoDiaCount.toLocaleString('pt-BR');
+                elResBack.textContent = resBacklogCount.toLocaleString('pt-BR');
+                elResNewPct.textContent = resCount > 0 ? `(${Math.round((resDoDiaCount / resCount) * 100)}%)` : '(0%)';
+                elResBackPct.textContent = resCount > 0 ? `(${Math.round((resBacklogCount / resCount) * 100)}%)` : '(0%)';
+            }
 
             // Calcula Tempo Médio de Resolução (sobre os chamados resolvidos no filtro)
             const resDurations = resEvents
@@ -3523,9 +3587,14 @@
                     const t = ev.ticket;
                     const durHours = computeTicketDurationHours(t);
                     const durBadge = getDurationBadgeHtml(durHours, t.etapa === 'Resolvido');
-                    const badge = ev.type === 'NOVO'
-                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-800 uppercase">Novo</span>`
-                        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800 uppercase">Resolvido</span>`;
+                    let badge = '';
+                    if (ev.type === 'NOVO') {
+                        badge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-800 uppercase">Novo</span>`;
+                    } else if (ev.originTag === 'DO_DIA') {
+                        badge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800 uppercase" title="Aberto e resolvido no mesmo dia">Resolvido (Do Dia)</span>`;
+                    } else {
+                        badge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-800 uppercase" title="Aberto em dia anterior (${escapeHtml(t.criadoEmStr)})">Resolvido (Anterior)</span>`;
+                    }
 
                     return `
                         <tr onclick="openTicketModal('${escapeHtml(t.prefixo)}')" class="hover:bg-slate-50 cursor-pointer transition">
@@ -3561,11 +3630,12 @@
             const rows = lastHourlyEvents.map(ev => {
                 const dur = computeTicketDurationHours(ev.ticket);
                 return {
-                    'Tipo Movimento': ev.type === 'NOVO' ? 'Entrada (Novo)' : 'Saída (Resolvido)',
+                    'Tipo Movimento': ev.type === 'NOVO' ? 'Entrada (Novo)' : (ev.originTag === 'DO_DIA' ? 'Resolvido (Do Dia)' : 'Resolvido (Anterior / Backlog)'),
                     'Data/Hora Evento': ev.dateTimeStr,
                     'Faixa Horária': formatHourSlot(ev.hour),
                     'Analista Responsável': ev.analyst,
                     'Prefixo': ev.ticket.prefixo,
+                    'Tempo Exato (hh:mm:ss)': dur !== null ? formatDurationExact(dur) : '-',
                     'Tempo Decorrido': dur !== null ? formatDurationCompact(dur) : '-',
                     'Prioridade': ev.ticket.prioridade,
                     'Etapa Atual': ev.ticket.etapa,
@@ -3664,6 +3734,20 @@
                 badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
                 rowCls: ''
             };
+        }
+
+        function formatDurationExact(hoursFloat) {
+            if (hoursFloat === null || hoursFloat === undefined || isNaN(hoursFloat)) return '-';
+            const totalSeconds = Math.max(0, Math.round(hoursFloat * 3600));
+            const days = Math.floor(totalSeconds / 86400);
+            const remAfterDays = totalSeconds % 86400;
+            const h = Math.floor(remAfterDays / 3600);
+            const m = Math.floor((remAfterDays % 3600) / 60);
+            const s = remAfterDays % 60;
+            const hh = String(h).padStart(2, '0');
+            const mm = String(m).padStart(2, '0');
+            const ss = String(s).padStart(2, '0');
+            return days > 0 ? `${days}d ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
         }
 
         function formatDurationCompact(hoursFloat) {
