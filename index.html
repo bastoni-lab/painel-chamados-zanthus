@@ -178,6 +178,11 @@
                 <span>Triagem Sem Responsável & Risco de SLA</span>
                 <span id="navTriageBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-red-100 text-oxxo-red">0</span>
             </button>
+            <button id="tabBtnReasonsStores" onclick="switchDashboardTab('reasonsStores')"
+                    class="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
+                <i data-lucide="store" class="w-4 h-4 text-indigo-600"></i>
+                <span>Motivos & Lojas (Ranking)</span>
+            </button>
         </div>
     </nav>
 
@@ -1087,6 +1092,220 @@
             </section>
 
         </div><!-- Fim tabViewTriageSla -->
+
+        <!-- ==================== ABA 4: MOTIVOS & LOJAS (RANKING POR PERÍODO) ==================== -->
+        <div id="tabViewReasonsStores" class="hidden space-y-6">
+
+            <!-- Cabeçalho & Filtros por Período -->
+            <section class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="bar-chart-horizontal" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
+                                Ranking de Motivos de Abertura & Lojas Mais Ofensoras
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Mensura quais tipos de chamados (<strong>Subcategoria / Tipo / Motivo</strong>) e quais <strong>Lojas (Solicitantes)</strong> mais abriram chamados no período selecionado.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setReasonsPeriodPreset(7)" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg cursor-pointer">7 dias</button>
+                        <button onclick="setReasonsPeriodPreset(15)" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg cursor-pointer">15 dias</button>
+                        <button onclick="setReasonsPeriodPreset(30)" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg cursor-pointer">30 dias</button>
+                        <button onclick="setReasonsPeriodPreset(0)" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg cursor-pointer">Tudo</button>
+                        <button onclick="exportReasonsStoresExcel()" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Exportar Ranking (.xlsx)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Data Inicial</label>
+                        <input type="date" id="rsDateStart" onchange="renderReasonsStoresView()"
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Data Final</label>
+                        <input type="date" id="rsDateEnd" onchange="renderReasonsStoresView()"
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Subcategoria</label>
+                        <select id="rsFilterSubcategory" onchange="renderReasonsStoresView()"
+                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-medium">
+                            <option value="">Todas as Subcategorias</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Motivo</label>
+                        <select id="rsFilterReason" onchange="renderReasonsStoresView()"
+                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-medium">
+                            <option value="">Todos os Motivos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Status</label>
+                        <select id="rsFilterStatus" onchange="renderReasonsStoresView()"
+                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red font-medium">
+                            <option value="ALL">Abertos + Resolvidos</option>
+                            <option value="OPEN">Somente Em Aberto</option>
+                            <option value="RESOLVED">Somente Resolvidos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Busca (Loja / Motivo)</label>
+                        <input type="text" id="rsFilterSearch" oninput="renderReasonsStoresView()" placeholder="Ex: Lentidão, Loja..."
+                               class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-oxxo-red">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 KPIs Resumo do Período -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Chamados no Período</span>
+                        <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="rsKpiTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+                    </div>
+                    <p id="rsKpiTotalSub" class="text-[11px] text-slate-500 mt-1">0 em aberto • 0 resolvidos</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Motivo Principal</span>
+                        <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i data-lucide="tag" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span id="rsKpiTopReason" class="text-base sm:text-lg font-extrabold text-indigo-900 block truncate">-</span>
+                    </div>
+                    <p id="rsKpiTopReasonSub" class="text-[11px] text-slate-500 mt-0.5">0 chamados (0%)</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-rose-200 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Loja com Mais Chamados</span>
+                        <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="store" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span id="rsKpiTopStore" class="text-base sm:text-lg font-extrabold text-rose-800 block truncate">-</span>
+                    </div>
+                    <p id="rsKpiTopStoreSub" class="text-[11px] text-slate-500 mt-0.5">0 chamados (0%)</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Diversidade no Período</span>
+                        <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="rsKpiUniqueStores" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</span>
+                        <span class="text-xs font-semibold text-slate-500">lojas</span>
+                    </div>
+                    <p id="rsKpiUniqueReasonsSub" class="text-[11px] text-slate-500 mt-1">0 motivos distintos</p>
+                </div>
+            </section>
+
+            <!-- 2 Gráficos Top 10 -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Top 10 Motivos de Abertura</h3>
+                            <p class="text-xs text-slate-500">Clique em uma barra para filtrar pelo motivo</p>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">Motivos</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chartRsTopReasons"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Top 10 Lojas / Solicitantes</h3>
+                            <p class="text-xs text-slate-500">Clique em uma barra para filtrar pela loja</p>
+                        </div>
+                        <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">Lojas</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chartRsTopStores"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2 Tabelas de Ranking Lado a Lado -->
+            <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <!-- Ranking Motivos -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Ranking por Subcategoria / Motivo</h3>
+                            <p class="text-xs text-slate-500">Combinação exata do tipo de chamado aberto</p>
+                        </div>
+                        <span id="rsReasonTableBadge" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">0 motivos</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500 sticky top-0">
+                                <tr>
+                                    <th class="py-3 px-4">#</th>
+                                    <th class="py-3 px-3">Subcategoria / Motivo</th>
+                                    <th class="py-3 px-3 text-center">Qtd</th>
+                                    <th class="py-3 px-3 text-center">%</th>
+                                    <th class="py-3 px-4 text-right">Aberto / Res.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rsReasonsTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Ranking Lojas -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Ranking por Loja / Solicitante</h3>
+                            <p class="text-xs text-slate-500">Volume e principal motivo de cada loja no período</p>
+                        </div>
+                        <span id="rsStoreTableBadge" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">0 lojas</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500 sticky top-0">
+                                <tr>
+                                    <th class="py-3 px-4">#</th>
+                                    <th class="py-3 px-3">Loja / Solicitante</th>
+                                    <th class="py-3 px-3">Principal Motivo</th>
+                                    <th class="py-3 px-3 text-center">Qtd</th>
+                                    <th class="py-3 px-4 text-right">Aberto / Res.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rsStoresTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- Fim tabViewReasonsStores -->
     </main>
 
     <!-- ==================== MODAL DE CONFIGURAÇÃO DO GITHUB ==================== -->
@@ -2379,6 +2598,9 @@
                 } else if (activeDashboardTab === "triageSla") {
                     populateTriageSubcategoryDropdown();
                     renderTriageSlaView();
+                } else if (activeDashboardTab === "reasonsStores") {
+                    populateReasonsStoresFilters();
+                    renderReasonsStoresView();
                 }
             }
             if (window.lucide) lucide.createIcons();
@@ -3019,12 +3241,14 @@
             const views = {
                 overview: document.getElementById('tabViewOverview'),
                 hourly: document.getElementById('tabViewHourly'),
-                triageSla: document.getElementById('tabViewTriageSla')
+                triageSla: document.getElementById('tabViewTriageSla'),
+                reasonsStores: document.getElementById('tabViewReasonsStores')
             };
             const btns = {
                 overview: document.getElementById('tabBtnOverview'),
                 hourly: document.getElementById('tabBtnHourly'),
-                triageSla: document.getElementById('tabBtnTriageSla')
+                triageSla: document.getElementById('tabBtnTriageSla'),
+                reasonsStores: document.getElementById('tabBtnReasonsStores')
             };
 
             const activeCls = 'inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-oxxo-red text-oxxo-red whitespace-nowrap transition cursor-pointer';
@@ -3041,6 +3265,9 @@
             } else if (tab === 'triageSla') {
                 populateTriageSubcategoryDropdown();
                 renderTriageSlaView();
+            } else if (tab === 'reasonsStores') {
+                populateReasonsStoresFilters();
+                renderReasonsStoresView();
             }
             if (window.lucide) lucide.createIcons();
         }
@@ -4048,6 +4275,265 @@
                 XLSX.utils.book_append_sheet(wb, ws, 'Triagem_Risco_SLA');
                 XLSX.writeFile(wb, `oxxo-zanthus-triagem-sla-${new Date().toISOString().slice(0, 10)}.xlsx`);
                 showToast('Relatório de Triagem & SLA exportado com sucesso!', 'success');
+            }
+        }
+
+
+        // ==================== ABA 4: MOTIVOS & LOJAS (RANKING POR PERÍODO) ====================
+        let chartRsTopReasonsInstance = null;
+        let chartRsTopStoresInstance = null;
+        let lastRsReasonsList = [];
+        let lastRsStoresList = [];
+
+        function populateReasonsStoresFilters() {
+            const subSel = document.getElementById('rsFilterSubcategory');
+            if (subSel) {
+                const prev = subSel.value;
+                const subs = [...new Set(dbState.tickets.map(t => t.subcategoria || 'Sem Subcategoria'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+                subSel.innerHTML = `<option value="">Todas (${subs.length})</option>` + subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+                if (subs.includes(prev)) subSel.value = prev;
+            }
+
+            const reaSel = document.getElementById('rsFilterReason');
+            if (reaSel) {
+                const prev = reaSel.value;
+                const reas = [...new Set(dbState.tickets.map(t => t.motivo || 'Não informado'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+                reaSel.innerHTML = `<option value="">Todos (${reas.length})</option>` + reas.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+                if (reas.includes(prev)) reaSel.value = prev;
+            }
+        }
+
+        function setReasonsPeriodPreset(days) {
+            const startEl = document.getElementById('rsDateStart');
+            const endEl = document.getElementById('rsDateEnd');
+            if (days === 0) {
+                startEl.value = '';
+                endEl.value = '';
+            } else {
+                const ref = new Date(referenceNow.getTime());
+                const start = new Date(ref.getTime());
+                start.setDate(ref.getDate() - days + 1);
+                const toIso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+                startEl.value = toIso(start);
+                endEl.value = toIso(ref);
+            }
+            renderReasonsStoresView();
+        }
+
+        function renderReasonsStoresView() {
+            const startVal = document.getElementById('rsDateStart').value;
+            const endVal = document.getElementById('rsDateEnd').value;
+            const subcat = document.getElementById('rsFilterSubcategory').value;
+            const reason = document.getElementById('rsFilterReason').value;
+            const status = document.getElementById('rsFilterStatus').value;
+            const search = document.getElementById('rsFilterSearch').value.trim().toLowerCase();
+
+            const startMs = startVal ? new Date(startVal + 'T00:00:00').getTime() : 0;
+            const endMs = endVal ? new Date(endVal + 'T23:59:59').getTime() : Infinity;
+
+            const filtered = dbState.tickets.filter(t => {
+                if (t.criadoEm > 0) {
+                    if (t.criadoEm < startMs || t.criadoEm > endMs) return false;
+                }
+                if (subcat && (t.subcategoria || 'Sem Subcategoria') !== subcat) return false;
+                if (reason && (t.motivo || 'Não informado') !== reason) return false;
+                if (status === 'OPEN' && t.etapa === 'Resolvido') return false;
+                if (status === 'RESOLVED' && t.etapa !== 'Resolvido') return false;
+                if (search) {
+                    const hay = `${t.solicitante} ${t.subcategoria} ${t.motivo} ${t.tipo} ${t.prefixo}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+
+            const total = filtered.length;
+            const openCount = filtered.filter(t => t.etapa !== 'Resolvido').length;
+            const resCount = total - openCount;
+
+            // Agrupa por Subcategoria / Motivo
+            const reasonMap = {};
+            const storeMap = {};
+            filtered.forEach(t => {
+                const sub = t.subcategoria || 'Sem Subcategoria';
+                const mot = t.motivo || 'Não informado';
+                const rKey = `${sub} — ${mot}`;
+                if (!reasonMap[rKey]) reasonMap[rKey] = { key: rKey, subcategoria: sub, motivo: mot, total: 0, open: 0, resolved: 0 };
+                reasonMap[rKey].total++;
+                if (t.etapa === 'Resolvido') reasonMap[rKey].resolved++; else reasonMap[rKey].open++;
+
+                const loja = t.solicitante || 'Não informado';
+                if (!storeMap[loja]) storeMap[loja] = { loja, total: 0, open: 0, resolved: 0, reasons: {} };
+                storeMap[loja].total++;
+                if (t.etapa === 'Resolvido') storeMap[loja].resolved++; else storeMap[loja].open++;
+                storeMap[loja].reasons[mot] = (storeMap[loja].reasons[mot] || 0) + 1;
+            });
+
+            const reasonList = Object.values(reasonMap).sort((a, b) => b.total - a.total);
+            const storeList = Object.values(storeMap).map(s => {
+                const topEntry = Object.entries(s.reasons).sort((a, b) => b[1] - a[1])[0];
+                return { ...s, topReason: topEntry ? `${topEntry[0]} (${topEntry[1]})` : '-' };
+            }).sort((a, b) => b.total - a.total);
+
+            lastRsReasonsList = reasonList;
+            lastRsStoresList = storeList;
+
+            // KPIs
+            document.getElementById('rsKpiTotal').textContent = total.toLocaleString('pt-BR');
+            document.getElementById('rsKpiTotalSub').textContent = `${openCount} em aberto • ${resCount} resolvidos`;
+
+            if (reasonList.length > 0) {
+                const tr = reasonList[0];
+                document.getElementById('rsKpiTopReason').textContent = tr.motivo;
+                document.getElementById('rsKpiTopReasonSub').textContent = `${tr.total} chamados (${Math.round((tr.total / total) * 100)}%) • ${tr.subcategoria}`;
+            } else {
+                document.getElementById('rsKpiTopReason').textContent = '-';
+                document.getElementById('rsKpiTopReasonSub').textContent = '0 chamados (0%)';
+            }
+
+            if (storeList.length > 0) {
+                const ts = storeList[0];
+                document.getElementById('rsKpiTopStore').textContent = ts.loja;
+                document.getElementById('rsKpiTopStoreSub').textContent = `${ts.total} chamados (${Math.round((ts.total / total) * 100)}%)`;
+            } else {
+                document.getElementById('rsKpiTopStore').textContent = '-';
+                document.getElementById('rsKpiTopStoreSub').textContent = '0 chamados (0%)';
+            }
+
+            document.getElementById('rsKpiUniqueStores').textContent = storeList.length.toLocaleString('pt-BR');
+            document.getElementById('rsKpiUniqueReasonsSub').textContent = `${reasonList.length} combinação(ões) de subcategoria/motivo`;
+
+            // Gráficos Top 10
+            if (typeof Chart !== 'undefined') {
+                const top10R = reasonList.slice(0, 10);
+                if (chartRsTopReasonsInstance) chartRsTopReasonsInstance.destroy();
+                chartRsTopReasonsInstance = new Chart(document.getElementById('chartRsTopReasons'), {
+                    type: 'bar',
+                    data: {
+                        labels: top10R.map(r => r.motivo.length > 26 ? r.motivo.slice(0, 26) + '...' : r.motivo),
+                        datasets: [
+                            { label: 'Em Aberto', data: top10R.map(r => r.open), backgroundColor: '#E30613', borderRadius: 4 },
+                            { label: 'Resolvidos', data: top10R.map(r => r.resolved), backgroundColor: '#6366F1', borderRadius: 4 }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        onClick: (_, els) => {
+                            if (els.length > 0) {
+                                const mot = top10R[els[0].index].motivo;
+                                const sel = document.getElementById('rsFilterReason');
+                                sel.value = (sel.value === mot) ? '' : mot;
+                                renderReasonsStoresView();
+                            }
+                        },
+                        scales: {
+                            x: { stacked: true, grid: { color: '#F1F5F9' }, beginAtZero: true, ticks: { precision: 0 } },
+                            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+                        }
+                    }
+                });
+
+                const top10S = storeList.slice(0, 10);
+                if (chartRsTopStoresInstance) chartRsTopStoresInstance.destroy();
+                chartRsTopStoresInstance = new Chart(document.getElementById('chartRsTopStores'), {
+                    type: 'bar',
+                    data: {
+                        labels: top10S.map(s => s.loja.length > 26 ? s.loja.slice(0, 26) + '...' : s.loja),
+                        datasets: [
+                            { label: 'Em Aberto', data: top10S.map(s => s.open), backgroundColor: '#E30613', borderRadius: 4 },
+                            { label: 'Resolvidos', data: top10S.map(s => s.resolved), backgroundColor: '#10B981', borderRadius: 4 }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        onClick: (_, els) => {
+                            if (els.length > 0) {
+                                const loja = top10S[els[0].index].loja;
+                                const inp = document.getElementById('rsFilterSearch');
+                                inp.value = (inp.value === loja) ? '' : loja;
+                                renderReasonsStoresView();
+                            }
+                        },
+                        scales: {
+                            x: { stacked: true, grid: { color: '#F1F5F9' }, beginAtZero: true, ticks: { precision: 0 } },
+                            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+                        }
+                    }
+                });
+            }
+
+            // Tabela Ranking Motivos
+            document.getElementById('rsReasonTableBadge').textContent = `${reasonList.length} motivo(s)`;
+            document.getElementById('rsReasonsTableBody').innerHTML = reasonList.length === 0
+                ? `<tr><td colspan="5" class="py-8 text-center text-slate-400">Nenhum registro no período</td></tr>`
+                : reasonList.map((r, i) => `
+                    <tr onclick="document.getElementById('rsFilterReason').value='${escapeHtml(r.motivo)}'; renderReasonsStoresView();" class="hover:bg-slate-50 cursor-pointer">
+                        <td class="py-2.5 px-4 font-bold text-slate-400">${i + 1}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="font-semibold text-slate-900">${escapeHtml(r.subcategoria)}</div>
+                            <div class="text-[11px] text-slate-500">${escapeHtml(r.motivo)}</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${r.total}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-500">${total > 0 ? Math.round((r.total / total) * 100) : 0}%</td>
+                        <td class="py-2.5 px-4 text-right font-mono text-[11px]">
+                            <span class="text-rose-600 font-bold">${r.open}</span> / <span class="text-emerald-700 font-bold">${r.resolved}</span>
+                        </td>
+                    </tr>
+                `).join('');
+
+            // Tabela Ranking Lojas
+            document.getElementById('rsStoreTableBadge').textContent = `${storeList.length} loja(s)`;
+            document.getElementById('rsStoresTableBody').innerHTML = storeList.length === 0
+                ? `<tr><td colspan="5" class="py-8 text-center text-slate-400">Nenhum registro no período</td></tr>`
+                : storeList.map((s, i) => `
+                    <tr onclick="document.getElementById('rsFilterSearch').value='${escapeHtml(s.loja)}'; renderReasonsStoresView();" class="hover:bg-slate-50 cursor-pointer">
+                        <td class="py-2.5 px-4 font-bold text-slate-400">${i + 1}</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(s.loja)}</td>
+                        <td class="py-2.5 px-3 text-[11px] text-slate-600">${escapeHtml(s.topReason)}</td>
+                        <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${s.total}</td>
+                        <td class="py-2.5 px-4 text-right font-mono text-[11px]">
+                            <span class="text-rose-600 font-bold">${s.open}</span> / <span class="text-emerald-700 font-bold">${s.resolved}</span>
+                        </td>
+                    </tr>
+                `).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function exportReasonsStoresExcel() {
+            if (lastRsReasonsList.length === 0 && lastRsStoresList.length === 0) {
+                showToast('Não há dados no período para exportar.', 'error');
+                return;
+            }
+            const total = lastRsReasonsList.reduce((acc, r) => acc + r.total, 0);
+            const rRows = lastRsReasonsList.map((r, i) => ({
+                'Posição': i + 1,
+                'Subcategoria': r.subcategoria,
+                'Motivo da Solicitação': r.motivo,
+                'Total': r.total,
+                '% do Período': total > 0 ? `${Math.round((r.total / total) * 100)}%` : '0%',
+                'Em Aberto': r.open,
+                'Resolvidos': r.resolved
+            }));
+            const sRows = lastRsStoresList.map((s, i) => ({
+                'Posição': i + 1,
+                'Loja / Solicitante': s.loja,
+                'Total': s.total,
+                'Principal Motivo': s.topReason,
+                'Em Aberto': s.open,
+                'Resolvidos': s.resolved
+            }));
+            if (typeof XLSX !== 'undefined') {
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rRows), 'Ranking_Motivos');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sRows), 'Ranking_Lojas');
+                XLSX.writeFile(wb, `oxxo-zanthus-motivos-lojas-${new Date().toISOString().slice(0, 10)}.xlsx`);
+                showToast('Ranking de Motivos & Lojas exportado!', 'success');
             }
         }
 
